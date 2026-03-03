@@ -1,0 +1,252 @@
+---
+title: ChartHeading
+description: A consistent heading component for chart titles and descriptions
+---
+
+The ChartHeading component provides a standardized way to add titles, descriptions, and icons to charts. It ensures consistent spacing and typography across all chart implementations.
+
+## Import
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+```
+
+## Basic Usage
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <ChartHeading
+      title="Monthly Revenue"
+      description="Total revenue across all products"
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="title" type="ReactNode | string" required>
+  The main heading text or element. Can be a string or any React node.
+  
+  ```tsx
+  title="Sales Overview"
+  // or
+  title={<span>Sales <strong>Overview</strong></span>}
+  ```
+</ParamField>
+
+<ParamField path="description" type="string">
+  Optional descriptive text displayed below the title in a smaller, secondary text style.
+  
+  ```tsx
+  description="Year-to-date performance metrics"
+  ```
+</ParamField>
+
+<ParamField path="icon" type="ReactNode">
+  Optional icon displayed next to the title.
+  
+  ```tsx
+  icon={<IconChart size={20} />}
+  ```
+</ParamField>
+
+## Examples
+
+### Title Only
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+
+function Example() {
+  return <ChartHeading title="User Growth" />;
+}
+```
+
+### With Description
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <ChartHeading
+      title="Storage Usage"
+      description="Total storage consumed by file type over the last 30 days"
+    />
+  );
+}
+```
+
+### With Icon
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+import { IconTrendingUp } from '@frontify/fondue-icons';
+
+function Example() {
+  return (
+    <ChartHeading
+      title="Revenue Growth"
+      description="Quarterly revenue comparison"
+      icon={<IconTrendingUp size={20} />}
+    />
+  );
+}
+```
+
+### With React Node Title
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+import { Badge } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <ChartHeading
+      title={
+        <span>
+          Performance Metrics <Badge variant="positive">Live</Badge>
+        </span>
+      }
+      description="Real-time data updates every 30 seconds"
+    />
+  );
+}
+```
+
+### Combined with Charts
+
+<CodeGroup>
+```tsx With LineChart
+import { ChartHeading, LineChart } from '@frontify/fondue-charts';
+import { IconChart } from '@frontify/fondue-icons';
+
+function Example() {
+  return (
+    <div>
+      <ChartHeading
+        title="Temperature Trends"
+        description="Average daily temperatures for major cities"
+        icon={<IconChart size={20} />}
+      />
+      <LineChart
+        series={temperatureData}
+        height={400}
+        valueFormatter={(value) => `${value}°F`}
+      />
+    </div>
+  );
+}
+```
+
+```tsx With AreaStackChart
+import { ChartHeading, AreaStackChart } from '@frontify/fondue-charts';
+import { IconDatabase } from '@frontify/fondue-icons';
+
+function Example() {
+  return (
+    <div>
+      <ChartHeading
+        title="Storage Breakdown"
+        description="Storage usage by content type"
+        icon={<IconDatabase size={20} />}
+      />
+      <AreaStackChart
+        series={storageData}
+        height={400}
+        domain="storage"
+        valueFormatter={(value) => `${value} GB`}
+      />
+    </div>
+  );
+}
+```
+
+```tsx With BarChart
+import { ChartHeading, BarChart } from '@frontify/fondue-charts';
+import { IconBarChart } from '@frontify/fondue-icons';
+
+function Example() {
+  return (
+    <div>
+      <ChartHeading
+        title="Monthly Sales"
+        description="Sales performance by region"
+        icon={<IconBarChart size={20} />}
+      />
+      <BarChart
+        series={salesData}
+        height={400}
+        valueFormatter={(value) => `$${value.toLocaleString()}`}
+      />
+    </div>
+  );
+}
+```
+</CodeGroup>
+
+### Multiple Charts with Headings
+
+```tsx
+import { ChartHeading, LineChart, AreaStackChart } from '@frontify/fondue-charts';
+
+function Dashboard() {
+  return (
+    <div className="tw-grid tw-grid-cols-2 tw-gap-8">
+      <div>
+        <ChartHeading
+          title="Revenue"
+          description="Monthly recurring revenue"
+        />
+        <LineChart series={revenueData} height={300} />
+      </div>
+      
+      <div>
+        <ChartHeading
+          title="User Activity"
+          description="Active users by platform"
+        />
+        <AreaStackChart series={activityData} height={300} />
+      </div>
+    </div>
+  );
+}
+```
+
+### Custom Styling
+
+```tsx
+import { ChartHeading } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <div className="tw-bg-base tw-p-4 tw-rounded-lg">
+      <ChartHeading
+        title={<span className="tw-text-brand">Custom Styled Title</span>}
+        description="With custom container styling"
+      />
+    </div>
+  );
+}
+```
+
+## Styling
+
+The ChartHeading component uses Tailwind CSS classes:
+
+- Container: `tw-mb-5 tw-mt-2` (margin spacing)
+- Title: `tw-font-primary tw-text-large tw-text-primary tw-font-medium`
+- Icon: `tw-mr-1.5` (spacing from title)
+- Description: `tw-font-primary tw-text-small tw-text-secondary tw-mt-3.5`
+
+<Note>
+  The ChartHeading component provides consistent spacing above and below charts. It uses `tw-mb-5` for bottom margin and `tw-mt-2` for top margin.
+</Note>
+
+<Tip>
+  When using icons, ensure they are sized appropriately (typically 16-20px) to maintain visual balance with the heading text.
+</Tip>

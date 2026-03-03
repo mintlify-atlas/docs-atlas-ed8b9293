@@ -1,0 +1,342 @@
+---
+title: AreaStackChart
+description: Visualize cumulative data over time with stacked area series
+---
+
+The AreaStackChart component displays multiple data series stacked on top of each other, showing both individual values and cumulative totals over time. It's ideal for visualizing part-to-whole relationships in time-series data.
+
+## Import
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+import '@frontify/fondue-charts/styles';
+```
+
+## Basic Usage
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Desktop',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 120 },
+      { timestamp: new Date('2024-02-01'), value: 150 },
+      { timestamp: new Date('2024-03-01'), value: 180 },
+      { timestamp: new Date('2024-04-01'), value: 200 },
+    ],
+  },
+  {
+    name: 'Mobile',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 80 },
+      { timestamp: new Date('2024-02-01'), value: 110 },
+      { timestamp: new Date('2024-03-01'), value: 140 },
+      { timestamp: new Date('2024-04-01'), value: 160 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={data}
+      height={400}
+      width={800}
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="series" type="AreaStackChartSeries[]" required>
+  An array of series to be displayed as stacked areas. Each series represents a layer in the stack.
+  
+  ```tsx
+  type AreaStackChartSeries = {
+    name: string;
+    dataPoints: AreaStackChartDataPoint[];
+  };
+  
+  type AreaStackChartDataPoint = {
+    timestamp: Date;
+    value: number | null;
+    description?: string;
+  };
+  ```
+</ParamField>
+
+<ParamField path="height" type="number" required>
+  The height of the chart in pixels.
+</ParamField>
+
+<ParamField path="width" type="number">
+  The width of the chart in pixels. If not provided, the chart adjusts to the container width.
+</ParamField>
+
+<ParamField path="hideLegend" type="boolean" default="false">
+  Hides the legend if set to true.
+</ParamField>
+
+<ParamField path="legendPosition" type="'top' | 'bottom'" default="'top'">
+  Controls whether the legend is placed above or below the chart.
+</ParamField>
+
+<ParamField path="missingValueLabel" type="string" default="'-'">
+  The label displayed for missing values in the tooltip.
+  
+  ```tsx
+  missingValueLabel="No data"
+  ```
+</ParamField>
+
+<ParamField path="childSumLabel" type="string">
+  Label for the sum of all child values shown in the tooltip.
+  
+  ```tsx
+  childSumLabel="Total"
+  ```
+</ParamField>
+
+<ParamField path="locale" type="string">
+  The locale to be used for formatting date axis labels. Defaults to browser locale.
+  
+  ```tsx
+  locale="en-US"
+  ```
+</ParamField>
+
+<ParamField path="markLine" type="MarkLineProps">
+  Creates a horizontal reference line on the chart.
+  
+  ```tsx
+  type MarkLineProps = {
+    name: string;
+    value: number;
+  };
+  ```
+  
+  Example:
+  ```tsx
+  markLine={{ value: 500, name: 'Target' }}
+  ```
+</ParamField>
+
+<ParamField path="valueFormatter" type="(value: number) => string">
+  Function to format displayed values (for adding units, decimals, etc.).
+  
+  ```tsx
+  valueFormatter={(value) => `${value.toLocaleString()} GB`}
+  ```
+</ParamField>
+
+<ParamField path="domain" type="'storage' | 'count'" default="'count'">
+  Domain type for the y-axis scale. Use 'storage' for file size data to apply storage-specific transformations.
+  
+  ```tsx
+  domain="storage"
+  ```
+</ParamField>
+
+## Examples
+
+### Multiple Stacked Series
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Images',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 45 },
+      { timestamp: new Date('2024-02-01'), value: 52 },
+      { timestamp: new Date('2024-03-01'), value: 61 },
+    ],
+  },
+  {
+    name: 'Videos',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 120 },
+      { timestamp: new Date('2024-02-01'), value: 135 },
+      { timestamp: new Date('2024-03-01'), value: 148 },
+    ],
+  },
+  {
+    name: 'Documents',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 30 },
+      { timestamp: new Date('2024-02-01'), value: 38 },
+      { timestamp: new Date('2024-03-01'), value: 42 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={data}
+      height={400}
+      valueFormatter={(value) => `${value} GB`}
+      childSumLabel="Total Storage"
+    />
+  );
+}
+```
+
+### With Mark Line
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={data}
+      height={400}
+      width={800}
+      markLine={{ value: 300, name: 'Storage Limit' }}
+      valueFormatter={(value) => `${value} GB`}
+    />
+  );
+}
+```
+
+### Storage Domain
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+function StorageExample() {
+  return (
+    <AreaStackChart
+      series={storageData}
+      height={400}
+      domain="storage"
+      valueFormatter={(value) => `${(value / 1024).toFixed(2)} TB`}
+      childSumLabel="Total Usage"
+    />
+  );
+}
+```
+
+### Bottom Legend
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={data}
+      height={400}
+      legendPosition="bottom"
+    />
+  );
+}
+```
+
+### Without Legend
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={data}
+      height={300}
+      hideLegend
+    />
+  );
+}
+```
+
+### Handling Missing Data
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+const dataWithGaps = [
+  {
+    name: 'Series A',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 100 },
+      { timestamp: new Date('2024-01-02'), value: null }, // Missing data
+      { timestamp: new Date('2024-01-03'), value: 150 },
+      { timestamp: new Date('2024-01-04'), value: null }, // Missing data
+      { timestamp: new Date('2024-01-05'), value: 180 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={dataWithGaps}
+      height={400}
+      missingValueLabel="No data available"
+    />
+  );
+}
+```
+
+### Custom Locale
+
+```tsx
+import { AreaStackChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <AreaStackChart
+      series={data}
+      height={400}
+      locale="de-DE"
+      valueFormatter={(value) => `${value.toLocaleString('de-DE')} €`}
+    />
+  );
+}
+```
+
+### With Chart Heading
+
+```tsx
+import { AreaStackChart, ChartHeading } from '@frontify/fondue-charts';
+import { IconChart } from '@frontify/fondue-icons';
+
+function Example() {
+  return (
+    <div>
+      <ChartHeading
+        title="Storage Usage Over Time"
+        description="Breakdown of storage by file type"
+        icon={<IconChart size={20} />}
+      />
+      <AreaStackChart
+        series={data}
+        height={400}
+        domain="storage"
+        valueFormatter={(value) => `${value} GB`}
+      />
+    </div>
+  );
+}
+```
+
+## Behavior
+
+- Each series is stacked on top of the previous one
+- The chart automatically backfills missing data points across series
+- The y-axis automatically scales to accommodate the total stack height
+- Hover interactions show values for all series at that timestamp
+- The tooltip displays individual values and the cumulative sum
+
+<Note>
+  The AreaStackChart automatically handles missing data points by backfilling the series. This ensures all series have data points at the same timestamps for proper stacking.
+</Note>
+
+<Tip>
+  Use the `childSumLabel` prop to provide context for the cumulative total in the tooltip, making it clear what the stacked values represent.
+</Tip>

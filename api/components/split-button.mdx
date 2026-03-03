@@ -1,0 +1,380 @@
+---
+title: SplitButton
+description: A button with a primary action and a secondary action menu
+---
+
+The SplitButton component combines a primary action button with a secondary dropdown trigger. It's useful when you have a default action but want to provide additional related options.
+
+## Import
+
+```tsx
+import { SplitButton } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconCaretDown } from '@frontify/fondue-icons';
+
+function Example() {
+  return (
+    <SplitButton.Root>
+      <SplitButton.Content onPress={() => console.log('Primary action')}>
+        Save
+      </SplitButton.Content>
+      <SplitButton.Action>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <SplitButton.ActionButton aria-label="More save options">
+              <IconCaretDown size={16} />
+            </SplitButton.ActionButton>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Item>Save as draft</Dropdown.Item>
+            <Dropdown.Item>Save and publish</Dropdown.Item>
+            <Dropdown.Item>Save as template</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
+      </SplitButton.Action>
+    </SplitButton.Root>
+  );
+}
+```
+
+## Components
+
+### Root
+
+The container for the split button group.
+
+<ParamField path="children" type="ReactNode" required>
+  Must contain SplitButton.Content and SplitButton.Action components.
+</ParamField>
+
+<ParamField path="emphasis" type="'default' | 'weak' | 'strong'" default="'default'">
+  Visual emphasis level that affects the button's appearance.
+  
+  ```tsx
+  <SplitButton.Root emphasis="strong">
+    {/* children */}
+  </SplitButton.Root>
+  ```
+</ParamField>
+
+<ParamField path="size" type="'small' | 'medium' | 'large'" default="'medium'">
+  Size of the split button.
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the entire split button group.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the button group.
+</ParamField>
+
+<ParamField path="data-test-id" type="string">
+  Test ID for the root element.
+</ParamField>
+
+### Content
+
+The primary action button section.
+
+<ParamField path="children" type="ReactNode" required>
+  The content of the primary button (typically text or text with an icon).
+</ParamField>
+
+<ParamField path="onPress" type="(event?: MouseEvent<HTMLButtonElement>) => void">
+  Click handler for the primary action.
+  
+  ```tsx
+  onPress={() => handleSave()}
+  ```
+</ParamField>
+
+<ParamField path="type" type="'button' | 'submit' | 'reset'" default="'button'">
+  HTML button type attribute.
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Whether the primary button is disabled.
+</ParamField>
+
+<ParamField path="title" type="string">
+  Tooltip text on hover.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for screen readers.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this button.
+</ParamField>
+
+<ParamField path="data-test-id" type="string">
+  Test ID for the content section.
+</ParamField>
+
+### Action
+
+Wrapper for the secondary action trigger (typically a dropdown).
+
+<ParamField path="children" type="ReactNode" required>
+  The dropdown or menu trigger component.
+</ParamField>
+
+<ParamField path="rotateIcon" type="boolean" default="true">
+  Whether to rotate the icon 180 degrees when active (typically for caret icons).
+  
+  ```tsx
+  <SplitButton.Action rotateIcon={true}>
+    {/* icon will rotate when menu opens */}
+  </SplitButton.Action>
+  ```
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the action slot.
+</ParamField>
+
+<ParamField path="data-test-id" type="string">
+  Test ID for the action slot.
+</ParamField>
+
+### ActionButton
+
+A button component to use inside the Action slot.
+
+<ParamField path="children" type="ReactNode" required>
+  Button content (typically an icon).
+</ParamField>
+
+<ParamField path="type" type="'button' | 'submit' | 'reset'" default="'button'">
+  HTML button type attribute.
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Whether the action button is disabled.
+</ParamField>
+
+<ParamField path="title" type="string">
+  Tooltip text on hover.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for screen readers.
+</ParamField>
+
+<ParamField path="data-test-id" type="string">
+  Test ID for the action button.
+</ParamField>
+
+## Examples
+
+### Different Emphasis Levels
+
+<CodeGroup>
+```tsx Default Emphasis
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconCaretDown } from '@frontify/fondue-icons';
+
+function DefaultExample() {
+  return (
+    <SplitButton.Root emphasis="default">
+      <SplitButton.Content onPress={() => console.log('Send')}>
+        Send
+      </SplitButton.Content>
+      <SplitButton.Action>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <SplitButton.ActionButton>
+              <IconCaretDown size={16} />
+            </SplitButton.ActionButton>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Item>Send later</Dropdown.Item>
+            <Dropdown.Item>Schedule</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
+      </SplitButton.Action>
+    </SplitButton.Root>
+  );
+}
+```
+
+```tsx Strong Emphasis
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconCaretDown } from '@frontify/fondue-icons';
+
+function StrongExample() {
+  return (
+    <SplitButton.Root emphasis="strong">
+      <SplitButton.Content onPress={() => console.log('Publish')}>
+        Publish
+      </SplitButton.Content>
+      <SplitButton.Action>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <SplitButton.ActionButton>
+              <IconCaretDown size={16} />
+            </SplitButton.ActionButton>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Item>Publish and notify</Dropdown.Item>
+            <Dropdown.Item>Publish silently</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
+      </SplitButton.Action>
+    </SplitButton.Root>
+  );
+}
+```
+</CodeGroup>
+
+### Different Sizes
+
+```tsx
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconCaretDown } from '@frontify/fondue-icons';
+
+function SizesExample() {
+  return (
+    <>
+      <SplitButton.Root size="small">
+        <SplitButton.Content>Small</SplitButton.Content>
+        <SplitButton.Action>
+          {/* dropdown */}
+        </SplitButton.Action>
+      </SplitButton.Root>
+
+      <SplitButton.Root size="medium">
+        <SplitButton.Content>Medium</SplitButton.Content>
+        <SplitButton.Action>
+          {/* dropdown */}
+        </SplitButton.Action>
+      </SplitButton.Root>
+
+      <SplitButton.Root size="large">
+        <SplitButton.Content>Large</SplitButton.Content>
+        <SplitButton.Action>
+          {/* dropdown */}
+        </SplitButton.Action>
+      </SplitButton.Root>
+    </>
+  );
+}
+```
+
+### Disabled State
+
+```tsx
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconCaretDown } from '@frontify/fondue-icons';
+
+function DisabledExample() {
+  return (
+    <SplitButton.Root disabled>
+      <SplitButton.Content onPress={() => console.log('This will not fire')}>
+        Save
+      </SplitButton.Content>
+      <SplitButton.Action>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <SplitButton.ActionButton>
+              <IconCaretDown size={16} />
+            </SplitButton.ActionButton>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Item>Options</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
+      </SplitButton.Action>
+    </SplitButton.Root>
+  );
+}
+```
+
+### Form Submit
+
+```tsx
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconCaretDown } from '@frontify/fondue-icons';
+
+function FormExample() {
+  return (
+    <form onSubmit={(e) => {
+      e.preventDefault();
+      console.log('Form submitted');
+    }}>
+      <SplitButton.Root>
+        <SplitButton.Content type="submit">
+          Submit
+        </SplitButton.Content>
+        <SplitButton.Action>
+          <Dropdown.Root>
+            <Dropdown.Trigger asChild>
+              <SplitButton.ActionButton>
+                <IconCaretDown size={16} />
+              </SplitButton.ActionButton>
+            </Dropdown.Trigger>
+            <Dropdown.Content>
+              <Dropdown.Item>Submit and close</Dropdown.Item>
+              <Dropdown.Item>Submit and create new</Dropdown.Item>
+            </Dropdown.Content>
+          </Dropdown.Root>
+        </SplitButton.Action>
+      </SplitButton.Root>
+    </form>
+  );
+}
+```
+
+### Without Icon Rotation
+
+```tsx
+import { SplitButton, Dropdown } from '@frontify/fondue';
+import { IconDotsVertical } from '@frontify/fondue-icons';
+
+function NoRotationExample() {
+  return (
+    <SplitButton.Root>
+      <SplitButton.Content onPress={() => console.log('Export')}>
+        Export
+      </SplitButton.Content>
+      <SplitButton.Action rotateIcon={false}>
+        <Dropdown.Root>
+          <Dropdown.Trigger asChild>
+            <SplitButton.ActionButton aria-label="Export options">
+              <IconDotsVertical size={16} />
+            </SplitButton.ActionButton>
+          </Dropdown.Trigger>
+          <Dropdown.Content>
+            <Dropdown.Item>Export as PDF</Dropdown.Item>
+            <Dropdown.Item>Export as CSV</Dropdown.Item>
+            <Dropdown.Item>Export as JSON</Dropdown.Item>
+          </Dropdown.Content>
+        </Dropdown.Root>
+      </SplitButton.Action>
+    </SplitButton.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Both sections are keyboard accessible
+- Proper ARIA labels for screen readers
+- Disabled state prevents interaction
+- Focus management between sections
+- Supports all standard button accessibility features
+
+<Note>
+  The SplitButton uses a `role="group"` container to semantically group the primary and secondary actions together.
+</Note>
+
+<Tip>
+  Always provide an `aria-label` for the ActionButton, especially when it only contains an icon. This helps screen reader users understand the purpose of the secondary action.
+</Tip>

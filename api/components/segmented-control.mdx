@@ -1,0 +1,232 @@
+---
+title: SegmentedControl
+description: A compact control for selecting between mutually exclusive options
+---
+
+The SegmentedControl component provides a visually distinct way to switch between two or more views or modes. It's ideal for toggling between related content sections.
+
+## Import
+
+```tsx
+import { SegmentedControl } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { SegmentedControl } from '@frontify/fondue';
+import { useState } from 'react';
+
+function Example() {
+  const [view, setView] = useState('grid');
+
+  return (
+    <SegmentedControl.Root value={view} onValueChange={setView}>
+      <SegmentedControl.Item value="grid">Grid</SegmentedControl.Item>
+      <SegmentedControl.Item value="list">List</SegmentedControl.Item>
+      <SegmentedControl.Item value="table">Table</SegmentedControl.Item>
+    </SegmentedControl.Root>
+  );
+}
+```
+
+## Components
+
+### Root
+
+The container component that manages the state and appearance of the segmented control.
+
+<ParamField path="children" type="ReactNode" required>
+  SegmentedControl.Item components
+</ParamField>
+
+<ParamField path="value" type="string">
+  The controlled value of the segmented control. Use with `onValueChange` for controlled components.
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  The default value for uncontrolled components.
+  
+  ```tsx
+  <SegmentedControl.Root defaultValue="grid">
+    {/* items */}
+  </SegmentedControl.Root>
+  ```
+</ParamField>
+
+<ParamField path="onValueChange" type="(value: string) => void">
+  Event handler called when the selected value changes.
+  
+  ```tsx
+  onValueChange={(value) => console.log('Selected:', value)}
+  ```
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the entire segmented control.
+</ParamField>
+
+<ParamField path="hugWidth" type="boolean" default="true">
+  Specify if the segmented control should only take the width of its content. When false, it expands to fill the container.
+  
+  ```tsx
+  <SegmentedControl.Root hugWidth={false}>
+    {/* items will stretch to fill container */}
+  </SegmentedControl.Root>
+  ```
+</ParamField>
+
+<ParamField path="id" type="string">
+  Optional ID for the root element.
+</ParamField>
+
+### Item
+
+An individual option within the segmented control.
+
+<ParamField path="children" type="ReactNode" required>
+  The content to display for this option (typically text).
+</ParamField>
+
+<ParamField path="value" type="string" required>
+  The value this item represents. Must be unique within the SegmentedControl.
+</ParamField>
+
+## Examples
+
+### Uncontrolled
+
+```tsx
+import { SegmentedControl } from '@frontify/fondue';
+
+function UncontrolledExample() {
+  return (
+    <SegmentedControl.Root defaultValue="month">
+      <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+      <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+      <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+      <SegmentedControl.Item value="year">Year</SegmentedControl.Item>
+    </SegmentedControl.Root>
+  );
+}
+```
+
+### Controlled
+
+```tsx
+import { SegmentedControl } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledExample() {
+  const [period, setPeriod] = useState('week');
+
+  return (
+    <div>
+      <SegmentedControl.Root value={period} onValueChange={setPeriod}>
+        <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+        <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+        <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+      </SegmentedControl.Root>
+      <p>Selected: {period}</p>
+    </div>
+  );
+}
+```
+
+### Full Width
+
+```tsx
+import { SegmentedControl } from '@frontify/fondue';
+
+function FullWidthExample() {
+  return (
+    <SegmentedControl.Root defaultValue="overview" hugWidth={false}>
+      <SegmentedControl.Item value="overview">Overview</SegmentedControl.Item>
+      <SegmentedControl.Item value="analytics">Analytics</SegmentedControl.Item>
+      <SegmentedControl.Item value="reports">Reports</SegmentedControl.Item>
+    </SegmentedControl.Root>
+  );
+}
+```
+
+### Disabled State
+
+```tsx
+import { SegmentedControl } from '@frontify/fondue';
+
+function DisabledExample() {
+  return (
+    <SegmentedControl.Root defaultValue="edit" disabled>
+      <SegmentedControl.Item value="view">View</SegmentedControl.Item>
+      <SegmentedControl.Item value="edit">Edit</SegmentedControl.Item>
+      <SegmentedControl.Item value="share">Share</SegmentedControl.Item>
+    </SegmentedControl.Root>
+  );
+}
+```
+
+### TypeScript Generic
+
+<CodeGroup>
+```tsx String Union Type
+import { SegmentedControl } from '@frontify/fondue';
+import { useState } from 'react';
+
+type ViewMode = 'grid' | 'list' | 'table';
+
+function TypedExample() {
+  const [mode, setMode] = useState<ViewMode>('grid');
+
+  return (
+    <SegmentedControl.Root<ViewMode> 
+      value={mode} 
+      onValueChange={setMode}
+    >
+      <SegmentedControl.Item value="grid">Grid</SegmentedControl.Item>
+      <SegmentedControl.Item value="list">List</SegmentedControl.Item>
+      <SegmentedControl.Item value="table">Table</SegmentedControl.Item>
+    </SegmentedControl.Root>
+  );
+}
+```
+
+```tsx With Icons
+import { SegmentedControl } from '@frontify/fondue';
+import { IconGrid, IconList, IconTable } from '@frontify/fondue-icons';
+import { useState } from 'react';
+
+function IconExample() {
+  const [view, setView] = useState('grid');
+
+  return (
+    <SegmentedControl.Root value={view} onValueChange={setView}>
+      <SegmentedControl.Item value="grid">
+        <IconGrid size={16} />
+      </SegmentedControl.Item>
+      <SegmentedControl.Item value="list">
+        <IconList size={16} />
+      </SegmentedControl.Item>
+      <SegmentedControl.Item value="table">
+        <IconTable size={16} />
+      </SegmentedControl.Item>
+    </SegmentedControl.Root>
+  );
+}
+```
+</CodeGroup>
+
+## Accessibility
+
+- Built on Radix UI ToggleGroup primitive
+- Keyboard navigation with arrow keys
+- Focus management and indicators
+- ARIA attributes for screen readers
+- Disabled state properly communicated
+
+<Note>
+  The active indicator animates smoothly between selected items, providing visual feedback for the current selection.
+</Note>
+
+<Tip>
+  Use SegmentedControl for 2-5 mutually exclusive options. For more options, consider using a Select or Dropdown component instead.
+</Tip>

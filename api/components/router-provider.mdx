@@ -1,0 +1,185 @@
+---
+title: RouterProvider
+description: Context provider for routing functionality in Fondue components
+---
+
+The RouterProvider component enables routing capabilities within Fondue components by providing navigation and URL resolution functions through React context.
+
+## Import
+
+```tsx
+import { RouterProvider, useFondueRouter } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { RouterProvider } from '@frontify/fondue';
+import { useNavigate, useHref } from 'react-router-dom';
+
+function App() {
+  const navigate = useNavigate();
+  const useHref = useHref;
+
+  return (
+    <RouterProvider navigate={navigate} useHref={useHref}>
+      {/* Your app components */}
+    </RouterProvider>
+  );
+}
+```
+
+## Props
+
+<ParamField path="children" type="ReactNode" required>
+  The child components that will have access to the router context.
+</ParamField>
+
+<ParamField path="navigate" type="(path: string) => void" required>
+  Function to navigate to a specific path. Typically provided by your routing library (e.g., React Router's `useNavigate`).
+  
+  ```tsx
+  navigate: (path: string) => void
+  ```
+</ParamField>
+
+<ParamField path="useHref" type="(path: string) => string" required>
+  Function that resolves a URL against the current location. Typically provided by your routing library (e.g., React Router's `useHref`).
+  
+  ```tsx
+  useHref: (path: string) => string
+  ```
+</ParamField>
+
+## Hook Usage
+
+### useFondueRouter
+
+Access the router context from any child component:
+
+```tsx
+import { useFondueRouter } from '@frontify/fondue';
+
+function MyComponent() {
+  const { navigate, useHref } = useFondueRouter();
+
+  const handleClick = () => {
+    navigate('/dashboard');
+  };
+
+  const href = useHref('/profile');
+
+  return (
+    <div>
+      <button onClick={handleClick}>Go to Dashboard</button>
+      <a href={href}>Profile</a>
+    </div>
+  );
+}
+```
+
+## Examples
+
+### With React Router
+
+<CodeGroup>
+```tsx React Router v6
+import { RouterProvider } from '@frontify/fondue';
+import { BrowserRouter, useNavigate } from 'react-router-dom';
+
+function RouterWrapper({ children }) {
+  const navigate = useNavigate();
+  const useHref = (path: string) => path;
+
+  return (
+    <RouterProvider navigate={navigate} useHref={useHref}>
+      {children}
+    </RouterProvider>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <RouterWrapper>
+        {/* Your app */}
+      </RouterWrapper>
+    </BrowserRouter>
+  );
+}
+```
+
+```tsx Custom Router
+import { RouterProvider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function App() {
+  const [currentPath, setCurrentPath] = useState('/');
+
+  const navigate = (path: string) => {
+    setCurrentPath(path);
+    window.history.pushState({}, '', path);
+  };
+
+  const useHref = (path: string) => {
+    return `${window.location.origin}${path}`;
+  };
+
+  return (
+    <RouterProvider navigate={navigate} useHref={useHref}>
+      {/* Your app */}
+    </RouterProvider>
+  );
+}
+```
+</CodeGroup>
+
+### Consuming Router Context
+
+```tsx
+import { useFondueRouter } from '@frontify/fondue';
+import { Button } from '@frontify/fondue';
+
+function NavigationButton() {
+  const { navigate } = useFondueRouter();
+
+  return (
+    <Button onPress={() => navigate('/settings')}>
+      Open Settings
+    </Button>
+  );
+}
+```
+
+<Note>
+  The RouterProvider wraps navigation functions from your router into a standardized context that Fondue components can consume. This allows components like `Link` to work with any routing solution.
+</Note>
+
+<Tip>
+  If you don't provide a RouterProvider and try to use routing features, you'll see an error: "RouterProvider: `navigate` function is not implemented". Always wrap your app with RouterProvider if using Fondue components that require navigation.
+</Tip>
+
+## Error Handling
+
+If routing functions are called without a RouterProvider:
+
+```tsx
+// This will throw an error
+function BrokenComponent() {
+  const { navigate } = useFondueRouter(); // Error: RouterProvider not found
+  navigate('/somewhere');
+}
+```
+
+Always ensure RouterProvider wraps components that need routing:
+
+```tsx
+// Correct usage
+function App() {
+  return (
+    <RouterProvider navigate={myNavigate} useHref={myUseHref}>
+      <BrokenComponent /> {/* Now this works */}
+    </RouterProvider>
+  );
+}
+```
