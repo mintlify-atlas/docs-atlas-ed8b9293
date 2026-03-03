@@ -1,0 +1,312 @@
+---
+title: Styling
+description: Styling approaches with Tailwind CSS and custom CSS in Fondue
+---
+
+Fondue supports multiple styling approaches. You can use Tailwind utility classes with design tokens, write custom CSS with CSS variables, or combine both approaches.
+
+## Tailwind CSS Integration
+
+Fondue provides a Tailwind preset that makes all design tokens available as utility classes.
+
+### Setup
+
+Add the Fondue Tailwind preset to your `tailwind.config.js`:
+
+```tsx
+import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+export default {
+  presets: [frontifyTailwindConfig],
+  content: [
+    './src/**/*.{js,ts,jsx,tsx}',
+  ],
+};
+```
+
+### Using Tailwind Classes
+
+All design tokens are available as Tailwind classes with the `tw-` prefix:
+
+```tsx
+<div className="tw-bg-primary-default tw-text-primary-on-primary">
+  Styled with Tailwind tokens
+</div>
+```
+
+<Note>
+The `tw-` prefix helps avoid conflicts with other CSS frameworks. This prefix is configured in the Fondue tokens Tailwind config.
+</Note>
+
+## Color Utilities
+
+Fondue token colors are available as background, text, and border utilities:
+
+<Tabs>
+  <Tab title="Background">
+    ```tsx
+    <div className="tw-bg-primary-default">
+      Primary background
+    </div>
+    <div className="tw-bg-error-default">
+      Error background
+    </div>
+    <div className="tw-bg-neutral-10">
+      Neutral background
+    </div>
+    ```
+  </Tab>
+  <Tab title="Text">
+    ```tsx
+    <p className="tw-text-primary-default">
+      Primary text
+    </p>
+    <p className="tw-text-error-default">
+      Error text
+    </p>
+    <p className="tw-text-neutral-95">
+      Dark neutral text
+    </p>
+    ```
+  </Tab>
+  <Tab title="Border">
+    ```tsx
+    <div className="tw-border tw-border-line-mid">
+      Bordered element
+    </div>
+    <div className="tw-border-2 tw-border-error-default">
+      Error border
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+## Typography Utilities
+
+Fondue provides typography utility classes that combine font size, line height, weight, letter spacing, and casing:
+
+```tsx
+<h1 className="tw-heading-xx-large-strong">
+  Extra Large Heading
+</h1>
+
+<p className="tw-body-large-strong">
+  Large body text with strong weight
+</p>
+
+<span className="tw-body-medium">
+  Medium body text
+</span>
+```
+
+<Info>
+Typography utilities are for styling only and don't affect semantic meaning. Always use appropriate HTML elements for accessibility.
+</Info>
+
+### Available Typography Classes
+
+- `tw-heading-xx-large-strong`
+- `tw-heading-x-large-strong`
+- `tw-heading-large-strong`
+- `tw-heading-medium-strong`
+- `tw-body-large-strong`
+- `tw-body-medium-strong`
+- `tw-body-small-strong`
+
+## Border Radius
+
+Border radius tokens are available as Tailwind utilities:
+
+```tsx
+<div className="tw-rounded-small">
+  Small radius (0.125rem)
+</div>
+<div className="tw-rounded-medium">
+  Medium radius (0.25rem)
+</div>
+<div className="tw-rounded-large">
+  Large radius (0.5rem)
+</div>
+<div className="tw-rounded-x-large">
+  Extra large radius (0.75rem)
+</div>
+```
+
+## Custom CSS with Variables
+
+You can write custom CSS using Fondue's CSS variables:
+
+```css
+.my-custom-button {
+  background-color: var(--color-primary-default);
+  color: var(--color-primary-on-primary);
+  border-radius: var(--border-radius-medium);
+  padding: 0.75rem 1.5rem;
+  border: var(--border-width-default) solid transparent;
+}
+
+.my-custom-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.my-custom-button:active {
+  background-color: var(--color-primary-active);
+}
+```
+
+## Combining Tailwind and Custom CSS
+
+You can combine Tailwind utilities with custom CSS for maximum flexibility:
+
+<CodeGroup>
+```tsx Component.tsx
+import './Component.css';
+
+const MyComponent = () => (
+  <div className="tw-bg-neutral-05 custom-container">
+    <h2 className="tw-heading-large-strong custom-title">
+      Hybrid Approach
+    </h2>
+    <p className="tw-body-medium">
+      Using both Tailwind and custom styles
+    </p>
+  </div>
+);
+```
+
+```css Component.css
+.custom-container {
+  padding: 2rem;
+  border-left: 4px solid var(--color-primary-default);
+}
+
+.custom-title {
+  margin-bottom: 1rem;
+  color: var(--color-primary-default);
+}
+```
+</CodeGroup>
+
+## Component Styles
+
+Fondue components come with built-in styles that must be imported separately:
+
+```tsx
+// Import component styles once at root
+import '@frontify/fondue/components/styles';
+import '@frontify/fondue/charts/styles';
+import '@frontify/fondue/rte/styles';
+```
+
+<Note>
+Import component styles only once in your application, typically in your main entry file. Don't import them in individual components.
+</Note>
+
+## Responsive Design
+
+The Tailwind preset includes responsive breakpoints:
+
+```tsx
+<div className="tw-text-body-medium md:tw-text-body-large">
+  Responsive text size
+</div>
+
+<div className="tw-bg-neutral-10 lg:tw-bg-primary-default">
+  Responsive background color
+</div>
+```
+
+Available breakpoints (from Fondue tokens config):
+
+```tsx
+screens: {
+  xs: '390px',
+  sm: '600px',
+  md: '768px',
+  lg: '1024px',
+  xl: '1280px',
+  '2xl': '1536px',
+}
+```
+
+## Dark Mode Styling
+
+When using `ThemeProvider`, all token-based styles automatically adapt to the active theme:
+
+```tsx
+import { ThemeProvider } from '@frontify/fondue/components';
+
+const App = () => (
+  <ThemeProvider theme="dark">
+    {/* All tw-* classes and CSS variables adapt to dark theme */}
+    <div className="tw-bg-primary-default tw-text-primary-on-primary">
+      Automatically themed content
+    </div>
+  </ThemeProvider>
+);
+```
+
+<Info>
+You don't need to write separate dark mode styles. The token values change based on the active theme.
+</Info>
+
+## Best Practices
+
+<Accordion title="Use Tailwind for layout and spacing">
+  Tailwind excels at layout utilities like flexbox, grid, padding, and margin. Use these alongside Fondue token utilities:
+
+  ```tsx
+  <div className="flex items-center gap-4 tw-bg-neutral-05 p-4">
+    <span className="tw-text-primary-default">Item 1</span>
+    <span className="tw-text-primary-default">Item 2</span>
+  </div>
+  ```
+</Accordion>
+
+<Accordion title="Use CSS variables for computed values">
+  When you need to compute values or use variables in calc(), CSS variables work better:
+
+  ```css
+  .custom-element {
+    /* Computed from token */
+    padding: calc(var(--border-width-default) * 8);
+    
+    /* Custom opacity on token color */
+    background-color: var(--color-primary-default);
+    opacity: 0.8;
+  }
+  ```
+</Accordion>
+
+<Accordion title="Keep custom CSS minimal">
+  Leverage Fondue components and Tailwind utilities as much as possible. Only write custom CSS when needed for complex layouts or animations.
+</Accordion>
+
+<Accordion title="Co-locate component styles">
+  When custom CSS is needed, keep it close to the component:
+
+  ```
+  src/
+    components/
+      Button/
+        Button.tsx
+        Button.css
+  ```
+</Accordion>
+
+## Legacy Tailwind Config
+
+If you need to support legacy tokens, import the deprecated config:
+
+```tsx
+import legacyTailwindConfig from '@frontify/fondue/legacyTokens/tailwind';
+
+export default {
+  presets: [legacyTailwindConfig],
+  content: ['./src/**/*.{js,ts,jsx,tsx}'],
+};
+```
+
+<Info>
+Legacy tokens are deprecated. Migrate to the new token system for better theme support and consistency.
+</Info>

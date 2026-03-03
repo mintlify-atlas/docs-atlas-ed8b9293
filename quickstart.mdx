@@ -1,80 +1,244 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Get up and running with Fondue components in minutes
 ---
 
-## Get started in three steps
+This guide will walk you through creating your first Fondue component. We'll build a simple application with buttons, inputs, and other UI elements.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+Before you begin, make sure you've completed the [installation](/installation) steps:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+- Installed `@frontify/fondue` package
+- Imported base tokens
+- Imported component styles
+- Configured fonts
 
-### Step 2: Deploy your changes
+## Step 1: Import Components
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+<Steps>
+  <Step title="Import from the components subpackage">
+    Components are imported from `@frontify/fondue/components`:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    ```tsx
+    import { Button } from '@frontify/fondue/components';
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    const App = () => <Button>Click Me</Button>;
+    ```
+  </Step>
 
-### Step 3: Go live
+  <Step title="Add component styles">
+    Make sure you've imported the component styles in your app root:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```tsx
+    import '@frontify/fondue/components/styles';
+    ```
+  </Step>
 
-## Next steps
+  <Step title="Import base tokens">
+    Import the base tokens to access design system variables:
 
-Now that you have your docs running, explore these key features:
+    ```tsx
+    import "@frontify/fondue/tokens/base";
+    ```
+  </Step>
+</Steps>
+
+## Step 2: Build Your First Component
+
+Let's create a simple form using multiple Fondue components:
+
+```tsx
+import { 
+  Button, 
+  TextInput, 
+  Checkbox, 
+  Flex,
+  Heading,
+  Text 
+} from '@frontify/fondue/components';
+
+const MyForm = () => {
+  return (
+    <Flex direction="column" gap="md">
+      <Heading level={2}>Welcome to Fondue</Heading>
+      <Text>Fill out the form below to get started.</Text>
+      
+      <TextInput 
+        label="Email"
+        placeholder="Enter your email"
+      />
+      
+      <Checkbox label="Subscribe to newsletter" />
+      
+      <Button>Submit</Button>
+    </Flex>
+  );
+};
+```
+
+## Available Components
+
+Fondue provides a comprehensive set of components. Here are some commonly used ones:
+
+### Layout Components
+- `Box` - Basic container with flexible styling
+- `Flex` - Flexbox layout container
+- `Grid` - Grid layout container
+- `Section` - Semantic section container
+- `Divider` - Visual separator
+
+### Form Components
+- `Button` - Interactive button
+- `TextInput` - Text input field
+- `Textarea` - Multi-line text input
+- `Checkbox` - Checkbox input
+- `Switch` - Toggle switch
+- `RadioList` - Radio button group
+- `Select` - Dropdown select
+- `Slider` - Range slider
+- `DatePicker` - Date selection
+- `ColorPicker` - Color selection
+
+### Display Components
+- `Heading` - Heading text
+- `Text` - Body text
+- `Label` - Form labels
+- `Badge` - Status badge
+- `Tag` - Removable tag
+- `Notice` - Alert/notification
+- `Tooltip` - Hover tooltip
+
+### Interactive Components
+- `Dialog` - Modal dialog
+- `Flyout` - Slide-out panel
+- `Dropdown` - Dropdown menu
+- `Tabs` - Tabbed interface
+- `Accordion` - Collapsible sections
+- `SegmentedControl` - Button group selector
+- `SplitButton` - Button with dropdown
+
+### Data Display
+- `Table` - Data table
+- `LoadingBar` - Linear progress indicator
+- `LoadingCircle` - Circular loading spinner
+
+<Tip>
+Explore all components with live examples in the [Fondue Storybook](https://fondue-components.frontify.com).
+</Tip>
+
+## Working with Legacy Components
+
+If you need to use a legacy component (indicated by a **[legacy]** badge in Storybook), import them directly from the `@frontify/fondue` package:
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+const App = () => <Button>Click Me</Button>;
+```
+
+Don't forget to import legacy styles:
+
+```tsx
+import '@frontify/fondue/styles';
+```
+
+## Using Design Tokens
+
+Fondue provides design tokens that can be used directly in your styles.
+
+### With Tailwind CSS
+
+If you've configured the Tailwind preset, use token classes:
+
+```tsx
+<div className="tw-bg-primary-default tw-text-primary-on-primary">
+    Styled with tokens
+</div>
+```
+
+### Typography Utilities
+
+Tailwind utilities for typography styles combine font-size, line-height, font-weight, letter-spacing, and letter-casing:
+
+```tsx
+<span className="tw-body-large-strong">
+    Large bold body text
+</span>
+<span className="tw-heading-xx-large-strong">
+    Extra large heading
+</span>
+```
+
+### With CSS Variables
+
+All tokens are available as CSS variables:
+
+```css
+.my-element {
+    background-color: var(--color-primary-default);
+    color: var(--color-primary-on-primary);
+}
+```
+
+## Adding Themes
+
+Wrap your application with `ThemeProvider` to enable light/dark theme support:
+
+```tsx
+import { ThemeProvider } from "@frontify/fondue/components";
+import "@frontify/fondue/tokens/base";
+
+const App = () => (
+    <ThemeProvider theme="light">
+        <MyForm />
+    </ThemeProvider>
+);
+```
+
+Available themes: `light` and `dark`
+
+## Using Other Fondue Packages
+
+### Icons
+
+```tsx
+import { IconPlus } from '@frontify/fondue/icons';
+
+const MyComponent = () => <IconPlus />;
+```
+
+### Charts
+
+```tsx
+import { BarChart } from '@frontify/fondue/charts';
+import '@frontify/fondue/charts/styles';
+
+const MyChart = () => <BarChart data={chartData} />;
+```
+
+### Rich Text Editor
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import '@frontify/fondue/rte/styles';
+
+const MyEditor = () => <RichTextEditor />;
+```
+
+## Next Steps
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Browse Components" icon="grid" href="/components">
+    Explore the full component library
+  </Card>
+  <Card title="Design Tokens" icon="palette" href="/tokens">
+    Learn about colors, typography, and spacing
+  </Card>
+  <Card title="Theming" icon="moon" href="/theming">
+    Implement light and dark themes
+  </Card>
+  <Card title="Tailwind Integration" icon="css3" href="/tailwind">
+    Set up Tailwind CSS with Fondue
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

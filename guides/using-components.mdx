@@ -1,0 +1,341 @@
+---
+title: Using Components
+description: Learn how to import and use Fondue components in your React applications
+---
+
+## Installation
+
+Before using Fondue components, ensure you have the package installed:
+
+```bash
+npm install @frontify/fondue
+# or
+pnpm add @frontify/fondue
+# or
+yarn add @frontify/fondue
+```
+
+## Setup Requirements
+
+<Steps>
+  <Step title="Import base tokens">
+    Import the base tokens at the root of your application:
+
+    ```tsx
+    import "@frontify/fondue/tokens/base";
+
+    export const App = () => {
+        return (
+            <div>
+                {/* Your application */}
+            </div>
+        );
+    };
+    ```
+  </Step>
+
+  <Step title="Import component styles">
+    Import the component styles separately from the components:
+
+    ```tsx
+    // Component styles
+    import '@frontify/fondue/components/styles';
+
+    // Chart styles (if using charts)
+    import '@frontify/fondue/charts/styles';
+
+    // RTE styles (if using Rich Text Editor)
+    import '@frontify/fondue/rte/styles';
+    ```
+
+    <Note>
+      Import styles only once at the root of your application, not with every component usage.
+    </Note>
+  </Step>
+
+  <Step title="Configure fonts">
+    Define the font faces in your CSS. Fondue uses `Diatype` as the primary font with `Geist` as a fallback:
+
+    ```css
+    @font-face {
+        font-family: Diatype;
+        font-weight: 1 999;
+        src: url(YOUR_FONT_URL) format('woff');
+    }
+
+    /* Fallback font */
+    @font-face {
+        font-family: Geist;
+        src: url(YOUR_FONT_URL) format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    ```
+
+    <Tip>
+      Download Geist from the [GitHub repository](https://github.com/vercel/geist-font/releases).
+    </Tip>
+  </Step>
+</Steps>
+
+## Importing Components
+
+Import components from the `@frontify/fondue/components` subpackage:
+
+```tsx
+import { Button, Checkbox, TextInput } from '@frontify/fondue/components';
+```
+
+## Component Usage Examples
+
+### Button Component
+
+The Button component supports various variants, sizes, and emphasis levels:
+
+```tsx
+import { Button } from '@frontify/fondue/components';
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function MyComponent() {
+    return (
+        <>
+            {/* Text only button */}
+            <Button 
+                variant="default" 
+                emphasis="strong"
+                size="medium"
+                onPress={() => console.log('Clicked')}
+            >
+                Click Me
+            </Button>
+
+            {/* Button with icon */}
+            <Button variant="positive">
+                <IconColorFan size={16} />
+                Save Changes
+            </Button>
+
+            {/* Icon only button */}
+            <Button 
+                aspect="square" 
+                rounding="full"
+                title="Settings"
+            >
+                <IconColorFan size={16} />
+            </Button>
+        </>
+    );
+}
+```
+
+**Available Props:**
+- `variant`: `"default"` | `"positive"` | `"negative"` | `"danger"` | `"loud"`
+- `emphasis`: `"default"` | `"weak"` | `"strong"`
+- `size`: `"small"` | `"medium"` | `"large"`
+- `rounding`: `"medium"` | `"full"`
+- `aspect`: `"default"` | `"square"`
+- `hugWidth`: `boolean` (default: `true`)
+
+### Form Components
+
+<CodeGroup>
+```tsx Checkbox
+import { Checkbox } from '@frontify/fondue/components';
+
+function FormExample() {
+    const [checked, setChecked] = useState(false);
+
+    return (
+        <Checkbox
+            id="terms"
+            value={checked}
+            onChange={() => setChecked(!checked)}
+            size="default"
+            emphasis="default"
+        />
+    );
+}
+```
+
+```tsx TextInput
+import { TextInput } from '@frontify/fondue/components';
+
+function InputExample() {
+    const [value, setValue] = useState('');
+
+    return (
+        <TextInput
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+        />
+    );
+}
+```
+
+```tsx Select
+import { Select } from '@frontify/fondue/components';
+
+function SelectExample() {
+    return (
+        <Select.Root defaultValue="option1">
+            <Select.Trigger />
+            <Select.Content>
+                <Select.Item value="option1">Option 1</Select.Item>
+                <Select.Item value="option2">Option 2</Select.Item>
+                <Select.Item value="option3">Option 3</Select.Item>
+            </Select.Content>
+        </Select.Root>
+    );
+}
+```
+</CodeGroup>
+
+### Layout Components
+
+Fondue provides layout primitives for building consistent UIs:
+
+```tsx
+import { Flex, Grid, Box } from '@frontify/fondue/components';
+
+function Layout() {
+    return (
+        <Flex direction="column" gap={4}>
+            <Box padding={4}>
+                <Grid columns={3} gap={2}>
+                    <div>Item 1</div>
+                    <div>Item 2</div>
+                    <div>Item 3</div>
+                </Grid>
+            </Box>
+        </Flex>
+    );
+}
+```
+
+### Dialog Component
+
+Create modal dialogs with the Dialog component:
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue/components';
+
+function DialogExample() {
+    return (
+        <Dialog.Root>
+            <Dialog.Trigger asChild>
+                <Button>Open Dialog</Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+                <Dialog.Overlay />
+                <Dialog.Content>
+                    <Dialog.Title>Dialog Title</Dialog.Title>
+                    <Dialog.Description>
+                        This is a dialog description.
+                    </Dialog.Description>
+                    <Dialog.Close asChild>
+                        <Button>Close</Button>
+                    </Dialog.Close>
+                </Dialog.Content>
+            </Dialog.Portal>
+        </Dialog.Root>
+    );
+}
+```
+
+## Using the Theme Provider
+
+Wrap your application with `ThemeProvider` to enable theming:
+
+```tsx
+import { ThemeProvider } from '@frontify/fondue/components';
+import "@frontify/fondue/tokens/base";
+
+function App() {
+    return (
+        <ThemeProvider theme="light">
+            {/* Your app components */}
+        </ThemeProvider>
+    );
+}
+```
+
+**Theme Options:**
+- `theme`: `"light"` | `"dark"`
+- `dir`: `"ltr"` | `"rtl"` (default: `"ltr"`)
+- `translations`: Custom translations object
+
+<Note>
+  ThemeProvider supports nesting. The closest provider will be used for components.
+</Note>
+
+```tsx
+<ThemeProvider theme="light">
+    <ComponentUsingLightTheme />
+    <ThemeProvider theme="dark">
+        <ComponentUsingDarkTheme />
+    </ThemeProvider>
+</ThemeProvider>
+```
+
+## Available Components
+
+Fondue provides a comprehensive set of components:
+
+- **Form Controls**: Button, Checkbox, Switch, Slider, TextInput, Textarea, RadioList, Select, DatePicker, ColorPicker
+- **Layout**: Box, Flex, Grid, Section, Divider, ScrollArea
+- **Navigation**: Tabs, Link, SegmentedControl
+- **Overlays**: Dialog, Flyout, Dropdown, Tooltip
+- **Feedback**: Notice, LoadingBar, LoadingCircle, Badge, Tag
+- **Data Display**: Table, Accordion, Label, Heading, Text
+
+<Tip>
+  Browse all components in the [Fondue Storybook](https://fondue-components.frontify.com).
+</Tip>
+
+## Component Lifecycle Badges
+
+Each component in Storybook has a lifecycle badge indicating its status:
+
+- **Released**: Stable and ready for production use
+- **Beta**: Available for testing but may have breaking changes
+- **Deprecated**: Scheduled for removal in future versions
+- **Legacy**: Old components available in `@frontify/fondue` package
+
+## Accessibility
+
+All Fondue components follow accessibility best practices:
+
+- Support for keyboard navigation
+- ARIA attributes for screen readers
+- Focus management
+- Color contrast compliance
+
+Always provide appropriate `aria-label`, `aria-labelledby`, or `aria-describedby` props when needed:
+
+```tsx
+<Button aria-label="Close dialog" aspect="square">
+    <IconClose size={16} />
+</Button>
+```
+
+## TypeScript Support
+
+Fondue is built with TypeScript and provides full type definitions:
+
+```tsx
+import { type ButtonProps } from '@frontify/fondue/components';
+
+const MyButton: React.FC<ButtonProps> = (props) => {
+    return <Button {...props} />;
+};
+```
+
+## Next Steps
+
+- [Learn about using icons](/guides/using-icons)
+- [Explore chart components](/guides/using-charts)
+- [Configure Tailwind integration](/guides/tailwind-integration)
+- [View the component reference](/api/components/overview)

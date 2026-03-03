@@ -1,0 +1,245 @@
+---
+title: Heading
+description: A typography component for rendering headings with consistent styling across different sizes, weights, and colors.
+---
+
+The `Heading` component provides a flexible way to render headings with various semantic HTML elements while maintaining consistent typography styles. It supports multiple sizes, weights, and colors.
+
+## Import
+
+```typescript
+import { Heading } from '@frontify/fondue';
+```
+
+## Usage
+
+<CodeGroup>
+
+```tsx Basic Example
+import { Heading } from '@frontify/fondue';
+
+function Example() {
+  return <Heading>Hello World</Heading>;
+}
+```
+
+```tsx Semantic Heading
+import { Heading } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Heading as="h1" size="xx-large" weight="strong">
+      Page Title
+    </Heading>
+  );
+}
+```
+
+```tsx Different Sizes
+import { Heading } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Heading size="xx-large">XX-Large Heading</Heading>
+      <Heading size="x-large">X-Large Heading</Heading>
+      <Heading size="large">Large Heading</Heading>
+      <Heading size="medium">Medium Heading</Heading>
+    </>
+  );
+}
+```
+
+```tsx Colored Headings
+import { Heading } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Heading color="default">Default Color</Heading>
+      <Heading color="weak">Weak Color</Heading>
+      <Heading color="interactive">Interactive Color</Heading>
+      <Heading color="negative">Negative Color</Heading>
+      <Heading color="positive">Positive Color</Heading>
+      <Heading color="warning">Warning Color</Heading>
+    </>
+  );
+}
+```
+
+</CodeGroup>
+
+## Props
+
+<ParamField path="as" type="'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span' | 'p'" default="'span'">
+  The HTML element to render. Choose the appropriate semantic heading level (h1-h6) for document structure, or use 'span' or 'p' for non-semantic headings.
+</ParamField>
+
+<ParamField path="size" type="'medium' | 'large' | 'x-large' | 'xx-large'" default="'medium'">
+  The size of the heading text.
+  
+  - `medium` - Standard heading size
+  - `large` - Larger heading size
+  - `x-large` - Extra large heading size
+  - `xx-large` - Double extra large heading size
+</ParamField>
+
+<ParamField path="weight" type="'default' | 'strong'" default="'default'">
+  The font weight of the heading.
+  
+  - `default` - Normal font weight
+  - `strong` - Bold font weight
+</ParamField>
+
+<ParamField path="color" type="'default' | 'weak' | 'x-weak' | 'disabled' | 'negative' | 'positive' | 'warning' | 'interactive'" default="'default'">
+  The color of the heading text.
+  
+  - `default` - Default text color
+  - `weak` - Slightly subdued color
+  - `x-weak` - More subdued color
+  - `disabled` - Disabled state color
+  - `negative` - Error or destructive color
+  - `positive` - Success or positive color
+  - `warning` - Warning or cautionary color
+  - `interactive` - Interactive element color (links, buttons)
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the heading.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the heading.
+</ParamField>
+
+<ParamField path="data-test-id" type="string" default="'fondue-heading'">
+  Test identifier for the component.
+</ParamField>
+
+### Accessibility Props
+
+<ParamField path="role" type="string">
+  ARIA role attribute. Usually not needed for semantic heading elements.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the heading.
+</ParamField>
+
+<ParamField path="aria-hidden" type="boolean">
+  Whether the heading should be hidden from assistive technologies.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this heading.
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this heading.
+</ParamField>
+
+<ParamField path="aria-expanded" type="boolean">
+  Whether the heading controls an expandable section.
+</ParamField>
+
+<ParamField path="aria-haspopup" type="boolean | 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'>">
+  Indicates the heading triggers a popup.
+</ParamField>
+
+## Types
+
+### HeadingSize
+
+```typescript
+type HeadingSize = 'medium' | 'large' | 'x-large' | 'xx-large';
+```
+
+### HeadingWeight
+
+```typescript
+type HeadingWeight = 'default' | 'strong';
+```
+
+### HeadingColor
+
+```typescript
+type HeadingColor = 
+  | 'default' 
+  | 'weak' 
+  | 'x-weak' 
+  | 'disabled' 
+  | 'negative' 
+  | 'positive' 
+  | 'warning' 
+  | 'interactive';
+```
+
+## Examples
+
+### Page Header Hierarchy
+
+```tsx
+<>
+  <Heading as="h1" size="xx-large" weight="strong">
+    Main Page Title
+  </Heading>
+  
+  <Heading as="h2" size="x-large">
+    Section Title
+  </Heading>
+  
+  <Heading as="h3" size="large">
+    Subsection Title
+  </Heading>
+  
+  <Heading as="h4" size="medium">
+    Minor Heading
+  </Heading>
+</>
+```
+
+### Status Messages
+
+```tsx
+<>
+  <Heading color="positive" size="large">
+    Success! Your changes have been saved.
+  </Heading>
+  
+  <Heading color="negative" size="large">
+    Error: Unable to process request.
+  </Heading>
+  
+  <Heading color="warning" size="large">
+    Warning: This action cannot be undone.
+  </Heading>
+</>
+```
+
+### Card Title
+
+```tsx
+<div className="card">
+  <Heading as="h3" size="large" weight="strong">
+    Card Title
+  </Heading>
+  <p>Card content goes here...</p>
+</div>
+```
+
+### Visual Heading (Non-semantic)
+
+```tsx
+{/* When you need heading styles without semantic meaning */}
+<Heading as="span" size="x-large" weight="strong">
+  Stylized Text
+</Heading>
+```
+
+<Note>
+  Choose the `as` prop based on document structure and semantics, not visual appearance. Use the `size` and `weight` props to control the visual style independently of the semantic level.
+</Note>
+
+<Note>
+  For proper document structure, each page should have one `h1` element, and heading levels should not skip (e.g., don't jump from `h2` to `h4`).
+</Note>

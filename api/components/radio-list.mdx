@@ -1,0 +1,307 @@
+---
+title: Radio List
+description: Single selection from a group of mutually exclusive options
+---
+
+The RadioList component allows users to select a single option from a group of choices.
+
+## Import
+
+```tsx
+import { RadioList } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { RadioList } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MyRadioList() {
+  const [value, setValue] = useState('option1');
+
+  return (
+    <RadioList.Root value={value} onValueChange={setValue}>
+      <RadioList.RadioButton id="opt1" value="option1" />
+      <label htmlFor="opt1">Option 1</label>
+      
+      <RadioList.RadioButton id="opt2" value="option2" />
+      <label htmlFor="opt2">Option 2</label>
+    </RadioList.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `RadioList.Root` - Container managing selection state
+- `RadioList.RadioButton` - Individual radio button
+
+## RadioList.Root
+
+<ParamField path="value" type="string">
+  Controlled selected value
+</ParamField>
+
+<ParamField path="onValueChange" type="(value: string) => void">
+  Callback when selection changes
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable all radio buttons
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Make all radio buttons read-only
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Mark group as required in forms
+</ParamField>
+
+<ParamField path="orientation" type="'vertical' | 'horizontal'">
+  Layout direction
+</ParamField>
+
+<ParamField path="emphasis" type="'default' | 'highlight'" default="'default'">
+  Visual emphasis level
+</ParamField>
+
+<ParamField path="asChild" type="boolean">
+  Merge props with child element
+</ParamField>
+
+## RadioList.RadioButton
+
+<ParamField path="id" type="string" required>
+  HTML id attribute
+</ParamField>
+
+<ParamField path="value" type="string" required>
+  Value of this radio option
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable this specific radio button
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Make this radio button read-only
+</ParamField>
+
+## Examples
+
+### Vertical Layout
+
+```tsx
+import { RadioList, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function VerticalRadioList() {
+  const [value, setValue] = useState('small');
+
+  return (
+    <RadioList.Root 
+      value={value} 
+      onValueChange={setValue}
+      orientation="vertical"
+    >
+      <div>
+        <RadioList.RadioButton id="size-small" value="small" />
+        <Label htmlFor="size-small">Small</Label>
+      </div>
+      <div>
+        <RadioList.RadioButton id="size-medium" value="medium" />
+        <Label htmlFor="size-medium">Medium</Label>
+      </div>
+      <div>
+        <RadioList.RadioButton id="size-large" value="large" />
+        <Label htmlFor="size-large">Large</Label>
+      </div>
+    </RadioList.Root>
+  );
+}
+```
+
+### Horizontal Layout
+
+```tsx
+import { RadioList, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function HorizontalRadioList() {
+  const [value, setValue] = useState('yes');
+
+  return (
+    <RadioList.Root 
+      value={value} 
+      onValueChange={setValue}
+      orientation="horizontal"
+    >
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+        <RadioList.RadioButton id="yes" value="yes" />
+        <Label htmlFor="yes">Yes</Label>
+      </div>
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+        <RadioList.RadioButton id="no" value="no" />
+        <Label htmlFor="no">No</Label>
+      </div>
+    </RadioList.Root>
+  );
+}
+```
+
+### With Descriptions
+
+```tsx
+import { RadioList, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function RadioWithDescriptions() {
+  const [value, setValue] = useState('basic');
+
+  return (
+    <RadioList.Root value={value} onValueChange={setValue}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <RadioList.RadioButton id="basic" value="basic" />
+          <Label htmlFor="basic">Basic Plan</Label>
+        </div>
+        <p style={{ marginLeft: '28px', color: '#666' }}>
+          $9/month - Perfect for individuals
+        </p>
+      </div>
+      
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <RadioList.RadioButton id="pro" value="pro" />
+          <Label htmlFor="pro">Pro Plan</Label>
+        </div>
+        <p style={{ marginLeft: '28px', color: '#666' }}>
+          $29/month - For growing teams
+        </p>
+      </div>
+      
+      <div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <RadioList.RadioButton id="enterprise" value="enterprise" />
+          <Label htmlFor="enterprise">Enterprise</Label>
+        </div>
+        <p style={{ marginLeft: '28px', color: '#666' }}>
+          Custom pricing - For large organizations
+        </p>
+      </div>
+    </RadioList.Root>
+  );
+}
+```
+
+### Disabled Options
+
+```tsx
+import { RadioList, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function DisabledOptions() {
+  const [value, setValue] = useState('option1');
+
+  return (
+    <RadioList.Root value={value} onValueChange={setValue}>
+      <div>
+        <RadioList.RadioButton id="opt1" value="option1" />
+        <Label htmlFor="opt1">Available Option</Label>
+      </div>
+      <div>
+        <RadioList.RadioButton id="opt2" value="option2" disabled />
+        <Label htmlFor="opt2">Disabled Option</Label>
+      </div>
+      <div>
+        <RadioList.RadioButton id="opt3" value="option3" />
+        <Label htmlFor="opt3">Another Available Option</Label>
+      </div>
+    </RadioList.Root>
+  );
+}
+```
+
+### Required Selection
+
+```tsx
+import { RadioList, Label, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function RequiredRadioList() {
+  const [value, setValue] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!value) {
+      alert('Please select an option');
+      return;
+    }
+    console.log('Selected:', value);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <fieldset>
+        <legend>Choose your preference *</legend>
+        <RadioList.Root 
+          value={value} 
+          onValueChange={setValue}
+          required
+        >
+          <div>
+            <RadioList.RadioButton id="pref1" value="option1" />
+            <Label htmlFor="pref1">Option 1</Label>
+          </div>
+          <div>
+            <RadioList.RadioButton id="pref2" value="option2" />
+            <Label htmlFor="pref2">Option 2</Label>
+          </div>
+        </RadioList.Root>
+      </fieldset>
+      <Button type="submit">Submit</Button>
+    </form>
+  );
+}
+```
+
+### Read-Only
+
+```tsx
+import { RadioList, Label } from '@frontify/fondue';
+
+function ReadOnlyRadioList() {
+  return (
+    <RadioList.Root value="selected" readOnly>
+      <div>
+        <RadioList.RadioButton id="ro1" value="selected" />
+        <Label htmlFor="ro1">Selected Option (Read-only)</Label>
+      </div>
+      <div>
+        <RadioList.RadioButton id="ro2" value="other" />
+        <Label htmlFor="ro2">Other Option</Label>
+      </div>
+    </RadioList.Root>
+  );
+}
+```
+
+## Accessibility
+
+- ARIA radiogroup role
+- Keyboard navigation with Arrow keys
+- Space to select
+- Proper focus management
+- Read-only state announced
+- Required attribute for forms
+- RTL support
+
+<Note>
+  RadioList ensures only one option can be selected at a time. Use Checkbox for multiple selections.
+</Note>
+
+<Tip>
+  Always pair RadioList.RadioButton with Label components for better accessibility and larger click targets.
+</Tip>

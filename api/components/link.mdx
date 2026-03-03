@@ -1,0 +1,264 @@
+---
+title: Link
+description: Navigation hyperlink with routing integration and accessibility features
+---
+
+The Link component provides navigation with support for custom routing, styling variants, and accessibility features.
+
+## Import
+
+```tsx
+import { Link } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function MyLink() {
+  return <Link href="/about">About Us</Link>;
+}
+```
+
+## Props
+
+<ParamField path="href" type="string" required>
+  URL to navigate to
+</ParamField>
+
+<ParamField path="size" type="'xx-small' | 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'xx-large'" default="'medium'">
+  Text size
+</ParamField>
+
+<ParamField path="weight" type="'regular' | 'medium' | 'bold'" default="'regular'">
+  Font weight
+</ParamField>
+
+<ParamField path="color" type="'primary' | 'secondary' | 'error' | 'success' | 'warning' | 'highlight'" default="'primary'">
+  Text color
+</ParamField>
+
+<ParamField path="onContainer" type="'secondary' | 'disabled' | 'error' | 'success' | 'warning' | 'highlight'">
+  Color when used on colored backgrounds
+</ParamField>
+
+<ParamField path="truncate" type="boolean" default="false">
+  Truncate text with ellipsis
+</ParamField>
+
+<ParamField path="wrap" type="'wrap' | 'nowrap'" default="'nowrap'">
+  Text wrapping behavior
+</ParamField>
+
+<ParamField path="underline" type="'auto' | 'always' | 'hover' | 'none'" default="'auto'">
+  Underline behavior
+</ParamField>
+
+<ParamField path="target" type="string" default="'_self'">
+  Target attribute for the link
+</ParamField>
+
+<ParamField path="rel" type="string" default="'noopener noreferrer'">
+  Rel attribute for the link
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the link
+</ParamField>
+
+<ParamField path="onPress" type="(event: MouseEvent<HTMLAnchorElement>) => void">
+  Click handler
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label
+</ParamField>
+
+## Examples
+
+### Sizes
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function LinkSizes() {
+  return (
+    <div>
+      <Link href="#" size="small">Small Link</Link>
+      <Link href="#" size="medium">Medium Link</Link>
+      <Link href="#" size="large">Large Link</Link>
+    </div>
+  );
+}
+```
+
+### Colors
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function LinkColors() {
+  return (
+    <div>
+      <Link href="#" color="primary">Primary</Link>
+      <Link href="#" color="secondary">Secondary</Link>
+      <Link href="#" color="error">Error</Link>
+      <Link href="#" color="success">Success</Link>
+    </div>
+  );
+}
+```
+
+### Weights
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function LinkWeights() {
+  return (
+    <div>
+      <Link href="#" weight="regular">Regular</Link>
+      <Link href="#" weight="medium">Medium</Link>
+      <Link href="#" weight="bold">Bold</Link>
+    </div>
+  );
+}
+```
+
+### Underline Variants
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function LinkUnderlines() {
+  return (
+    <div>
+      <Link href="#" underline="auto">Auto</Link>
+      <Link href="#" underline="always">Always</Link>
+      <Link href="#" underline="hover">On Hover</Link>
+      <Link href="#" underline="none">No Underline</Link>
+    </div>
+  );
+}
+```
+
+### External Link
+
+```tsx
+import { Link } from '@frontify/fondue';
+import { IconExternalLink } from '@frontify/fondue-icons';
+
+function ExternalLink() {
+  return (
+    <Link
+      href="https://example.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Visit Example.com
+      <IconExternalLink size={16} />
+    </Link>
+  );
+}
+```
+
+### Truncated Link
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function TruncatedLink() {
+  return (
+    <div style={{ maxWidth: '200px' }}>
+      <Link href="#" truncate>
+        This is a very long link text that will be truncated
+      </Link>
+    </div>
+  );
+}
+```
+
+### On Colored Background
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function LinkOnBackground() {
+  return (
+    <div style={{ background: '#6366f1', padding: '20px' }}>
+      <Link href="#" onContainer="secondary">
+        Link on colored background
+      </Link>
+    </div>
+  );
+}
+```
+
+### Disabled Link
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function DisabledLink() {
+  return (
+    <Link href="#" disabled>
+      Disabled Link
+    </Link>
+  );
+}
+```
+
+### Navigation Menu
+
+```tsx
+import { Link } from '@frontify/fondue';
+
+function Navigation() {
+  return (
+    <nav>
+      <Link href="/" weight="medium">Home</Link>
+      <Link href="/products" weight="medium">Products</Link>
+      <Link href="/about" weight="medium">About</Link>
+      <Link href="/contact" weight="medium">Contact</Link>
+    </nav>
+  );
+}
+```
+
+## Router Integration
+
+The Link component integrates with your router via the RouterProvider:
+
+```tsx
+import { RouterProvider } from '@frontify/fondue';
+import { useNavigate, useHref } from 'react-router-dom';
+
+function App() {
+  const navigate = useNavigate();
+  const useHrefHook = useHref;
+
+  return (
+    <RouterProvider navigate={navigate} useHref={useHrefHook}>
+      {/* Your app with Link components */}
+    </RouterProvider>
+  );
+}
+```
+
+## Accessibility
+
+- Semantic anchor element
+- Keyboard accessible
+- Clear focus indicators
+- Supports ARIA labels
+- Disabled state prevents navigation
+- Proper rel attributes for external links
+
+<Note>
+  Links use `onPress` instead of `onClick` to integrate with the router. The component prevents default navigation and uses the router's navigate function.
+</Note>
+
+<Tip>
+  Use `target="_blank"` with `rel="noopener noreferrer"` for external links to improve security and performance.
+</Tip>

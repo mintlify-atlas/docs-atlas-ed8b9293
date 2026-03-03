@@ -1,0 +1,298 @@
+---
+title: Dialog
+description: Modal overlay for focused interactions and important content
+---
+
+The Dialog component displays content in a modal overlay, blocking interaction with the rest of the page until dismissed.
+
+## Import
+
+```tsx
+import { Dialog } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue';
+
+function MyDialog() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>
+        <Button>Open Dialog</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Dialog Title</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          Dialog content goes here
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Button>Close</Button>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `Dialog.Root` - Container managing dialog state
+- `Dialog.Trigger` - Element that opens the dialog
+- `Dialog.Content` - Main dialog container
+- `Dialog.Header` - Header section with optional close button
+- `Dialog.Title` - Accessible title (required for accessibility)
+- `Dialog.Description` - Accessible description
+- `Dialog.Body` - Main content area
+- `Dialog.Footer` - Footer section for actions
+- `Dialog.Close` - Wrapper to make child close the dialog
+- `Dialog.SideContent` - Optional sidebar content
+
+## Dialog.Root
+
+<ParamField path="modal" type="boolean" default="false">
+  Whether to disable interaction with rest of page
+</ParamField>
+
+<ParamField path="open" type="boolean">
+  Controlled open state
+</ParamField>
+
+<ParamField path="onOpenChange" type="(open: boolean) => void">
+  Callback when open state changes
+</ParamField>
+
+## Dialog.Trigger
+
+<ParamField path="asChild" type="boolean" default="true">
+  Merge props with child element
+</ParamField>
+
+## Dialog.Content
+
+<ParamField path="rounded" type="boolean" default="true">
+  Add rounded corners to dialog
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'" default="'compact'">
+  Internal padding of the dialog
+</ParamField>
+
+<ParamField path="verticalAlign" type="'top' | 'center'" default="'center'">
+  Vertical alignment on screen
+</ParamField>
+
+<ParamField path="maxWidth" type="string" default="'800px'">
+  Maximum width of dialog
+</ParamField>
+
+<ParamField path="minWidth" type="string" default="'400px'">
+  Minimum width of dialog
+</ParamField>
+
+<ParamField path="minHeight" type="string" default="'200px'">
+  Minimum height of dialog
+</ParamField>
+
+<ParamField path="showUnderlay" type="boolean" default="false">
+  Show dark background overlay
+</ParamField>
+
+<ParamField path="onEscapeKeyDown" type="(event: KeyboardEvent) => void">
+  Handler for Escape key press
+</ParamField>
+
+## Dialog.Header
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'">
+  Override default padding
+</ParamField>
+
+<ParamField path="showBorder" type="boolean" default="true">
+  Show border at bottom of header
+</ParamField>
+
+<ParamField path="showCloseButton" type="boolean" default="true">
+  Show close button in header
+</ParamField>
+
+## Dialog.Body
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'">
+  Override default padding
+</ParamField>
+
+## Dialog.Footer
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'">
+  Override default padding
+</ParamField>
+
+<ParamField path="showBorder" type="boolean" default="true">
+  Show border at top of footer
+</ParamField>
+
+## Examples
+
+### Controlled Dialog
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledDialog() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger>
+        <Button>Open</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Controlled Dialog</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          Content here
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Button onClick={() => setOpen(false)}>Close</Button>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+### With Description
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue';
+
+function DialogWithDescription() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>
+        <Button>Open</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Delete Account</Dialog.Title>
+          <Dialog.Description>
+            This action cannot be undone. Your account will be permanently deleted.
+          </Dialog.Description>
+        </Dialog.Header>
+        <Dialog.Footer>
+          <Dialog.Close>
+            <Button emphasis="weak">Cancel</Button>
+          </Dialog.Close>
+          <Button variant="danger">Delete</Button>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+### With Underlay
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue';
+
+function DialogWithUnderlay() {
+  return (
+    <Dialog.Root modal>
+      <Dialog.Trigger>
+        <Button>Open</Button>
+      </Dialog.Trigger>
+      <Dialog.Content showUnderlay>
+        <Dialog.Header>
+          <Dialog.Title>Modal Dialog</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          This dialog blocks the background
+        </Dialog.Body>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+### Custom Size
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue';
+
+function LargeDialog() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>
+        <Button>Open Large Dialog</Button>
+      </Dialog.Trigger>
+      <Dialog.Content
+        maxWidth="1200px"
+        minHeight="600px"
+      >
+        <Dialog.Header>
+          <Dialog.Title>Large Dialog</Dialog.Title>
+        </Dialog.Header>
+        <Dialog.Body>
+          Lots of content here
+        </Dialog.Body>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+### With Side Content
+
+```tsx
+import { Dialog, Button } from '@frontify/fondue';
+
+function DialogWithSidebar() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>
+        <Button>Open</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.SideContent>
+          <nav>
+            <a href="#section1">Section 1</a>
+            <a href="#section2">Section 2</a>
+          </nav>
+        </Dialog.SideContent>
+        <div>
+          <Dialog.Header>
+            <Dialog.Title>Dialog with Sidebar</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>
+            Main content
+          </Dialog.Body>
+        </div>
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Focus trap keeps focus within dialog
+- Escape key closes dialog
+- Dialog.Title required for screen readers
+- Focus returns to trigger on close
+- ARIA attributes for modal semantics
+- Portal rendering for proper stacking
+
+<Note>
+  Always include `Dialog.Title` for accessibility, even if visually hidden using the `screenReaderOnly` prop.
+</Note>
+
+<Tip>
+  Use `modal={true}` and `showUnderlay={true}` for important actions that require user attention.
+</Tip>

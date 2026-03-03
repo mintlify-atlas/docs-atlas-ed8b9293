@@ -1,0 +1,339 @@
+---
+title: LineChart
+description: Visualize time-series data with line series and area fills
+---
+
+# LineChart
+
+The LineChart component visualizes trends over time with line series. It supports multiple data series, area fills, glyphs, missing data handling, and mark lines.
+
+## Import
+
+```tsx
+import { LineChart } from '@frontify/fondue-charts';
+import '@frontify/fondue-charts/styles';
+```
+
+## Basic Usage
+
+<CodeGroup>
+```tsx Single Series
+import { LineChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Revenue',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 1200 },
+      { timestamp: new Date('2024-02-01'), value: 1800 },
+      { timestamp: new Date('2024-03-01'), value: 1600 },
+      { timestamp: new Date('2024-04-01'), value: 2100 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      width={800}
+      valueFormatter={(value) => `$${value}`}
+    />
+  );
+}
+```
+
+```tsx Multiple Series
+import { LineChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Austin',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 75 },
+      { timestamp: new Date('2024-02-01'), value: 80 },
+    ],
+  },
+  {
+    name: 'New York',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 45 },
+      { timestamp: new Date('2024-02-01'), value: 50 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      width={800}
+      valueFormatter={(value) => `${value}°F`}
+    />
+  );
+}
+```
+
+```tsx With Mark Line
+import { LineChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      width={800}
+      markLine={{ value: 32, name: 'Freezing' }}
+      valueFormatter={(value) => `${value}°F`}
+    />
+  );
+}
+```
+</CodeGroup>
+
+## Props
+
+<ParamField path="series" type="LineChartSeries[]" required>
+  An array of up to three series to be displayed in the chart. Each series contains a name and an array of data points with timestamps.
+  
+  ```tsx
+  type LineChartSeries = {
+    name: string;
+    dataPoints: LineChartDataPoint[];
+  };
+  
+  type LineChartDataPoint = {
+    timestamp: Date;
+    value: number | null;
+    description?: string;
+    valueContext?: string;
+  };
+  ```
+</ParamField>
+
+<ParamField path="height" type="number" required>
+  The height of the chart in pixels.
+</ParamField>
+
+<ParamField path="width" type="number">
+  The width of the chart in pixels. If not provided, the chart will adjust its width to the container.
+</ParamField>
+
+<ParamField path="hideGlyphs" type="boolean" default="false">
+  Whether to hide the glyphs (dots) on the line chart. Useful for small charts with dense data.
+</ParamField>
+
+<ParamField path="hideArea" type="boolean" default="false">
+  Hides the area fill under the lines if set to true.
+</ParamField>
+
+<ParamField path="hideLegend" type="boolean" default="false">
+  Hides the legend if set to true.
+</ParamField>
+
+<ParamField path="legendPosition" type="'top' | 'bottom'" default="'top'">
+  Controls whether the legend is placed above or below the chart.
+</ParamField>
+
+<ParamField path="highlightNegativeValues" type="boolean" default="false">
+  Renders all negative values in red if set to true.
+</ParamField>
+
+<ParamField path="missingValueLabel" type="string" default="'-'">
+  The label to be displayed for missing values in the tooltip.
+  
+  ```tsx
+  missingValueLabel="No data"
+  ```
+</ParamField>
+
+<ParamField path="locale" type="string">
+  The locale to be used for formatting the date axis labels. Defaults to browser locale.
+  
+  ```tsx
+  locale="en-US"
+  ```
+</ParamField>
+
+<ParamField path="markLine" type="MarkLineProps">
+  Creates a horizontal line on the chart, marking a specific value.
+  
+  ```tsx
+  type MarkLineProps = {
+    name: string;
+    value: number;
+  };
+  ```
+  
+  Example:
+  ```tsx
+  markLine={{ value: 100, name: 'Target' }}
+  ```
+</ParamField>
+
+<ParamField path="valueFormatter" type="(value: number) => string">
+  An optional function to format the displayed values (for example for adding units).
+  
+  ```tsx
+  valueFormatter={(value) => `${value.toFixed(2)}°F`}
+  ```
+</ParamField>
+
+## Advanced Usage
+
+### Handling Missing Data
+
+```tsx
+import { LineChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Temperature',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 75 },
+      { timestamp: new Date('2024-01-02'), value: null }, // Missing data
+      { timestamp: new Date('2024-01-03'), value: 80 },
+      { timestamp: new Date('2024-01-04'), value: null }, // Missing data
+      { timestamp: new Date('2024-01-05'), value: 78 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      missingValueLabel="No reading"
+      valueFormatter={(value) => `${value}°F`}
+    />
+  );
+}
+```
+
+<Note>
+  The LineChart component automatically handles gaps in data by setting the `value` to `null`. The chart will show a break in the line and display the `missingValueLabel` in the tooltip.
+</Note>
+
+### With Value Context
+
+```tsx
+import { LineChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'New York',
+    dataPoints: [
+      { 
+        timestamp: new Date('2024-01-01'), 
+        value: 45,
+        valueContext: 'Difference with Austin is -30°F'
+      },
+      { 
+        timestamp: new Date('2024-02-01'), 
+        value: 50,
+        valueContext: 'Difference with Austin is -30°F'
+      },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      valueFormatter={(value) => `${value}°F`}
+    />
+  );
+}
+```
+
+### Highlighting Negative Values
+
+```tsx
+import { LineChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Profit/Loss',
+    dataPoints: [
+      { timestamp: new Date('2024-01-01'), value: 100 },
+      { timestamp: new Date('2024-02-01'), value: -50 },
+      { timestamp: new Date('2024-03-01'), value: 75 },
+      { timestamp: new Date('2024-04-01'), value: -25 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      highlightNegativeValues
+      markLine={{ value: 0, name: 'Break Even' }}
+      valueFormatter={(value) => `$${value}`}
+    />
+  );
+}
+```
+
+<Tip>
+  Use `highlightNegativeValues` when you want to visually emphasize negative values in your data, such as losses, deficits, or below-zero temperatures.
+</Tip>
+
+### Without Area Fill
+
+```tsx
+import { LineChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <LineChart
+      series={data}
+      height={400}
+      hideArea
+      hideGlyphs
+    />
+  );
+}
+```
+
+## Examples
+
+### Custom Locale
+
+```tsx
+<LineChart
+  series={data}
+  height={400}
+  locale="de-DE"
+  valueFormatter={(value) => `${value}°C`}
+/>
+```
+
+### Responsive Width
+
+```tsx
+<div style={{ width: '100%' }}>
+  <LineChart
+    series={data}
+    height={400}
+    // width is omitted to make it responsive
+  />
+</div>
+```
+
+### Dense Data Without Glyphs
+
+```tsx
+<LineChart
+  series={data}
+  height={400}
+  hideGlyphs
+  valueFormatter={(value) => value.toFixed(2)}
+/>
+```

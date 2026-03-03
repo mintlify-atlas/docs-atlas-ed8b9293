@@ -1,0 +1,284 @@
+---
+title: Spacing Tokens
+description: Consistent spacing scale for layout and component spacing in Fondue
+---
+
+## Overview
+
+Fondue provides a 7-step spacing scale for consistent margins, padding, and gaps throughout your interface.
+
+## Spacing Scale
+
+The spacing system uses a t-shirt sizing convention with values in rem units:
+
+```css
+--spacing-xx-small: 0.25rem;  /* 4px */
+--spacing-x-small: 0.5rem;    /* 8px */
+--spacing-small: 0.75rem;     /* 12px */
+--spacing-medium: 1rem;       /* 16px */
+--spacing-large: 1.5rem;      /* 24px */
+--spacing-x-large: 2rem;      /* 32px */
+--spacing-xx-large: 2.5rem;   /* 40px */
+```
+
+<Note>
+All spacing values are in `rem` units to scale proportionally with the user's font size preferences, improving accessibility.
+</Note>
+
+## CSS Variable Usage
+
+<CodeGroup>
+```css Padding
+.component {
+  padding: var(--spacing-medium);
+  padding-block: var(--spacing-small);
+  padding-inline: var(--spacing-large);
+}
+```
+
+```css Margin
+.component {
+  margin-bottom: var(--spacing-large);
+  margin-inline: var(--spacing-x-large);
+}
+```
+
+```css Gap (Flexbox/Grid)
+.container {
+  display: flex;
+  gap: var(--spacing-medium);
+}
+
+.grid {
+  display: grid;
+  column-gap: var(--spacing-large);
+  row-gap: var(--spacing-small);
+}
+```
+</CodeGroup>
+
+## Tailwind Usage
+
+Spacing tokens are available through Tailwind's spacing scale:
+
+<Tabs>
+  <Tab title="Padding">
+    ```jsx
+    {/* All sides */}
+    <div className="p-spacing-medium">
+    
+    {/* Vertical & horizontal */}
+    <div className="px-spacing-large py-spacing-small">
+    
+    {/* Individual sides */}
+    <div className="pt-spacing-x-large pb-spacing-medium pl-spacing-small pr-spacing-large">
+    
+    {/* Logical properties */}
+    <div className="ps-spacing-medium pe-spacing-large">
+    ```
+  </Tab>
+
+  <Tab title="Margin">
+    ```jsx
+    {/* All sides */}
+    <div className="m-spacing-medium">
+    
+    {/* Vertical & horizontal */}
+    <div className="mx-spacing-large my-spacing-small">
+    
+    {/* Individual sides */}
+    <div className="mt-spacing-x-large mb-spacing-medium ml-spacing-small mr-spacing-large">
+    
+    {/* Auto margin */}
+    <div className="mx-auto mt-spacing-large">
+    ```
+  </Tab>
+
+  <Tab title="Gap">
+    ```jsx
+    {/* Flexbox gap */}
+    <div className="flex gap-spacing-medium">
+      <div>Item 1</div>
+      <div>Item 2</div>
+    </div>
+    
+    {/* Grid gap */}
+    <div className="grid gap-spacing-large">
+      <div>Cell 1</div>
+      <div>Cell 2</div>
+    </div>
+    
+    {/* Different row/column gaps */}
+    <div className="grid gap-x-spacing-large gap-y-spacing-small">
+    ```
+  </Tab>
+
+  <Tab title="Space Between">
+    ```jsx
+    {/* Space between children */}
+    <div className="space-y-spacing-medium">
+      <div>Item 1</div>
+      <div>Item 2</div>
+      <div>Item 3</div>
+    </div>
+    
+    <div className="flex space-x-spacing-large">
+      <div>Item 1</div>
+      <div>Item 2</div>
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+## React Component Examples
+
+<CodeGroup>
+```jsx Card Component
+export function Card({ children }) {
+  return (
+    <div className="p-spacing-large bg-surface rounded-border-radius-medium">
+      {children}
+    </div>
+  )
+}
+```
+
+```jsx Stack Layout
+export function Stack({ children, spacing = 'medium' }) {
+  return (
+    <div className={`flex flex-col gap-spacing-${spacing}`}>
+      {children}
+    </div>
+  )
+}
+
+// Usage
+<Stack spacing="large">
+  <Card>Item 1</Card>
+  <Card>Item 2</Card>
+</Stack>
+```
+
+```jsx Inline Layout
+export function Inline({ children }) {
+  return (
+    <div className="flex items-center gap-spacing-small">
+      {children}
+    </div>
+  )
+}
+```
+</CodeGroup>
+
+## Spacing Guidelines
+
+### Component Spacing
+
+| Use Case | Recommended Size | Token |
+|----------|-----------------|-------|
+| Icon to label | Extra small | `spacing-x-small` (8px) |
+| Between related items | Small | `spacing-small` (12px) |
+| Component padding | Medium | `spacing-medium` (16px) |
+| Between form fields | Large | `spacing-large` (24px) |
+| Section spacing | Extra large | `spacing-x-large` (32px) |
+| Major layout sections | Extra extra large | `spacing-xx-large` (40px) |
+
+### Layout Patterns
+
+<CodeGroup>
+```jsx Tight Spacing (Related Items)
+<div className="flex gap-spacing-x-small">
+  <Icon />
+  <span>Label</span>
+</div>
+```
+
+```jsx Comfortable Spacing (Form)
+<form className="space-y-spacing-large">
+  <FormField />
+  <FormField />
+  <FormField />
+</form>
+```
+
+```jsx Generous Spacing (Page Sections)
+<main className="space-y-spacing-xx-large">
+  <Section title="Overview" />
+  <Section title="Details" />
+  <Section title="Actions" />
+</main>
+```
+</CodeGroup>
+
+## Responsive Spacing
+
+Combine spacing tokens with Tailwind's responsive modifiers:
+
+```jsx
+<div className="p-spacing-small md:p-spacing-medium lg:p-spacing-large">
+  Responsive padding
+</div>
+
+<div className="gap-spacing-small sm:gap-spacing-medium lg:gap-spacing-x-large">
+  Responsive gap
+</div>
+```
+
+## Negative Spacing
+
+Use negative margins for overlapping layouts:
+
+```jsx
+<div className="-mt-spacing-medium">
+  Negative top margin
+</div>
+
+<div className="-mx-spacing-small">
+  Negative horizontal margin
+</div>
+```
+
+## Best Practices
+
+1. **Use consistent increments** - Stick to the 7-step scale instead of arbitrary values
+2. **Start with medium** - Use `spacing-medium` (16px) as the default and adjust from there
+3. **Match visual hierarchy** - Larger spacing indicates less relationship between elements
+4. **Prefer gap over margin** - Use `gap` in flex/grid containers for cleaner spacing
+5. **Consider touch targets** - Ensure interactive elements have at least `spacing-medium` (16px) spacing for usability
+
+<Note>
+**Accessibility:** Adequate spacing improves readability and makes interactive elements easier to target, especially on touch devices. Maintain at least `spacing-small` (12px) between clickable elements.
+</Note>
+
+## Common Patterns
+
+<CodeGroup>
+```jsx Button Group
+<div className="flex gap-spacing-small">
+  <Button>Cancel</Button>
+  <Button variant="primary">Save</Button>
+</div>
+```
+
+```jsx Form Layout
+<form className="space-y-spacing-large max-w-md">
+  <div className="space-y-spacing-x-small">
+    <Label>Email</Label>
+    <Input type="email" />
+  </div>
+  <div className="space-y-spacing-x-small">
+    <Label>Password</Label>
+    <Input type="password" />
+  </div>
+  <Button type="submit">Sign In</Button>
+</form>
+```
+
+```jsx Card Grid
+<div className="grid grid-cols-3 gap-spacing-large">
+  <Card />
+  <Card />
+  <Card />
+</div>
+```
+</CodeGroup>

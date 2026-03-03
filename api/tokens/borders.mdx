@@ -1,0 +1,512 @@
+---
+title: Border Tokens
+description: Border radius and width tokens for consistent edges and corners in Fondue
+---
+
+## Overview
+
+Fondue provides border radius and border width tokens to maintain consistent rounded corners and stroke weights throughout your interface.
+
+## Border Radius
+
+Four levels of corner rounding from subtle to pronounced:
+
+```css
+--border-radius-small: 0.125rem;   /* 2px */
+--border-radius-medium: 0.25rem;   /* 4px */
+--border-radius-large: 0.5rem;     /* 8px */
+--border-radius-x-large: 0.75rem;  /* 12px */
+```
+
+### CSS Variable Usage
+
+<CodeGroup>
+```css All Corners
+.card {
+  border-radius: var(--border-radius-medium);
+}
+```
+
+```css Individual Corners
+.header {
+  border-top-left-radius: var(--border-radius-large);
+  border-top-right-radius: var(--border-radius-large);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+```
+
+```css Logical Properties
+.element {
+  border-start-start-radius: var(--border-radius-medium);
+  border-start-end-radius: var(--border-radius-medium);
+}
+```
+</CodeGroup>
+
+### Tailwind Usage
+
+<Tabs>
+  <Tab title="All Corners">
+    ```jsx
+    {/* Small */}
+    <div className="rounded-border-radius-small">
+      Subtle rounding
+    </div>
+    
+    {/* Medium (default for most components) */}
+    <div className="rounded-border-radius-medium">
+      Standard rounding
+    </div>
+    
+    {/* Large */}
+    <div className="rounded-border-radius-large">
+      Pronounced rounding
+    </div>
+    
+    {/* Extra Large */}
+    <div className="rounded-border-radius-x-large">
+      Maximum rounding
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Individual Corners">
+    ```jsx
+    {/* Top corners */}
+    <div className="rounded-t-border-radius-medium">
+      Rounded top
+    </div>
+    
+    {/* Bottom corners */}
+    <div className="rounded-b-border-radius-medium">
+      Rounded bottom
+    </div>
+    
+    {/* Left/Right */}
+    <div className="rounded-l-border-radius-large">
+      Rounded left
+    </div>
+    
+    {/* Single corner */}
+    <div className="rounded-tl-border-radius-large">
+      Only top-left rounded
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Special Cases">
+    ```jsx
+    {/* Full circle/pill */}
+    <div className="rounded-full">
+      Perfect circle
+    </div>
+    
+    {/* No radius */}
+    <div className="rounded-none">
+      Sharp corners
+    </div>
+    
+    {/* Mixed radii */}
+    <div className="
+      rounded-tl-border-radius-large
+      rounded-tr-border-radius-medium
+      rounded-br-border-radius-small
+      rounded-bl-none
+    ">
+      Different corners
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+## Border Width
+
+Two standard border widths:
+
+```css
+--border-width-default: 1px;  /* Standard borders */
+--border-width-large: 2px;    /* Emphasized borders */
+```
+
+### CSS Variable Usage
+
+<CodeGroup>
+```css All Sides
+.container {
+  border: var(--border-width-default) solid var(--color-line-mid);
+}
+```
+
+```css Individual Sides
+.card {
+  border-bottom: var(--border-width-large) solid var(--color-primary);
+}
+```
+
+```css Styled Borders
+.input {
+  border: var(--border-width-default) solid var(--color-line-subtle);
+}
+
+.input:focus {
+  border-color: var(--color-focus-default);
+  border-width: var(--border-width-large);
+}
+```
+</CodeGroup>
+
+### Tailwind Usage
+
+<Tabs>
+  <Tab title="Border Width">
+    ```jsx
+    {/* Default border (1px) */}
+    <div className="border border-line-mid">
+      Standard border
+    </div>
+    
+    {/* Large border (2px) */}
+    <div className="border-2 border-primary">
+      Emphasized border
+    </div>
+    
+    {/* Individual sides */}
+    <div className="border-b-2 border-line-strong">
+      Bottom border only
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Border Color">
+    ```jsx
+    {/* Subtle borders */}
+    <div className="border border-line-subtle">
+      Subtle divider
+    </div>
+    
+    {/* Mid-tone borders */}
+    <div className="border border-line-mid">
+      Standard border
+    </div>
+    
+    {/* Strong borders */}
+    <div className="border-2 border-line-strong">
+      Prominent border
+    </div>
+    
+    {/* Semantic borders */}
+    <div className="border border-error">
+      Error state
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Combined">
+    ```jsx
+    <div className="
+      border
+      border-line-mid
+      rounded-border-radius-medium
+      hover:border-primary
+      hover:border-2
+      transition-all
+    ">
+      Interactive border
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+## Border Radius Guidelines
+
+| Component Type | Recommended Radius | Token |
+|---------------|-------------------|-------|
+| Buttons, small inputs | Small | `border-radius-small` (2px) |
+| Cards, panels, inputs | Medium | `border-radius-medium` (4px) |
+| Modals, large containers | Large | `border-radius-large` (8px) |
+| Hero sections, images | Extra Large | `border-radius-x-large` (12px) |
+| Avatars, badges | Full | `rounded-full` |
+
+## Component Examples
+
+<CodeGroup>
+```jsx Button
+export function Button({ children, variant = 'primary' }) {
+  return (
+    <button className="
+      px-spacing-large
+      py-spacing-small
+      rounded-border-radius-small
+      bg-primary
+      text-primary-on-primary
+      border-2
+      border-transparent
+      hover:border-primary-hover
+    ">
+      {children}
+    </button>
+  )
+}
+```
+
+```jsx Input
+export function Input({ error, ...props }) {
+  return (
+    <input
+      className={`
+        px-spacing-medium
+        py-spacing-small
+        rounded-border-radius-medium
+        border
+        transition-all
+        ${error
+          ? 'border-2 border-error'
+          : 'border-line-mid focus:border-2 focus:border-focus'
+        }
+      `}
+      {...props}
+    />
+  )
+}
+```
+
+```jsx Card
+export function Card({ children }) {
+  return (
+    <div className="
+      bg-surface
+      rounded-border-radius-large
+      border
+      border-line-subtle
+      p-spacing-large
+      shadow-default
+    ">
+      {children}
+    </div>
+  )
+}
+```
+
+```jsx Badge
+export function Badge({ children, variant = 'default' }) {
+  return (
+    <span className="
+      inline-flex
+      items-center
+      px-spacing-small
+      py-spacing-xx-small
+      rounded-full
+      border
+      border-line-mid
+      label-small
+    ">
+      {children}
+    </span>
+  )
+}
+```
+</CodeGroup>
+
+## Combining Borders with Colors
+
+<CodeGroup>
+```jsx Subtle Container
+<div className="
+  border
+  border-line-subtle
+  rounded-border-radius-medium
+  bg-surface
+">
+  Content
+</div>
+```
+
+```jsx Error State
+<div className="
+  border-2
+  border-error
+  rounded-border-radius-medium
+  bg-container-error
+  text-container-error-on-error-container
+">
+  Error message
+</div>
+```
+
+```jsx Interactive Card
+<button className="
+  border
+  border-line-subtle
+  rounded-border-radius-large
+  bg-surface
+  hover:border-primary
+  hover:border-2
+  hover:shadow-mid
+  transition-all
+">
+  Clickable card
+</button>
+```
+</CodeGroup>
+
+## Responsive Borders
+
+Adjust borders at different breakpoints:
+
+```jsx
+<div className="
+  rounded-border-radius-small
+  md:rounded-border-radius-medium
+  lg:rounded-border-radius-large
+  border
+  md:border-2
+">
+  Responsive borders
+</div>
+```
+
+## Border States
+
+Create interactive feedback with border changes:
+
+<CodeGroup>
+```jsx Focus State
+<input className="
+  border
+  border-line-mid
+  rounded-border-radius-medium
+  focus:border-2
+  focus:border-focus
+  focus:outline-none
+  transition-all
+"/>
+```
+
+```jsx Error State
+<input className="
+  border
+  rounded-border-radius-medium
+  data-[error]:border-2
+  data-[error]:border-error
+"/>
+```
+
+```jsx Hover State
+<div className="
+  border
+  border-line-subtle
+  rounded-border-radius-medium
+  hover:border-primary
+  hover:border-2
+  transition-all
+">
+  Hover me
+</div>
+```
+</CodeGroup>
+
+## Outline vs Border
+
+For focus indicators, consider using `outline` for non-layout-shifting effects:
+
+```jsx
+<button className="
+  rounded-border-radius-small
+  focus:outline
+  focus:outline-2
+  focus:outline-focus
+  focus:outline-offset-2
+">
+  Focus without layout shift
+</button>
+```
+
+Or use the custom focus ring utility:
+
+```jsx
+<button className="rounded-border-radius-small focus:ring-focus">
+  Custom focus ring
+</button>
+```
+
+## Best Practices
+
+1. **Match radius to component size** - Larger components can handle larger radii
+2. **Maintain consistency** - Use the same radius for similar components
+3. **Use medium as default** - `border-radius-medium` works for most cases
+4. **Avoid mixing radii** - Keep a consistent radius within a component
+5. **Consider touch targets** - Rounded corners should not reduce interactive areas
+
+<Note>
+**Accessibility:** Border changes should not be the sole indicator of state. Combine with color changes and other visual cues. Ensure focus indicators are clearly visible with sufficient contrast.
+</Note>
+
+## Common Patterns
+
+<CodeGroup>
+```jsx Grouped Buttons
+<div className="inline-flex">
+  <button className="
+    border
+    border-line-mid
+    rounded-l-border-radius-medium
+    px-spacing-medium
+    py-spacing-small
+  ">
+    Left
+  </button>
+  <button className="
+    border-y
+    border-line-mid
+    px-spacing-medium
+    py-spacing-small
+  ">
+    Middle
+  </button>
+  <button className="
+    border
+    border-line-mid
+    rounded-r-border-radius-medium
+    px-spacing-medium
+    py-spacing-small
+  ">
+    Right
+  </button>
+</div>
+```
+
+```jsx Segmented Control
+<div className="
+  inline-flex
+  border
+  border-line-mid
+  rounded-border-radius-medium
+  p-spacing-xx-small
+">
+  <button className="
+    px-spacing-medium
+    py-spacing-x-small
+    rounded-border-radius-small
+    bg-primary
+    text-primary-on-primary
+  ">
+    Active
+  </button>
+  <button className="
+    px-spacing-medium
+    py-spacing-x-small
+  ">
+    Inactive
+  </button>
+</div>
+```
+
+```jsx Divider
+<div className="space-y-spacing-medium">
+  <div>Content above</div>
+  <hr className="border-t border-line-subtle" />
+  <div>Content below</div>
+</div>
+```
+</CodeGroup>

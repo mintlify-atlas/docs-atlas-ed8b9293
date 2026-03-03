@@ -1,0 +1,366 @@
+---
+title: Using Icons
+description: How to use and customize icons from the Fondue icon library
+---
+
+## Overview
+
+Fondue provides a comprehensive icon library with hundreds of icons optimized for the design system. All icons are available in the `@frontify/fondue/icons` package.
+
+## Installation
+
+Icons are included in the main Fondue package:
+
+```bash
+npm install @frontify/fondue
+```
+
+## Importing Icons
+
+Import icons from the `@frontify/fondue/icons` subpackage:
+
+```tsx
+import { IconColorFan, IconCheckMark, IconMinus } from '@frontify/fondue/icons';
+```
+
+<Note>
+  In Fondue v13+, icons are only available in `@frontify/fondue/icons`. Previous exports from `@frontify/fondue` have been removed.
+</Note>
+
+## Basic Usage
+
+```tsx
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function MyComponent() {
+    return (
+        <div>
+            <IconColorFan size={24} />
+        </div>
+    );
+}
+```
+
+## Icon Sizes
+
+Icons support multiple predefined sizes:
+
+```tsx
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function IconSizes() {
+    return (
+        <div className="tw-flex tw-gap-4 tw-items-center">
+            <IconColorFan size={8} />
+            <IconColorFan size={12} />
+            <IconColorFan size={16} />
+            <IconColorFan size={20} />
+            <IconColorFan size={24} />
+            <IconColorFan size={32} />
+        </div>
+    );
+}
+```
+
+**Available sizes**: `8`, `12`, `16`, `20`, `24`, `32`
+
+<Tip>
+  Size can be passed as a number or string: `size={16}` or `size="16"` both work.
+</Tip>
+
+## Customizing Icon Color
+
+Icons use `currentColor` by default, inheriting the text color from their parent:
+
+```tsx
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function ColoredIcons() {
+    return (
+        <>
+            {/* Inherits text color */}
+            <div className="tw-text-primary-default">
+                <IconColorFan size={24} />
+            </div>
+
+            {/* Custom color prop */}
+            <IconColorFan size={24} color="#FF5733" />
+
+            {/* Using CSS variable */}
+            <IconColorFan size={24} color="var(--color-primary-default)" />
+        </>
+    );
+}
+```
+
+## Using Icons with Components
+
+### With Buttons
+
+<CodeGroup>
+```tsx Icon with Text
+import { Button } from '@frontify/fondue/components';
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function ButtonWithIcon() {
+    return (
+        <Button variant="default">
+            <IconColorFan size={16} />
+            Save Changes
+        </Button>
+    );
+}
+```
+
+```tsx Icon Only
+import { Button } from '@frontify/fondue/components';
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function IconButton() {
+    return (
+        <Button 
+            aspect="square" 
+            rounding="full"
+            aria-label="Settings"
+        >
+            <IconColorFan size={16} />
+        </Button>
+    );
+}
+```
+</CodeGroup>
+
+### With Checkboxes
+
+Icons are used internally by components like Checkbox:
+
+```tsx
+import { Checkbox } from '@frontify/fondue/components';
+// Icons (IconCheckMark, IconMinus) are used internally
+
+function CheckboxExample() {
+    return (
+        <>
+            <Checkbox value={true} />
+            <Checkbox value="indeterminate" />
+            <Checkbox value={false} />
+        </>
+    );
+}
+```
+
+## Filled Variants
+
+In Fondue v13+, icons with filled variants are exported as separate components:
+
+```tsx
+import { IconHeart, IconHeartFilled } from '@frontify/fondue/icons';
+
+function FilledExample() {
+    const [liked, setLiked] = useState(false);
+
+    return (
+        <button onClick={() => setLiked(!liked)}>
+            {liked ? (
+                <IconHeartFilled size={24} color="red" />
+            ) : (
+                <IconHeart size={24} />
+            )}
+        </button>
+    );
+}
+```
+
+<Warning>
+  The old pattern of using `<Icon16 filled />` is deprecated. Use separate icon components instead.
+</Warning>
+
+**Migration example:**
+
+```tsx
+// ❌ Old (v12 and earlier)
+import { SampleIcon16 } from '@frontify/fondue';
+<SampleIcon16 size={16} filled />
+
+// ✅ New (v13+)
+import { SampleIconFilled } from '@frontify/fondue/icons';
+<SampleIconFilled size={16} />
+```
+
+## Advanced Customization
+
+### Custom ClassName
+
+Add custom classes for advanced styling:
+
+```tsx
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function CustomStyledIcon() {
+    return (
+        <IconColorFan 
+            size={24} 
+            className="tw-opacity-50 hover:tw-opacity-100 tw-transition-opacity"
+        />
+    );
+}
+```
+
+### SVG Props
+
+Icons accept all standard SVG attributes:
+
+```tsx
+import { IconColorFan } from '@frontify/fondue/icons';
+
+function IconWithProps() {
+    return (
+        <IconColorFan 
+            size={24}
+            aria-hidden="true"
+            role="presentation"
+            style={{ transform: 'rotate(45deg)' }}
+        />
+    );
+}
+```
+
+### Ref Forwarding
+
+Icons support ref forwarding:
+
+```tsx
+import { IconColorFan } from '@frontify/fondue/icons';
+import { useRef, useEffect } from 'react';
+
+function IconWithRef() {
+    const iconRef = useRef<SVGSVGElement>(null);
+
+    useEffect(() => {
+        if (iconRef.current) {
+            console.log(iconRef.current.getBoundingClientRect());
+        }
+    }, []);
+
+    return <IconColorFan size={24} ref={iconRef} />;
+}
+```
+
+## Icon Naming Convention
+
+All icon components follow the `Icon{Name}` naming pattern:
+
+- Regular icons: `IconColorFan`, `IconCheckMark`, `IconMinus`
+- Filled variants: `IconHeartFilled`, `IconStarFilled`
+
+The icon name in kebab-case is added as a CSS class: `fondue-icon-color-fan`
+
+## Browsing Available Icons
+
+Explore all available icons in the [Fondue Storybook](https://fondue-components.frontify.com/?path=/story/icons--icons).
+
+The Storybook includes:
+- Searchable icon gallery
+- Copy icon names on click
+- Filter by category
+- View all size variants
+
+## Icon Component Structure
+
+Each icon is created using the `createFondueIcon` utility:
+
+```tsx
+// Icon component structure
+type FondueIconProps = {
+    size?: 8 | 12 | 16 | 20 | 24 | 32;
+    color?: string;
+    className?: string;
+    // ... all SVG props
+};
+```
+
+## Accessibility Best Practices
+
+### Decorative Icons
+
+For purely decorative icons, hide them from screen readers:
+
+```tsx
+<IconColorFan size={16} aria-hidden="true" />
+```
+
+### Meaningful Icons
+
+For icons that convey meaning, provide appropriate labels:
+
+```tsx
+// With aria-label on the icon
+<IconColorFan size={16} aria-label="Color picker" />
+
+// Better: aria-label on the button
+<button aria-label="Open color picker">
+    <IconColorFan size={16} aria-hidden="true" />
+</button>
+```
+
+### Icon-Only Buttons
+
+Always provide accessible labels for icon-only interactive elements:
+
+```tsx
+import { Button } from '@frontify/fondue/components';
+import { IconClose } from '@frontify/fondue/icons';
+
+function CloseButton() {
+    return (
+        <Button 
+            aspect="square"
+            aria-label="Close dialog"
+        >
+            <IconClose size={16} />
+        </Button>
+    );
+}
+```
+
+## TypeScript Support
+
+Icons have full TypeScript support:
+
+```tsx
+import { type FondueIcon, type FondueIconProps } from '@frontify/fondue/icons';
+import { IconColorFan } from '@frontify/fondue/icons';
+
+// Type for icon component
+const MyIcon: FondueIcon = IconColorFan;
+
+// Type for icon props
+const iconProps: FondueIconProps = {
+    size: 24,
+    color: 'currentColor',
+};
+```
+
+## Performance Tips
+
+<Tip>
+  Import only the icons you need to optimize bundle size:
+
+  ```tsx
+  // ✅ Good: Named imports
+  import { IconColorFan, IconCheckMark } from '@frontify/fondue/icons';
+
+  // ❌ Avoid: Namespace imports
+  import * as Icons from '@frontify/fondue/icons';
+  ```
+</Tip>
+
+## Migration from v12
+
+If you're upgrading from Fondue v12, see the [Migration Guide](/guides/migration#icon-changes) for detailed instructions on updating your icon imports.
+
+## Next Steps
+
+- [Browse all icons in Storybook](https://fondue-components.frontify.com/?path=/story/icons--icons)
+- [Learn about using components with icons](/guides/using-components)
+- [View the migration guide](/guides/migration)

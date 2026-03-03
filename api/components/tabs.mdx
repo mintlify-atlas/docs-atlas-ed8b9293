@@ -1,0 +1,305 @@
+---
+title: Tabs
+description: Tabbed navigation interface with overflow handling and keyboard support
+---
+
+The Tabs component provides a tabbed navigation pattern for organizing content into separate panels.
+
+## Import
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+
+function MyTabs() {
+  return (
+    <Tabs.Root>
+      <Tabs.Tab value="tab1">
+        <Tabs.Trigger>Tab 1</Tabs.Trigger>
+        <Tabs.Content>
+          Content for tab 1
+        </Tabs.Content>
+      </Tabs.Tab>
+      <Tabs.Tab value="tab2">
+        <Tabs.Trigger>Tab 2</Tabs.Trigger>
+        <Tabs.Content>
+          Content for tab 2
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `Tabs.Root` - Container managing tab state
+- `Tabs.Tab` - Individual tab configuration
+- `Tabs.Trigger` - Tab button in the tab list
+- `Tabs.Content` - Content panel for the tab
+
+## Tabs.Root
+
+<ParamField path="activeTab" type="string">
+  Controlled active tab value
+</ParamField>
+
+<ParamField path="defaultActiveTab" type="string">
+  Default active tab for uncontrolled usage
+</ParamField>
+
+<ParamField path="onActiveTabChange" type="(value: string) => void">
+  Callback when active tab changes
+</ParamField>
+
+<ParamField path="size" type="'medium' | 'large'" default="'medium'">
+  Height of the tabs
+</ParamField>
+
+<ParamField path="variant" type="'default' | 'pill'" default="'default'">
+  Visual variant style
+</ParamField>
+
+<ParamField path="withDivider" type="boolean" default="false">
+  Add divider line below tabs (pill variant only)
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'" default="'compact'">
+  Padding for tab content
+</ParamField>
+
+## Tabs.Tab
+
+<ParamField path="value" type="string" required>
+  Unique identifier for the tab
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the tab
+</ParamField>
+
+## Examples
+
+### Controlled Tabs
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledTabs() {
+  const [activeTab, setActiveTab] = useState('overview');
+
+  return (
+    <Tabs.Root activeTab={activeTab} onActiveTabChange={setActiveTab}>
+      <Tabs.Tab value="overview">
+        <Tabs.Trigger>Overview</Tabs.Trigger>
+        <Tabs.Content>
+          <h2>Overview</h2>
+          <p>Overview content here</p>
+        </Tabs.Content>
+      </Tabs.Tab>
+      
+      <Tabs.Tab value="details">
+        <Tabs.Trigger>Details</Tabs.Trigger>
+        <Tabs.Content>
+          <h2>Details</h2>
+          <p>Detail information here</p>
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+### Pill Variant
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+
+function PillTabs() {
+  return (
+    <Tabs.Root variant="pill" withDivider>
+      <Tabs.Tab value="general">
+        <Tabs.Trigger>General</Tabs.Trigger>
+        <Tabs.Content>
+          General settings
+        </Tabs.Content>
+      </Tabs.Tab>
+      
+      <Tabs.Tab value="security">
+        <Tabs.Trigger>Security</Tabs.Trigger>
+        <Tabs.Content>
+          Security settings
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+### With Icons
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+import { IconHome, IconSettings, IconUser } from '@frontify/fondue-icons';
+
+function TabsWithIcons() {
+  return (
+    <Tabs.Root>
+      <Tabs.Tab value="home">
+        <Tabs.Trigger>
+          <IconHome size={16} />
+          Home
+        </Tabs.Trigger>
+        <Tabs.Content>
+          Home content
+        </Tabs.Content>
+      </Tabs.Tab>
+      
+      <Tabs.Tab value="profile">
+        <Tabs.Trigger>
+          <IconUser size={16} />
+          Profile
+        </Tabs.Trigger>
+        <Tabs.Content>
+          Profile content
+        </Tabs.Content>
+      </Tabs.Tab>
+      
+      <Tabs.Tab value="settings">
+        <Tabs.Trigger>
+          <IconSettings size={16} />
+          Settings
+        </Tabs.Trigger>
+        <Tabs.Content>
+          Settings content
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+### Disabled Tab
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+
+function DisabledTab() {
+  return (
+    <Tabs.Root defaultActiveTab="tab1">
+      <Tabs.Tab value="tab1">
+        <Tabs.Trigger>Active Tab</Tabs.Trigger>
+        <Tabs.Content>
+          Active content
+        </Tabs.Content>
+      </Tabs.Tab>
+      
+      <Tabs.Tab value="tab2" disabled>
+        <Tabs.Trigger>Disabled Tab</Tabs.Trigger>
+        <Tabs.Content>
+          This content won't be shown
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+### Large Size
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+
+function LargeTabs() {
+  return (
+    <Tabs.Root size="large">
+      <Tabs.Tab value="tab1">
+        <Tabs.Trigger>Large Tab 1</Tabs.Trigger>
+        <Tabs.Content>
+          Content 1
+        </Tabs.Content>
+      </Tabs.Tab>
+      <Tabs.Tab value="tab2">
+        <Tabs.Trigger>Large Tab 2</Tabs.Trigger>
+        <Tabs.Content>
+          Content 2
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+### Overflow Tabs
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+
+function OverflowTabs() {
+  return (
+    <div style={{ maxWidth: '600px' }}>
+      <Tabs.Root>
+        {Array.from({ length: 10 }, (_, i) => (
+          <Tabs.Tab key={i} value={`tab${i}`}>
+            <Tabs.Trigger>Tab {i + 1}</Tabs.Trigger>
+            <Tabs.Content>
+              Content for tab {i + 1}
+            </Tabs.Content>
+          </Tabs.Tab>
+        ))}
+      </Tabs.Root>
+    </div>
+  );
+}
+```
+
+### Custom Padding
+
+```tsx
+import { Tabs } from '@frontify/fondue';
+
+function CustomPaddingTabs() {
+  return (
+    <Tabs.Root padding="spacious">
+      <Tabs.Tab value="tab1">
+        <Tabs.Trigger>Tab 1</Tabs.Trigger>
+        <Tabs.Content>
+          Content with spacious padding
+        </Tabs.Content>
+      </Tabs.Tab>
+      <Tabs.Tab value="tab2">
+        <Tabs.Trigger>Tab 2</Tabs.Trigger>
+        <Tabs.Content>
+          More spacious content
+        </Tabs.Content>
+      </Tabs.Tab>
+    </Tabs.Root>
+  );
+}
+```
+
+## Accessibility
+
+- ARIA tabs pattern
+- Keyboard navigation:
+  - Arrow keys to navigate tabs
+  - Home/End to jump to first/last
+  - Enter/Space to activate
+- Focus management
+- Automatic overflow menu for many tabs
+- Disabled state support
+- RTL support
+
+<Note>
+  Tabs automatically handle overflow by showing a dropdown menu when tabs don't fit in the available space.
+</Note>
+
+<Tip>
+  Use the `variant="pill"` style for a softer, more rounded appearance. Combine with `withDivider` for clear visual separation.
+</Tip>

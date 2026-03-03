@@ -1,0 +1,282 @@
+---
+title: Icon Catalog
+description: Complete list of all available icons in the Fondue design system
+---
+
+Browse all 340+ icons available in the Fondue Icons package. All icons support multiple sizes and customization options.
+
+## Usage
+
+Import any icon using its PascalCase name prefixed with `Icon`:
+
+```tsx
+import { IconArrowRight } from '@frontify/fondue-icons';
+
+<IconArrowRight size={24} />
+```
+
+## Available Icons
+
+The following icons are available in the Fondue Icons package. Icon names are shown in kebab-case; convert to PascalCase with `Icon` prefix when importing.
+
+<Note>
+For example, `arrow-right` becomes `IconArrowRight`, and `thumbs-up` becomes `IconThumbsUp`.
+</Note>
+
+### Adobe & Brands
+
+- `adobe-creative-cloud`
+- `adobe-in-design`
+- `basketball`
+- `facebook`
+- `figma`
+- `github`
+- `google`
+- `instagram`
+- `linkedin`
+- `microsoft`
+- `slack`
+- `spotify`
+- `twitter`
+- `vimeo`
+
+### Arrows & Navigation
+
+<Accordion title="Arrow Icons (50+)">
+- `arrow-align-down`
+- `arrow-align-horizontal-centre`
+- `arrow-align-left`
+- `arrow-align-right`
+- `arrow-align-up`
+- `arrow-align-vertical-centre`
+- `arrow-bidirectional`
+- `arrow-bidirectional-horizontal`
+- `arrow-bottom-to-top`
+- `arrow-circle-down`
+- `arrow-circle-up`
+- `arrow-down`
+- `arrow-expand`
+- `arrow-fit-bottom-left`
+- `arrow-fit-bottom-right`
+- `arrow-fit-top-left`
+- `arrow-fit-top-right`
+- `arrow-hook`
+- `arrow-left`
+- `arrow-left-to-right`
+- `arrow-minimize`
+- `arrow-move`
+- `arrow-out-external`
+- `arrow-out-logout`
+- `arrow-out-share`
+- `arrow-right`
+- `arrow-right-to-left`
+- `arrow-round-anti-clockwise`
+- `arrow-round-clockwise`
+- `arrow-scale-horizontal`
+- `arrow-scale-vertical`
+- `arrow-slide-in`
+- `arrow-slide-out`
+- `arrow-spin-left`
+- `arrow-spin-right`
+- `arrow-stretch-box`
+- `arrow-swap`
+- `arrow-sync`
+- `arrow-top-to-bottom`
+- `arrow-up`
+</Accordion>
+
+### Documents & Files
+
+<Accordion title="Document Icons (15+)">
+- `document`
+- `document-arrow-right`
+- `document-arrow-up`
+- `document-badge`
+- `document-check`
+- `document-code`
+- `document-list`
+- `document-stack`
+- `document-text`
+</Accordion>
+
+### Interface Controls
+
+<Accordion title="Control Icons (20+)">
+- `anchor`
+- `apps`
+- `archive`
+- `check`
+- `check-circle`
+- `cross`
+- `cross-circle`
+- `cross-circle-box`
+- `controller`
+- `cursor-click`
+- `divider-blank`
+- `divider-dashed`
+- `divider-dotted`
+- `divider-solid`
+- `dots-horizontal`
+- `dots-vertical`
+- `trash-bin`
+- `wand`
+</Accordion>
+
+### Design & Layout
+
+<Accordion title="Design Icons (30+)">
+- `annotation-lines`
+- `annotation-numbers`
+- `bar`
+- `bar-narrow`
+- `context-search`
+- `crop`
+- `curve-easing`
+- `design-system`
+- `diagram-tree`
+- `do-and-dont`
+- `do-and-dont-box`
+- `droplet`
+- `drops`
+- `edge-all`
+- `triangle`
+- `typography`
+- `typography-box`
+- `typography-case`
+- `typography-multiple`
+- `workflow-lanes`
+- `workflow-shapes`
+</Accordion>
+
+### Text & Formatting
+
+<Accordion title="Text Icons (15+)">
+- `text-columns`
+- `text-format-bold`
+- `text-format-italic`
+- `text-format-strikethrough`
+- `text-format-underline`
+- `text-indent`
+- `text-outdent`
+</Accordion>
+
+### Other Icons
+
+<Accordion title="Additional Icons (200+)">
+The catalog includes many more icons covering:
+
+- **Actions**: Check, cross, thumbs up/down, etc.
+- **Media**: Play, pause, volume controls
+- **Communication**: Chat, email, notifications
+- **Location**: Pin, map, compass
+- **Shopping**: Cart, tag, payment
+- **Security**: Lock, key, shield
+- **Time**: Clock, calendar, timer
+- **Weather**: Sun, cloud, rain
+- **And many more...**
+
+View the complete list of 340+ icons in your IDE's autocomplete by typing `Icon` after importing from `@frontify/fondue-icons`.
+</Accordion>
+
+## Finding Icons
+
+There are several ways to discover icons:
+
+### 1. IDE Autocomplete
+
+The easiest way to find icons is through your IDE's autocomplete:
+
+```tsx
+import { Icon... } from '@frontify/fondue-icons';
+//          ^ Type "Icon" and your IDE will show all available icons
+```
+
+### 2. Browse Source
+
+All icons are exported from the package entry point. Check the package exports or TypeScript definitions.
+
+### 3. Storybook
+
+The Fondue Icons package includes a Storybook with a searchable icon gallery showing all available icons.
+
+## Icon Naming Convention
+
+- **File names**: kebab-case (e.g., `arrow-right`, `document-text`)
+- **Component names**: PascalCase with `Icon` prefix (e.g., `IconArrowRight`, `IconDocumentText`)
+- **Test IDs**: kebab-case with `fondue-icons-` prefix (e.g., `fondue-icons-icon-arrow-right`)
+
+## Example Usage
+
+<CodeGroup>
+```tsx Basic
+import { 
+  IconCheck, 
+  IconCross, 
+  IconArrowRight 
+} from '@frontify/fondue-icons';
+
+function StatusList() {
+  return (
+    <div>
+      <IconCheck size={20} color="green" />
+      <IconCross size={20} color="red" />
+      <IconArrowRight size={16} />
+    </div>
+  );
+}
+```
+
+```tsx With Actions
+import { 
+  IconTrashBin, 
+  IconDocument, 
+  IconArrowOutShare 
+} from '@frontify/fondue-icons';
+
+function FileActions() {
+  return (
+    <div className="flex gap-2">
+      <button onClick={handleDelete}>
+        <IconTrashBin size={16} />
+      </button>
+      <button onClick={handleView}>
+        <IconDocument size={16} />
+      </button>
+      <button onClick={handleShare}>
+        <IconArrowOutShare size={16} />
+      </button>
+    </div>
+  );
+}
+```
+
+```tsx Dynamic Selection
+import * as Icons from '@frontify/fondue-icons';
+
+function IconPicker({ iconName }: { iconName: string }) {
+  // Convert kebab-case to PascalCase with Icon prefix
+  const componentName = `Icon${iconName
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join('')}` as keyof typeof Icons;
+  
+  const IconComponent = Icons[componentName];
+  
+  return IconComponent ? <IconComponent size={24} /> : null;
+}
+
+// Usage
+<IconPicker iconName="arrow-right" />
+```
+</CodeGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Usage Guide" icon="code" href="/api/icons/usage">
+    Learn how to import and customize icons
+  </Card>
+  <Card title="Overview" icon="book" href="/api/icons/overview">
+    Learn about the icon system architecture
+  </Card>
+</CardGroup>

@@ -1,0 +1,188 @@
+---
+title: Label
+description: Form field label with automatic associations and required indicators
+---
+
+The Label component provides accessible labels for form inputs with support for required indicators and click handling.
+
+## Import
+
+```tsx
+import { Label } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Label, TextInput } from '@frontify/fondue';
+
+function MyLabel() {
+  return (
+    <div>
+      <Label htmlFor="email">Email Address</Label>
+      <TextInput id="email" type="email" />
+    </div>
+  );
+}
+```
+
+## Props
+
+<ParamField path="htmlFor" type="string" required>
+  ID of the input element this label is associated with
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Show required asterisk indicator
+</ParamField>
+
+<ParamField path="variant" type="'default' | 'strong'" default="'default'">
+  Visual weight of the label
+</ParamField>
+
+<ParamField path="id" type="string">
+  HTML id attribute
+</ParamField>
+
+<ParamField path="onClick" type="MouseEventHandler<HTMLLabelElement>">
+  Click handler
+</ParamField>
+
+## Examples
+
+### With TextInput
+
+```tsx
+import { Label, TextInput } from '@frontify/fondue';
+
+function LabeledInput() {
+  return (
+    <div>
+      <Label htmlFor="username">Username</Label>
+      <TextInput id="username" placeholder="Enter username" />
+    </div>
+  );
+}
+```
+
+### Required Field
+
+```tsx
+import { Label, TextInput } from '@frontify/fondue';
+
+function RequiredField() {
+  return (
+    <div>
+      <Label htmlFor="email" required>
+        Email Address
+      </Label>
+      <TextInput id="email" type="email" required />
+    </div>
+  );
+}
+```
+
+### Strong Variant
+
+```tsx
+import { Label, TextInput } from '@frontify/fondue';
+
+function StrongLabel() {
+  return (
+    <div>
+      <Label htmlFor="title" variant="strong">
+        Document Title
+      </Label>
+      <TextInput id="title" />
+    </div>
+  );
+}
+```
+
+### With Checkbox
+
+```tsx
+import { Label, Checkbox } from '@frontify/fondue';
+
+function CheckboxLabel() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+      <Checkbox id="terms" />
+      <Label htmlFor="terms">I accept the terms and conditions</Label>
+    </div>
+  );
+}
+```
+
+### With Select
+
+```tsx
+import { Label, Select } from '@frontify/fondue';
+
+function SelectWithLabel() {
+  const options = [
+    { value: '1', label: 'Option 1' },
+    { value: '2', label: 'Option 2' },
+  ];
+
+  return (
+    <div>
+      <Label htmlFor="country" required>
+        Country
+      </Label>
+      <Select id="country" options={options} />
+    </div>
+  );
+}
+```
+
+### Form Layout
+
+```tsx
+import { Label, TextInput, Textarea, Button } from '@frontify/fondue';
+
+function FormExample() {
+  return (
+    <form>
+      <div>
+        <Label htmlFor="name" required>
+          Full Name
+        </Label>
+        <TextInput id="name" />
+      </div>
+      
+      <div>
+        <Label htmlFor="email" required>
+          Email
+        </Label>
+        <TextInput id="email" type="email" />
+      </div>
+      
+      <div>
+        <Label htmlFor="message">
+          Message
+        </Label>
+        <Textarea id="message" />
+      </div>
+      
+      <Button type="submit">Submit</Button>
+    </form>
+  );
+}
+```
+
+## Accessibility
+
+- Associates label with input via `htmlFor`
+- Clicking label focuses associated input
+- Required indicator announced to screen readers
+- Supports nested interactive elements
+- Works with custom Select components (not just native)
+
+<Note>
+  The Label component automatically handles click delegation for custom components like Select that use `div[role="combobox"]`.
+</Note>
+
+<Tip>
+  Always use the `required` prop on Label when the associated input is required. This provides both visual and semantic indication.
+</Tip>

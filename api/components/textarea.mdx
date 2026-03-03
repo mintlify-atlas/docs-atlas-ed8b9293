@@ -1,0 +1,372 @@
+---
+title: Textarea
+description: Multi-line text entry field with auto-resize and status indicators
+---
+
+The Textarea component provides a multi-line text input with support for auto-sizing, character limits, and status indicators.
+
+## Import
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MyTextarea() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Textarea
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="Enter your message"
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="id" type="string">
+  HTML id attribute
+</ParamField>
+
+<ParamField path="value" type="string">
+  Controlled value
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  Default value for uncontrolled usage
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the textarea
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Make textarea read-only
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Mark as required in forms
+</ParamField>
+
+<ParamField path="autosize" type="boolean" default="false">
+  Auto-resize to fit content
+</ParamField>
+
+<ParamField path="minRows" type="number" default="1">
+  Minimum number of rows
+</ParamField>
+
+<ParamField path="maxRows" type="number">
+  Maximum rows for autosize
+</ParamField>
+
+<ParamField path="resizable" type="boolean" default="false">
+  Allow manual resizing
+</ParamField>
+
+<ParamField path="clearable" type="boolean" default="false">
+  Show clear button
+</ParamField>
+
+<ParamField path="status" type="'default' | 'loading' | 'success' | 'error'" default="'default'">
+  Visual status indicator
+</ParamField>
+
+<ParamField path="autocomplete" type="boolean" default="false">
+  Enable autocomplete
+</ParamField>
+
+<ParamField path="focusOnMount" type="boolean" default="false">
+  Auto-focus on mount
+</ParamField>
+
+<ParamField path="onChange" type="ChangeEventHandler<HTMLTextAreaElement>">
+  Change event handler
+</ParamField>
+
+<ParamField path="onEnterPressed" type="KeyboardEventHandler<HTMLTextAreaElement>">
+  Handler for Enter key press
+</ParamField>
+
+## Compound Components
+
+- `Textarea.Root` - Root container (same as default export)
+- `Textarea.Slot` - Named slot for additional elements
+
+## Examples
+
+### With Label
+
+```tsx
+import { Textarea, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function TextareaWithLabel() {
+  const [value, setValue] = useState('');
+
+  return (
+    <div>
+      <Label htmlFor="message">Message</Label>
+      <Textarea
+        id="message"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Enter your message here"
+      />
+    </div>
+  );
+}
+```
+
+### Auto-Resize
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+import { useState } from 'react';
+
+function AutoResizeTextarea() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Textarea
+      autosize
+      minRows={3}
+      maxRows={10}
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="This textarea auto-resizes as you type"
+    />
+  );
+}
+```
+
+### With Character Count
+
+```tsx
+import { Textarea, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function TextareaWithCount() {
+  const [value, setValue] = useState('');
+  const maxLength = 280;
+
+  return (
+    <div>
+      <Label htmlFor="tweet">Tweet</Label>
+      <Textarea
+        id="tweet"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="What's happening?"
+        maxLength={maxLength}
+      />
+      <p style={{ fontSize: '14px', color: '#666', textAlign: 'right' }}>
+        {value.length} / {maxLength}
+      </p>
+    </div>
+  );
+}
+```
+
+### Clearable Textarea
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ClearableTextarea() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Textarea
+      clearable
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="Type something..."
+    />
+  );
+}
+```
+
+### Status States
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+
+function StatusStates() {
+  return (
+    <div>
+      <Textarea status="default" placeholder="Default state" />
+      <Textarea status="success" value="Saved successfully!" />
+      <Textarea status="error" value="Error: Invalid input" />
+      <Textarea status="loading" placeholder="Loading..." />
+    </div>
+  );
+}
+```
+
+### With Decorator
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+import { IconMessage } from '@frontify/fondue-icons';
+import { useState } from 'react';
+
+function TextareaWithDecorator() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Textarea
+      decorator={<IconMessage size={20} />}
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="Leave a comment"
+    />
+  );
+}
+```
+
+### Fixed Rows
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+import { useState } from 'react';
+
+function FixedTextarea() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Textarea
+      minRows={5}
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="This textarea has 5 rows"
+    />
+  );
+}
+```
+
+### Resizable Textarea
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ResizableTextarea() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Textarea
+      resizable
+      minRows={3}
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="You can manually resize this textarea"
+    />
+  );
+}
+```
+
+### Form with Validation
+
+```tsx
+import { Textarea, Label, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function TextareaForm() {
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const minLength = 10;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (message.length < minLength) {
+      setError(`Message must be at least ${minLength} characters`);
+      return;
+    }
+    console.log('Message:', message);
+    setError('');
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <Label htmlFor="feedback" required>
+          Feedback
+        </Label>
+        <Textarea
+          id="feedback"
+          autosize
+          minRows={3}
+          maxRows={8}
+          value={message}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (error && e.target.value.length >= minLength) {
+              setError('');
+            }
+          }}
+          status={error ? 'error' : 'default'}
+          placeholder="Please share your feedback"
+        />
+        {error && <p style={{ color: 'red', fontSize: '14px' }}>{error}</p>}
+        <p style={{ fontSize: '14px', color: '#666' }}>
+          {message.length} characters (minimum {minLength})
+        </p>
+      </div>
+      <Button type="submit">Submit Feedback</Button>
+    </form>
+  );
+}
+```
+
+### Read-Only & Disabled
+
+```tsx
+import { Textarea } from '@frontify/fondue';
+
+function DisabledTextareas() {
+  return (
+    <div>
+      <Textarea 
+        disabled 
+        value="This textarea is disabled" 
+      />
+      <Textarea 
+        readOnly 
+        value="This textarea is read-only"
+      />
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Semantic textarea element
+- Label associations
+- ARIA attributes for states
+- Keyboard accessible
+- Focus indicators
+- Required attribute support
+- Screen reader announcements
+
+<Note>
+  Use `autosize` with `maxRows` to create a textarea that grows with content but has a maximum height before scrolling.
+</Note>
+
+<Tip>
+  For chat interfaces or comment forms, combine `autosize`, `onEnterPressed`, and `clearable` for the best user experience.
+</Tip>

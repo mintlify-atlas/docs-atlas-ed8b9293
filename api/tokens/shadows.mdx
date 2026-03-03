@@ -1,0 +1,360 @@
+---
+title: Shadow Tokens
+description: Elevation and shadow tokens for depth and hierarchy in Fondue
+---
+
+## Overview
+
+Fondue provides three levels of shadows to create visual depth and hierarchy in your interface. Shadows help distinguish elevated elements like cards, dropdowns, and modals from the background.
+
+## Shadow Scale
+
+Three shadow levels from subtle to prominent:
+
+```css
+--shadow-default: 0px 3px 10px 0px var(--color-shadow-default);
+--shadow-mid: 0px 4px 24px 0px var(--color-shadow-default);
+--shadow-big: 0px 25px 80px 0px var(--color-shadow-default);
+```
+
+<Note>
+All shadows use the `--color-shadow-default` token (rgba(17, 17, 16, 0.2)), ensuring consistent shadow colors across your design that adapt to theme changes.
+</Note>
+
+## CSS Variable Usage
+
+<CodeGroup>
+```css Default Shadow
+.card {
+  box-shadow: var(--shadow-default);
+}
+```
+
+```css Mid Shadow
+.dropdown {
+  box-shadow: var(--shadow-mid);
+}
+```
+
+```css Big Shadow
+.modal {
+  box-shadow: var(--shadow-big);
+}
+```
+</CodeGroup>
+
+## Tailwind Usage
+
+Apply shadows using Tailwind's shadow utilities:
+
+<Tabs>
+  <Tab title="Default">
+    ```jsx
+    <div className="shadow-default bg-surface rounded p-spacing-medium">
+      Card with default shadow
+    </div>
+    ```
+
+    **Best for:**
+    - Cards
+    - Buttons (subtle elevation)
+    - Small elevated panels
+  </Tab>
+
+  <Tab title="Mid">
+    ```jsx
+    <div className="shadow-mid bg-surface rounded p-spacing-large">
+      Elevated container
+    </div>
+    ```
+
+    **Best for:**
+    - Dropdowns
+    - Popovers
+    - Floating action buttons
+    - Tooltips
+  </Tab>
+
+  <Tab title="Big">
+    ```jsx
+    <div className="shadow-big bg-surface rounded-lg p-spacing-x-large">
+      Modal dialog
+    </div>
+    ```
+
+    **Best for:**
+    - Modal dialogs
+    - Full-screen overlays
+    - Critical alerts
+    - Drawers
+  </Tab>
+</Tabs>
+
+## Interactive Shadows
+
+Create depth on hover and focus states:
+
+<CodeGroup>
+```jsx Hover Elevation
+<button className="shadow-default hover:shadow-mid transition-shadow">
+  Hover me
+</button>
+```
+
+```jsx Focus State
+<input
+  className="shadow-default focus:shadow-mid outline-none transition-shadow"
+  placeholder="Focus me"
+/>
+```
+
+```jsx Active State
+<div className="shadow-mid active:shadow-default transition-shadow">
+  Click me
+</div>
+```
+</CodeGroup>
+
+## Component Examples
+
+<CodeGroup>
+```jsx Card
+export function Card({ children }) {
+  return (
+    <div className="
+      bg-surface
+      rounded-border-radius-medium
+      p-spacing-large
+      shadow-default
+      hover:shadow-mid
+      transition-shadow
+    ">
+      {children}
+    </div>
+  )
+}
+```
+
+```jsx Dropdown Menu
+export function DropdownMenu({ children, isOpen }) {
+  if (!isOpen) return null
+  
+  return (
+    <div className="
+      absolute
+      mt-spacing-x-small
+      bg-surface
+      rounded-border-radius-small
+      shadow-mid
+      min-w-[200px]
+      py-spacing-small
+    ">
+      {children}
+    </div>
+  )
+}
+```
+
+```jsx Modal
+export function Modal({ children, onClose }) {
+  return (
+    <div className="fixed inset-0 flex items-center justify-center">
+      <div
+        className="fixed inset-0 bg-overlay"
+        onClick={onClose}
+      />
+      <div className="
+        relative
+        bg-surface
+        rounded-border-radius-large
+        p-spacing-x-large
+        shadow-big
+        max-w-md
+        w-full
+      ">
+        {children}
+      </div>
+    </div>
+  )
+}
+```
+
+```jsx Floating Action Button
+export function FloatingActionButton({ onClick, icon }) {
+  return (
+    <button
+      onClick={onClick}
+      className="
+        fixed
+        bottom-spacing-x-large
+        right-spacing-x-large
+        w-14
+        h-14
+        rounded-full
+        bg-primary
+        text-primary-on-primary
+        shadow-mid
+        hover:shadow-big
+        active:shadow-default
+        transition-shadow
+      "
+    >
+      {icon}
+    </button>
+  )
+}
+```
+</CodeGroup>
+
+## Elevation Hierarchy
+
+Use shadows to establish clear visual layers:
+
+| Element Type | Shadow Level | Z-Index Range |
+|--------------|-------------|---------------|
+| Page background | None | 0 |
+| Cards, panels | `shadow-default` | 1-9 |
+| Dropdowns, popovers | `shadow-mid` | 10-99 |
+| Modals, dialogs | `shadow-big` | 100-999 |
+| Toasts, alerts | `shadow-big` | 1000+ |
+
+```jsx
+{/* Layer 1: Base content */}
+<div className="bg-surface-dim">
+  
+  {/* Layer 2: Elevated cards */}
+  <div className="shadow-default z-10">
+    
+    {/* Layer 3: Dropdown */}
+    <div className="shadow-mid z-50">
+    </div>
+  </div>
+  
+  {/* Layer 4: Modal */}
+  <div className="shadow-big z-100">
+  </div>
+</div>
+```
+
+## Custom Shadows
+
+For special cases, you can create custom shadows while maintaining the color token:
+
+```css
+.custom-shadow {
+  box-shadow:
+    0px 2px 4px var(--color-shadow-default),
+    0px 8px 16px var(--color-shadow-default);
+}
+```
+
+## Removing Shadows
+
+Reset shadows when needed:
+
+```jsx
+<div className="shadow-default md:shadow-none">
+  Shadow on mobile, none on desktop
+</div>
+```
+
+## Combining with Other Tokens
+
+<CodeGroup>
+```jsx Elevated Card
+<div className="
+  bg-surface
+  shadow-default
+  rounded-border-radius-medium
+  border
+  border-line-subtle
+  p-spacing-large
+">
+  Card content
+</div>
+```
+
+```jsx Highlighted Panel
+<div className="
+  bg-container-highlight
+  shadow-mid
+  rounded-border-radius-large
+  p-spacing-x-large
+">
+  Important notice
+</div>
+```
+
+```jsx Error Dialog
+<div className="
+  bg-surface
+  shadow-big
+  rounded-border-radius-medium
+  border-2
+  border-error
+  p-spacing-large
+">
+  <h3 className="title-medium text-error">Error</h3>
+  <p className="body-medium">Something went wrong</p>
+</div>
+```
+</CodeGroup>
+
+## Best Practices
+
+1. **Use sparingly** - Too many shadows can create visual clutter
+2. **Match elevation to importance** - Modals get bigger shadows than cards
+3. **Maintain consistency** - Use the same shadow level for similar components
+4. **Consider performance** - Shadows can impact rendering performance on complex layouts
+5. **Pair with z-index** - Ensure stacking order matches shadow depth
+
+<Note>
+**Accessibility:** Shadows are decorative and should not be the only indicator of element state or interactivity. Always provide additional visual cues like borders or color changes.
+</Note>
+
+## Transition Animations
+
+Animate shadow changes for smooth interactions:
+
+```jsx
+<div className="
+  shadow-default
+  hover:shadow-mid
+  transition-shadow
+  duration-200
+  ease-in-out
+">
+  Smooth shadow transition
+</div>
+```
+
+## Dark Mode Considerations
+
+The `--color-shadow-default` token automatically adjusts for theme changes:
+
+```css
+/* Light mode (automatic) */
+--color-shadow-default: rgba(17, 17, 16, 0.2);
+
+/* Dark mode would use a different value */
+/* Shadows are automatically adapted */
+```
+
+## Shadow Color Token
+
+The underlying shadow color is available separately:
+
+```css
+--color-shadow-default: rgba(17, 17, 16, 0.2);
+```
+
+Use this for custom shadow compositions:
+
+```css
+.multi-shadow {
+  box-shadow:
+    0 1px 2px var(--color-shadow-default),
+    0 2px 4px var(--color-shadow-default),
+    0 4px 8px var(--color-shadow-default);
+}
+```

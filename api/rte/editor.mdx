@@ -1,0 +1,286 @@
+---
+title: RichTextEditor Component
+description: API reference for the main RichTextEditor component with configuration options and usage examples
+---
+
+# RichTextEditor Component
+
+The `RichTextEditor` is the main component for rendering a rich text editing interface in your application.
+
+## Import
+
+```typescript
+import { RichTextEditor, Position, PaddingSizes } from '@frontify/fondue-rte';
+import '@frontify/fondue-rte/styles';
+```
+
+## Props
+
+### id
+
+- **Type:** `string` (optional)
+- **Description:** Unique identifier for the editor instance. If not provided, a random ID is generated.
+
+```tsx
+<RichTextEditor id="my-editor" />
+```
+
+### value
+
+- **Type:** `string` (optional)
+- **Description:** The editor content as a JSON string representing the Slate document tree.
+
+```tsx
+<RichTextEditor value={JSON.stringify(initialContent)} />
+```
+
+### placeholder
+
+- **Type:** `string` (optional)
+- **Default:** `''`
+- **Description:** Placeholder text displayed when the editor is empty.
+
+```tsx
+<RichTextEditor placeholder="Start typing..." />
+```
+
+### readonly
+
+- **Type:** `boolean` (optional)
+- **Default:** `false`
+- **Description:** When true, the editor content cannot be modified.
+
+```tsx
+<RichTextEditor readonly={true} />
+```
+
+### padding
+
+- **Type:** `PaddingSizes` (optional)
+- **Default:** `PaddingSizes.None`
+- **Description:** Internal padding size for the editor content area.
+
+**Available values:**
+- `PaddingSizes.None` - No padding
+- `PaddingSizes.Small` - Small padding
+- `PaddingSizes.Medium` - Medium padding
+- `PaddingSizes.Large` - Large padding
+- `PaddingSizes.XLarge` - Extra large padding
+
+```tsx
+import { PaddingSizes } from '@frontify/fondue-rte';
+
+<RichTextEditor padding={PaddingSizes.Medium} />
+```
+
+### position
+
+- **Type:** `Position` (optional)
+- **Default:** `Position.FLOATING`
+- **Description:** Determines the toolbar positioning.
+
+**Available values:**
+- `Position.FLOATING` - Toolbar appears on text selection
+- `Position.TOP` - Toolbar fixed at top of editor
+- `Position.BOTTOM` - Toolbar fixed at bottom of editor
+
+```tsx
+import { Position } from '@frontify/fondue-rte';
+
+<RichTextEditor position={Position.TOP} />
+```
+
+### plugins
+
+- **Type:** `PluginComposer` (optional)
+- **Default:** `defaultPlugins`
+- **Description:** Custom plugin configuration. See [Plugins](/api/rte/plugins) for details.
+
+```tsx
+import { PluginComposer, BoldPlugin, ItalicPlugin } from '@frontify/fondue-rte';
+
+const customPlugins = new PluginComposer();
+customPlugins.setPlugin(new BoldPlugin(), new ItalicPlugin());
+
+<RichTextEditor plugins={customPlugins} />
+```
+
+### border
+
+- **Type:** `boolean` (optional)
+- **Default:** `true`
+- **Description:** Show or hide the editor border.
+
+```tsx
+<RichTextEditor border={false} />
+```
+
+### placeholderOpacity
+
+- **Type:** `'low' | 'high'` (optional)
+- **Default:** `'low'`
+- **Description:** Opacity level of the placeholder text.
+
+```tsx
+<RichTextEditor placeholderOpacity="high" />
+```
+
+### toolbarWidth
+
+- **Type:** `number` (optional)
+- **Description:** Custom width for the toolbar in pixels.
+
+```tsx
+<RichTextEditor toolbarWidth={600} />
+```
+
+### updateValueOnChange
+
+- **Type:** `boolean` (optional)
+- **Default:** `false`
+- **Description:** Update the internal value on every change. Only enable if performance isn't a concern.
+
+<Warning>
+  Setting `updateValueOnChange` to `true` can impact performance with large documents or frequent updates.
+</Warning>
+
+```tsx
+<RichTextEditor updateValueOnChange={true} />
+```
+
+## Event Handlers
+
+### onTextChange
+
+- **Type:** `(value: string) => void` (optional)
+- **Description:** Called when the editor content changes. Receives the new value as a JSON string.
+
+```tsx
+<RichTextEditor
+  onTextChange={(value) => {
+    console.log('Content changed:', value);
+    saveToBackend(value);
+  }}
+/>
+```
+
+### onBlur
+
+- **Type:** `(value: string) => void` (optional)
+- **Description:** Called when the editor loses focus. Receives the current value as a JSON string.
+
+```tsx
+<RichTextEditor
+  onBlur={(value) => {
+    console.log('Editor blurred with value:', value);
+  }}
+/>
+```
+
+### onValueChanged
+
+- **Type:** `(value: TreeOfNodes | null) => void` (optional)
+- **Description:** Called when the value changes. Receives the parsed node tree structure.
+
+```tsx
+<RichTextEditor
+  onValueChanged={(nodes) => {
+    console.log('Node tree changed:', nodes);
+  }}
+/>
+```
+
+### hideExternalFloatingModals
+
+- **Type:** `(editorId: string) => void` (optional)
+- **Description:** Callback to hide external floating modals when the editor is interacted with.
+
+```tsx
+<RichTextEditor
+  hideExternalFloatingModals={(editorId) => {
+    hideAllModals(editorId);
+  }}
+/>
+```
+
+## Complete Example
+
+```tsx
+import { useState } from 'react';
+import {
+  RichTextEditor,
+  Position,
+  PaddingSizes,
+  PluginComposer,
+  BoldPlugin,
+  ItalicPlugin,
+  UnderlinePlugin,
+  LinkPlugin,
+  UnorderedListPlugin,
+} from '@frontify/fondue-rte';
+import '@frontify/fondue-rte/styles';
+
+function MyEditor() {
+  const [content, setContent] = useState('');
+
+  // Configure custom plugins
+  const plugins = new PluginComposer();
+  plugins.setPlugin(
+    [new BoldPlugin(), new ItalicPlugin(), new UnderlinePlugin()],
+    [new LinkPlugin(), new UnorderedListPlugin()]
+  );
+
+  const handleChange = (value: string) => {
+    setContent(value);
+    // Auto-save or update state
+  };
+
+  const handleBlur = (value: string) => {
+    console.log('Saving on blur:', value);
+    // Save to backend
+  };
+
+  return (
+    <div className="editor-container">
+      <RichTextEditor
+        id="article-editor"
+        value={content}
+        placeholder="Write your article here..."
+        position={Position.TOP}
+        padding={PaddingSizes.Medium}
+        plugins={plugins}
+        onTextChange={handleChange}
+        onBlur={handleBlur}
+        border={true}
+      />
+    </div>
+  );
+}
+```
+
+## TypeScript Types
+
+```typescript
+type RichTextEditorProps = {
+  id?: string;
+  placeholder?: string;
+  value?: string;
+  onTextChange?: (value: string) => void;
+  onBlur?: (value: string) => void;
+  readonly?: boolean;
+  padding?: PaddingSizes;
+  position?: Position;
+  plugins?: PluginComposer;
+  onValueChanged?: (value: TreeOfNodes | null) => void;
+  border?: boolean;
+  updateValueOnChange?: boolean;
+  toolbarWidth?: number;
+  hideExternalFloatingModals?: (editorId: string) => void;
+  placeholderOpacity?: 'low' | 'high';
+};
+```
+
+## Related
+
+- [Plugins](/api/rte/plugins) - Available plugins and customization
+- [Formatting](/api/rte/formatting) - Text formatting capabilities

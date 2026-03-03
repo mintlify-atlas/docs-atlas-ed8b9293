@@ -1,0 +1,276 @@
+---
+title: Dropdown
+description: Contextual menu with items, groups, and submenus for actions and navigation
+---
+
+The Dropdown component provides a menu overlay triggered by user interaction, supporting hierarchical items and groups.
+
+## Import
+
+```tsx
+import { Dropdown } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Dropdown, Button } from '@frontify/fondue';
+
+function MyDropdown() {
+  return (
+    <Dropdown.Root>
+      <Dropdown.Trigger>
+        <Button>Open Menu</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item onSelect={() => console.log('Item 1')}>
+          Item 1
+        </Dropdown.Item>
+        <Dropdown.Item onSelect={() => console.log('Item 2')}>
+          Item 2
+        </Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `Dropdown.Root` - Container managing dropdown state
+- `Dropdown.Trigger` - Element that opens the dropdown
+- `Dropdown.Content` - Menu container
+- `Dropdown.Item` - Individual menu item
+- `Dropdown.Group` - Grouped items with optional heading
+- `Dropdown.SubMenu` - Nested submenu
+- `Dropdown.SubTrigger` - Trigger for submenu
+- `Dropdown.SubContent` - Submenu content
+- `Dropdown.Slot` - Named slot for icons/content
+
+## Dropdown.Root
+
+<ParamField path="modal" type="boolean" default="false">
+  Whether to disable interaction outside menu
+</ParamField>
+
+<ParamField path="open" type="boolean">
+  Controlled open state
+</ParamField>
+
+<ParamField path="onOpenChange" type="(open: boolean) => void">
+  Callback when open state changes
+</ParamField>
+
+## Dropdown.Trigger
+
+<ParamField path="asChild" type="boolean" default="true">
+  Merge props with child element
+</ParamField>
+
+## Dropdown.Content
+
+<ParamField path="align" type="'start' | 'center' | 'end'" default="'start'">
+  Alignment relative to trigger
+</ParamField>
+
+<ParamField path="side" type="'top' | 'right' | 'bottom' | 'left'" default="'bottom'">
+  Preferred side (may change on collision)
+</ParamField>
+
+<ParamField path="triggerOffset" type="'compact' | 'comfortable' | 'spacious'" default="'compact'">
+  Distance from trigger
+</ParamField>
+
+<ParamField path="viewportCollisionPadding" type="'compact' | 'spacious'" default="'compact'">
+  Minimum distance from viewport edge
+</ParamField>
+
+<ParamField path="preventTriggerFocusOnClose" type="boolean">
+  Prevent focus return to trigger on close
+</ParamField>
+
+<ParamField path="onEscapeKeyDown" type="(event: KeyboardEvent) => void">
+  Handler for Escape key
+</ParamField>
+
+## Dropdown.Item
+
+<ParamField path="disabled" type="boolean">
+  Disable the item
+</ParamField>
+
+<ParamField path="emphasis" type="'default' | 'danger'" default="'default'">
+  Visual emphasis (danger for destructive actions)
+</ParamField>
+
+<ParamField path="textValue" type="string">
+  Text value for typeahead search
+</ParamField>
+
+<ParamField path="onSelect" type="(event: Event) => void">
+  Called when item is selected
+</ParamField>
+
+<ParamField path="asChild" type="boolean" default="false">
+  Merge props with child
+</ParamField>
+
+## Dropdown.Group
+
+<ParamField path="heading" type="string">
+  Optional heading for the group
+</ParamField>
+
+## Examples
+
+### With Groups
+
+```tsx
+import { Dropdown, Button } from '@frontify/fondue';
+
+function GroupedDropdown() {
+  return (
+    <Dropdown.Root>
+      <Dropdown.Trigger>
+        <Button>Actions</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Group heading="Edit">
+          <Dropdown.Item onSelect={() => {}}>Cut</Dropdown.Item>
+          <Dropdown.Item onSelect={() => {}}>Copy</Dropdown.Item>
+          <Dropdown.Item onSelect={() => {}}>Paste</Dropdown.Item>
+        </Dropdown.Group>
+        <Dropdown.Group heading="Danger Zone">
+          <Dropdown.Item emphasis="danger" onSelect={() => {}}>
+            Delete
+          </Dropdown.Item>
+        </Dropdown.Group>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  );
+}
+```
+
+### With Icons
+
+```tsx
+import { Dropdown, Button } from '@frontify/fondue';
+import { IconCopy, IconTrash } from '@frontify/fondue-icons';
+
+function DropdownWithIcons() {
+  return (
+    <Dropdown.Root>
+      <Dropdown.Trigger>
+        <Button>Menu</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item onSelect={() => {}}>
+          <Dropdown.Slot name="left">
+            <IconCopy size={16} />
+          </Dropdown.Slot>
+          Copy
+        </Dropdown.Item>
+        <Dropdown.Item emphasis="danger" onSelect={() => {}}>
+          <Dropdown.Slot name="left">
+            <IconTrash size={16} />
+          </Dropdown.Slot>
+          Delete
+        </Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  );
+}
+```
+
+### With Submenu
+
+```tsx
+import { Dropdown, Button } from '@frontify/fondue';
+
+function DropdownWithSubmenu() {
+  return (
+    <Dropdown.Root>
+      <Dropdown.Trigger>
+        <Button>File</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item onSelect={() => {}}>New</Dropdown.Item>
+        <Dropdown.Item onSelect={() => {}}>Open</Dropdown.Item>
+        <Dropdown.SubMenu>
+          <Dropdown.SubTrigger>Recent</Dropdown.SubTrigger>
+          <Dropdown.SubContent>
+            <Dropdown.Item onSelect={() => {}}>Document 1</Dropdown.Item>
+            <Dropdown.Item onSelect={() => {}}>Document 2</Dropdown.Item>
+            <Dropdown.Item onSelect={() => {}}>Document 3</Dropdown.Item>
+          </Dropdown.SubContent>
+        </Dropdown.SubMenu>
+        <Dropdown.Item onSelect={() => {}}>Save</Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  );
+}
+```
+
+### Controlled Dropdown
+
+```tsx
+import { Dropdown, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledDropdown() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Dropdown.Root open={open} onOpenChange={setOpen}>
+      <Dropdown.Trigger>
+        <Button>Controlled Menu</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content>
+        <Dropdown.Item onSelect={() => setOpen(false)}>
+          Close on select
+        </Dropdown.Item>
+        <Dropdown.Item onSelect={() => console.log('Stay open')}>
+          Stay open
+        </Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  );
+}
+```
+
+### Alignment Options
+
+```tsx
+import { Dropdown, Button } from '@frontify/fondue';
+
+function AlignedDropdown() {
+  return (
+    <Dropdown.Root>
+      <Dropdown.Trigger>
+        <Button>Align End</Button>
+      </Dropdown.Trigger>
+      <Dropdown.Content align="end" side="bottom">
+        <Dropdown.Item onSelect={() => {}}>Item 1</Dropdown.Item>
+        <Dropdown.Item onSelect={() => {}}>Item 2</Dropdown.Item>
+      </Dropdown.Content>
+    </Dropdown.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Keyboard navigation with Arrow keys
+- Typeahead search by typing
+- Focus management
+- ARIA menu semantics
+- Escape to close
+- Screen reader announcements
+
+<Note>
+  Dropdown automatically positions itself to avoid viewport overflow. Use `side` and `align` to set preferences.
+</Note>
+
+<Tip>
+  Use `emphasis="danger"` for destructive actions like delete to provide visual warning.
+</Tip>

@@ -1,0 +1,227 @@
+---
+title: Checkbox
+description: Boolean selection input with support for checked, unchecked, and indeterminate states
+---
+
+The Checkbox component allows users to select one or more options from a set. It supports three states: checked, unchecked, and indeterminate.
+
+## Import
+
+```tsx
+import { Checkbox } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Checkbox } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MyCheckbox() {
+  const [checked, setChecked] = useState(false);
+
+  return (
+    <Checkbox 
+      value={checked} 
+      onChange={() => setChecked(!checked)}
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="id" type="string">
+  HTML id attribute for the checkbox
+</ParamField>
+
+<ParamField path="name" type="string">
+  Name attribute for form submission
+</ParamField>
+
+<ParamField path="value" type="boolean | 'indeterminate'" default="false">
+  Controlled checked state
+</ParamField>
+
+<ParamField path="defaultValue" type="boolean | 'indeterminate'" default="false">
+  Default checked state for uncontrolled usage
+</ParamField>
+
+<ParamField path="size" type="'default' | 'large'" default="'default'">
+  Size of the checkbox
+</ParamField>
+
+<ParamField path="emphasis" type="'default' | 'weak'" default="'default'">
+  Visual emphasis level
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the checkbox
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Mark as required in forms
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Make checkbox read-only (not editable)
+</ParamField>
+
+<ParamField path="status" type="'default' | 'error'" default="'default'">
+  Visual status indicator
+</ParamField>
+
+<ParamField path="onChange" type="(event: FormEvent<HTMLButtonElement>) => void">
+  Called when checkbox state changes
+</ParamField>
+
+<ParamField path="onBlur" type="(event: FormEvent<HTMLButtonElement>) => void">
+  Called when checkbox loses focus
+</ParamField>
+
+<ParamField path="onFocus" type="(event: FormEvent<HTMLButtonElement>) => void">
+  Called when checkbox receives focus
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for screen readers
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this checkbox
+</ParamField>
+
+## Examples
+
+### Controlled Checkbox
+
+```tsx
+import { Checkbox, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledCheckbox() {
+  const [checked, setChecked] = useState(false);
+
+  return (
+    <div>
+      <Checkbox 
+        id="terms"
+        value={checked}
+        onChange={() => setChecked(!checked)}
+      />
+      <Label htmlFor="terms">I accept the terms</Label>
+    </div>
+  );
+}
+```
+
+### Indeterminate State
+
+```tsx
+import { Checkbox } from '@frontify/fondue';
+import { useState } from 'react';
+
+function IndeterminateCheckbox() {
+  const [checked, setChecked] = useState<boolean | 'indeterminate'>('indeterminate');
+
+  return (
+    <Checkbox 
+      value={checked}
+      onChange={() => setChecked(prev => 
+        prev === 'indeterminate' ? true : !prev
+      )}
+    />
+  );
+}
+```
+
+### Error State
+
+```tsx
+import { Checkbox, Label } from '@frontify/fondue';
+
+function ErrorCheckbox() {
+  return (
+    <div>
+      <Checkbox 
+        id="required" 
+        status="error"
+        aria-describedby="error-message"
+      />
+      <Label htmlFor="required" required>Required field</Label>
+      <p id="error-message">This field is required</p>
+    </div>
+  );
+}
+```
+
+### Large Size
+
+```tsx
+import { Checkbox } from '@frontify/fondue';
+
+function LargeCheckbox() {
+  return <Checkbox size="large" />;
+}
+```
+
+### Read-Only
+
+```tsx
+import { Checkbox } from '@frontify/fondue';
+
+function ReadOnlyCheckbox() {
+  return <Checkbox value={true} readOnly />;
+}
+```
+
+### Checkbox Group
+
+```tsx
+import { Checkbox, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function CheckboxGroup() {
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const options = ['Option 1', 'Option 2', 'Option 3'];
+
+  return (
+    <div>
+      {options.map((option) => (
+        <div key={option}>
+          <Checkbox
+            id={option}
+            value={selected.includes(option)}
+            onChange={() => {
+              setSelected(prev =>
+                prev.includes(option)
+                  ? prev.filter(item => item !== option)
+                  : [...prev, option]
+              );
+            }}
+          />
+          <Label htmlFor={option}>{option}</Label>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Keyboard accessible with Space to toggle
+- Focus indicators for keyboard navigation
+- Supports ARIA labels and descriptions
+- Works with Label component for click targets
+- Indeterminate state announced to screen readers
+- Read-only state prevents modification while maintaining accessibility
+
+<Note>
+  The indeterminate state is typically used for "select all" checkboxes when only some children are selected.
+</Note>
+
+<Tip>
+  Always pair checkboxes with visible labels using the Label component for better usability.
+</Tip>

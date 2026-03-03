@@ -1,0 +1,260 @@
+---
+title: Scroll Area
+description: Custom scrollable container with styled scrollbars and overflow control
+---
+
+The ScrollArea component provides a customizable scrollable region with consistent cross-browser scrollbar styling.
+
+## Import
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function MyScrollArea() {
+  return (
+    <ScrollArea maxHeight="300px">
+      {/* Long content here */}
+      <div style={{ height: '1000px' }}>
+        Scrollable content
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+## Props
+
+<ParamField path="type" type="'auto' | 'always' | 'scroll' | 'hover'" default="'hover'">
+  Scrollbar visibility behavior:
+  - `auto`: visible when overflowing
+  - `always`: always visible
+  - `scroll`: visible when scrolling
+  - `hover`: visible on hover
+</ParamField>
+
+<ParamField path="scrollbarGutter" type="'auto' | 'stable' | 'stable-horizontal' | 'stable-vertical'" default="'auto'">
+  Whether scrollbar takes up space in content area
+</ParamField>
+
+<ParamField path="maxHeight" type="string | number" default="'100%'">
+  Maximum height of scroll area
+</ParamField>
+
+<ParamField path="maxWidth" type="string | number" default="'100%'">
+  Maximum width of scroll area
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'" default="'compact'">
+  Internal padding
+</ParamField>
+
+<ParamField path="showShadow" type="boolean" default="false">
+  Show inset shadow at edges when scrolled
+</ParamField>
+
+## Examples
+
+### Fixed Height Container
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function FixedHeightScroll() {
+  return (
+    <ScrollArea maxHeight="400px">
+      <div>
+        {Array.from({ length: 50 }, (_, i) => (
+          <p key={i}>Line {i + 1}</p>
+        ))}
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+### With Shadow Indicators
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function ScrollWithShadow() {
+  return (
+    <ScrollArea maxHeight="300px" showShadow>
+      <div style={{ height: '1000px' }}>
+        Scrollable content with shadow indicators
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+### Always Visible Scrollbar
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function AlwaysVisible() {
+  return (
+    <ScrollArea 
+      maxHeight="400px" 
+      type="always"
+      scrollbarGutter="stable"
+    >
+      <div style={{ height: '800px' }}>
+        Content with always-visible scrollbar
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+### Horizontal Scrolling
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function HorizontalScroll() {
+  return (
+    <ScrollArea maxWidth="500px">
+      <div style={{ width: '1200px' }}>
+        Wide content that scrolls horizontally
+      </div>
+    </ScrollArea>
+  );
+}
+```
+
+### Custom Padding
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function ScrollWithPadding() {
+  return (
+    <div>
+      <ScrollArea maxHeight="300px" padding="none">
+        <div>No padding</div>
+      </ScrollArea>
+      
+      <ScrollArea maxHeight="300px" padding="spacious">
+        <div>Spacious padding</div>
+      </ScrollArea>
+    </div>
+  );
+}
+```
+
+### In a Card
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function ScrollableCard() {
+  return (
+    <div style={{ 
+      border: '1px solid #e5e7eb',
+      borderRadius: '8px',
+      overflow: 'hidden'
+    }}>
+      <div style={{ padding: '16px', borderBottom: '1px solid #e5e7eb' }}>
+        <h3>Notifications</h3>
+      </div>
+      <ScrollArea maxHeight="400px" padding="compact">
+        {Array.from({ length: 20 }, (_, i) => (
+          <div 
+            key={i} 
+            style={{ 
+              padding: '12px', 
+              borderBottom: '1px solid #f3f4f6' 
+            }}
+          >
+            Notification {i + 1}
+          </div>
+        ))}
+      </ScrollArea>
+    </div>
+  );
+}
+```
+
+### Code Block Scrolling
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+
+function CodeScroll() {
+  return (
+    <ScrollArea 
+      maxHeight="300px" 
+      maxWidth="100%"
+      type="auto"
+      padding="none"
+    >
+      <pre style={{ margin: 0, padding: '16px' }}>
+        <code>
+          {`function example() {
+  const data = fetchLongData();
+  // ... many lines of code
+}`}
+        </code>
+      </pre>
+    </ScrollArea>
+  );
+}
+```
+
+### Chat Message List
+
+```tsx
+import { ScrollArea } from '@frontify/fondue';
+import { useEffect, useRef } from 'react';
+
+function ChatMessages({ messages }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Scroll to bottom on new messages
+    if (scrollRef.current) {
+      const viewport = scrollRef.current;
+      viewport.scrollTop = viewport.scrollHeight;
+    }
+  }, [messages]);
+
+  return (
+    <ScrollArea 
+      ref={scrollRef}
+      maxHeight="500px" 
+      type="scroll"
+    >
+      {messages.map((msg, i) => (
+        <div key={i} style={{ padding: '8px' }}>
+          {msg.text}
+        </div>
+      ))}
+    </ScrollArea>
+  );
+}
+```
+
+## Accessibility
+
+- Preserves keyboard scrolling
+- Screen reader compatible
+- Focus management
+- RTL support
+- Semantic scrollable region
+- Proper ARIA attributes
+
+<Note>
+  ScrollArea uses Radix UI primitives for cross-browser consistency. Both horizontal and vertical scrollbars are supported.
+</Note>
+
+<Tip>
+  Use `type="hover"` (default) for a clean UI that shows scrollbars only when needed. Use `scrollbarGutter="stable"` to prevent layout shift.
+</Tip>

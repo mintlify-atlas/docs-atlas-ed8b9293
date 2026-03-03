@@ -1,0 +1,325 @@
+---
+title: Section
+description: A semantic HTML section element with layout utilities for organizing page content.
+---
+
+The `Section` component renders a semantic `<section>` element and provides layout props for controlling spacing, sizing, and positioning. It's ideal for structuring page content into distinct semantic sections.
+
+## Import
+
+```typescript
+import { Section } from '@frontify/fondue';
+```
+
+## Usage
+
+<CodeGroup>
+
+```tsx Basic Example
+import { Section } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Section p={8}>
+      <h2>Section Title</h2>
+      <p>Section content goes here</p>
+    </Section>
+  );
+}
+```
+
+```tsx Multiple Sections
+import { Section } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Section p={8} mb={4}>
+        <h2>Introduction</h2>
+        <p>Welcome to our page</p>
+      </Section>
+      
+      <Section p={8} mb={4}>
+        <h2>Features</h2>
+        <p>Our amazing features</p>
+      </Section>
+      
+      <Section p={8}>
+        <h2>Contact</h2>
+        <p>Get in touch</p>
+      </Section>
+    </>
+  );
+}
+```
+
+```tsx With Accessibility
+import { Section } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Section 
+      p={8}
+      aria-labelledby="section-title"
+    >
+      <h2 id="section-title">Accessible Section</h2>
+      <p>This section has proper ARIA labels</p>
+    </Section>
+  );
+}
+```
+
+</CodeGroup>
+
+## Props
+
+### Component Props
+
+<ParamField path="display" type="Responsive<'none' | 'block' | 'inline-block' | 'inline'>" default="'block'">
+  The display property.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the Section.
+</ParamField>
+
+<ParamField path="data-test-id" type="string" default="'fondue-section'">
+  Test identifier for the component.
+</ParamField>
+
+### Layout Props
+
+The Section component extends all `LayoutComponentProps` for spacing, sizing, overflow, and positioning. This includes:
+
+#### Spacing
+
+<ParamField path="m" type="Responsive<SpacingValue>">
+  Margin on all sides. Accepts token values (0-64) or CSS strings.
+</ParamField>
+
+<ParamField path="mx" type="Responsive<SpacingValue>">
+  Horizontal margin (left and right).
+</ParamField>
+
+<ParamField path="my" type="Responsive<SpacingValue>">
+  Vertical margin (top and bottom).
+</ParamField>
+
+<ParamField path="mt" type="Responsive<SpacingValue>">
+  Margin top.
+</ParamField>
+
+<ParamField path="mr" type="Responsive<SpacingValue>">
+  Margin right.
+</ParamField>
+
+<ParamField path="mb" type="Responsive<SpacingValue>">
+  Margin bottom.
+</ParamField>
+
+<ParamField path="ml" type="Responsive<SpacingValue>">
+  Margin left.
+</ParamField>
+
+<ParamField path="p" type="Responsive<SpacingValue>">
+  Padding on all sides.
+</ParamField>
+
+<ParamField path="px" type="Responsive<SpacingValue>">
+  Horizontal padding (left and right).
+</ParamField>
+
+<ParamField path="py" type="Responsive<SpacingValue>">
+  Vertical padding (top and bottom).
+</ParamField>
+
+<ParamField path="pt" type="Responsive<SpacingValue>">
+  Padding top.
+</ParamField>
+
+<ParamField path="pr" type="Responsive<SpacingValue>">
+  Padding right.
+</ParamField>
+
+<ParamField path="pb" type="Responsive<SpacingValue>">
+  Padding bottom.
+</ParamField>
+
+<ParamField path="pl" type="Responsive<SpacingValue>">
+  Padding left.
+</ParamField>
+
+#### Dimensions
+
+<ParamField path="width" type="Responsive<SizeValue>">
+  Width of the component.
+</ParamField>
+
+<ParamField path="minWidth" type="Responsive<SizeValue>">
+  Minimum width of the component.
+</ParamField>
+
+<ParamField path="maxWidth" type="Responsive<SizeValue>">
+  Maximum width of the component.
+</ParamField>
+
+<ParamField path="height" type="Responsive<SizeValue>">
+  Height of the component.
+</ParamField>
+
+<ParamField path="minHeight" type="Responsive<SizeValue>">
+  Minimum height of the component.
+</ParamField>
+
+<ParamField path="maxHeight" type="Responsive<SizeValue>">
+  Maximum height of the component.
+</ParamField>
+
+#### Overflow
+
+<ParamField path="overflow" type="Responsive<'visible' | 'hidden' | 'clip' | 'scroll' | 'auto'>">
+  Overflow behavior for both axes.
+</ParamField>
+
+<ParamField path="overflowX" type="Responsive<'visible' | 'hidden' | 'clip' | 'scroll' | 'auto'>">
+  Horizontal overflow behavior.
+</ParamField>
+
+<ParamField path="overflowY" type="Responsive<'visible' | 'hidden' | 'clip' | 'scroll' | 'auto'>">
+  Vertical overflow behavior.
+</ParamField>
+
+#### Positioning
+
+<ParamField path="position" type="Responsive<'static' | 'fixed' | 'absolute' | 'relative' | 'sticky'>">
+  Position property of the component.
+</ParamField>
+
+<ParamField path="top" type="Responsive<SpacingValue>">
+  Top position offset.
+</ParamField>
+
+<ParamField path="right" type="Responsive<SpacingValue>">
+  Right position offset.
+</ParamField>
+
+<ParamField path="bottom" type="Responsive<SpacingValue>">
+  Bottom position offset.
+</ParamField>
+
+<ParamField path="left" type="Responsive<SpacingValue>">
+  Left position offset.
+</ParamField>
+
+### Accessibility Props
+
+<ParamField path="role" type="string">
+  ARIA role attribute. Consider using semantic HTML instead when possible.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the section.
+</ParamField>
+
+<ParamField path="aria-hidden" type="boolean">
+  Whether the section should be hidden from assistive technologies.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this section.
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this section. Recommended for associating headings with sections.
+</ParamField>
+
+<ParamField path="aria-expanded" type="boolean">
+  Whether the section is expanded (for collapsible sections).
+</ParamField>
+
+<ParamField path="aria-haspopup" type="boolean | 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'>">
+  Indicates the section has a popup.
+</ParamField>
+
+## Types
+
+### SpacingValue
+
+```typescript
+type SpacingValue = 
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 56 | 64
+  | string 
+  | number;
+```
+
+### SizeValue
+
+```typescript
+type SizeValue = 
+  | SpacingValue 
+  | 'auto' 
+  | 'fit-content' 
+  | 'intrinsic' 
+  | 'max-content' 
+  | 'min-content';
+```
+
+### Responsive\<T\>
+
+```typescript
+type Responsive<T> = T | {
+  base?: T;
+  xs?: T;
+  sm?: T;
+  md?: T;
+  lg?: T;
+  xl?: T;
+  '2xl'?: T;
+};
+```
+
+## Examples
+
+### Page Structure
+
+```tsx
+<>
+  <Section p={8} mb={6}>
+    <h1>Welcome to Our Site</h1>
+    <p>Introduction content</p>
+  </Section>
+  
+  <Section p={8} mb={6}>
+    <h2>Our Services</h2>
+    <p>Service descriptions</p>
+  </Section>
+  
+  <Section p={8}>
+    <h2>Contact Us</h2>
+    <p>Contact information</p>
+  </Section>
+</>
+```
+
+### Full-width Section with Max-width Content
+
+```tsx
+<Section py={12} px={{ base: 4, md: 8 }}>
+  <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+    <h2>Centered Content</h2>
+    <p>This content is centered with a maximum width</p>
+  </div>
+</Section>
+```
+
+### Sticky Section
+
+```tsx
+<Section position="sticky" top={0} p={4}>
+  <nav>Navigation menu that sticks to top</nav>
+</Section>
+```
+
+<Note>
+  The Section component uses the semantic `<section>` HTML element, which helps with document structure and accessibility. Use it to group related content together with a thematic heading.
+</Note>

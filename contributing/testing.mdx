@@ -1,0 +1,282 @@
+---
+title: Testing Guidelines
+description: Comprehensive testing strategies for Fondue components
+---
+
+## Overview
+
+Fondue uses a multi-layered testing approach to ensure component quality and reliability. This guide covers unit testing, component testing, and visual testing.
+
+## Testing Stack
+
+Fondue uses the following testing tools:
+
+- **Vitest**: Fast unit testing framework with coverage reporting
+- **Playwright**: Component and visual testing
+- **Testing Library**: React testing utilities
+- **Happy DOM**: Lightweight DOM implementation for unit tests
+
+## Unit Testing with Vitest
+
+### Running Unit Tests
+
+<CodeGroup>
+
+```bash Run Tests
+cd packages/components
+pnpm test
+```
+
+```bash Watch Mode
+cd packages/components
+pnpm test:watch
+```
+
+```bash UI Mode
+cd packages/components
+pnpm test:ui
+```
+
+```bash With Coverage
+cd packages/components
+pnpm test --coverage
+```
+
+</CodeGroup>
+
+### Unit Test Files
+
+Unit tests are located alongside components with the `.spec.ts` extension:
+
+```
+src/components/FancyComponent/
+├── FancyComponent.tsx
+└── FancyComponent.spec.ts  ← Unit tests
+```
+
+### Writing Unit Tests
+
+Unit tests focus on component logic, props, and behavior:
+
+```typescript
+import { render, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { FancyComponent } from './FancyComponent';
+
+describe('FancyComponent', () => {
+  it('renders with default props', () => {
+    render(<FancyComponent />);
+    expect(screen.getByRole('button')).toBeInTheDocument();
+  });
+
+  it('applies size variant correctly', () => {
+    render(<FancyComponent size="large" />);
+    const element = screen.getByRole('button');
+    expect(element).toHaveAttribute('data-size', 'large');
+  });
+
+  it('handles click events', async () => {
+    const handleClick = vi.fn();
+    render(<FancyComponent onClick={handleClick} />);
+    
+    await userEvent.click(screen.getByRole('button'));
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+});
+```
+
+### What to Test in Unit Tests
+
+- ✅ Component renders without errors
+- ✅ Props are applied correctly
+- ✅ Event handlers are called
+- ✅ Conditional rendering logic
+- ✅ Data attribute variants
+- ✅ Accessibility attributes
+- ❌ Visual appearance (use component tests instead)
+- ❌ Styling details (use component tests instead)
+
+## Component Testing with Playwright
+
+### Running Component Tests
+
+<CodeGroup>
+
+```bash Interactive Mode
+cd packages/components
+pnpm test:components
+```
+
+```bash CI Mode
+cd packages/components
+pnpm test:components:ci
+```
+
+```bash Update Snapshots
+cd packages/components
+pnpm test:components:update-snapshot
+```
+
+</CodeGroup>
+
+### Component Test Files
+
+Component tests use the `.ct.tsx` extension:
+
+```
+src/components/FancyComponent/
+├── FancyComponent.tsx
+└── FancyComponent.ct.tsx  ← Component tests
+```
+
+### Writing Component Tests
+
+Component tests verify visual rendering and user interactions:
+
+```typescript
+import { test, expect } from '@playwright/experimental-ct-react';
+import { FancyComponent } from './FancyComponent';
+
+test.describe('FancyComponent', () => {
+  test('renders correctly', async ({ mount }) => {
+    const component = await mount(<FancyComponent />);
+    await expect(component).toBeVisible();
+  });
+
+  test('displays all size variants', async ({ mount }) => {
+    const component = await mount(
+      <div>
+        <FancyComponent size="small" />
+        <FancyComponent size="medium" />
+        <FancyComponent size="large" />
+      </div>
+    );
+    await expect(component).toHaveScreenshot();
+  });
+
+  test('handles user interaction', async ({ mount, page }) => {
+    const component = await mount(<FancyComponent />);
+    await component.click();
+    await expect(component).toHaveAttribute('aria-pressed', 'true');
+  });
+});
+```
+
+### What to Test in Component Tests
+
+- ✅ Visual rendering and appearance
+- ✅ User interactions (clicks, hovers, keyboard)
+- ✅ Visual snapshots of variants
+- ✅ Responsive behavior
+- ✅ Animation states
+- ✅ Accessibility in real browser
+
+## Installing Playwright
+
+If you need to install or update Playwright browsers:
+
+```bash
+cd packages/components
+pnpm install:playwright
+```
+
+This installs Playwright with all necessary browser dependencies.
+
+## Type Checking
+
+Run TypeScript type checking across all packages:
+
+<CodeGroup>
+
+```bash All Packages
+pnpm typecheck
+```
+
+```bash Components Only
+cd packages/components
+pnpm typecheck
+```
+
+</CodeGroup>
+
+## Linting
+
+Ensure code quality with ESLint:
+
+<CodeGroup>
+
+```bash Check All
+pnpm lint
+```
+
+```bash Fix Issues
+cd packages/components
+pnpm lint:fix
+```
+
+```bash Components Only
+cd packages/components
+pnpm lint
+```
+
+</CodeGroup>
+
+## Testing Checklist
+
+Before submitting a pull request, ensure:
+
+- [ ] All unit tests pass (`pnpm test`)
+- [ ] All component tests pass (`pnpm test:components:ci`)
+- [ ] Type checking passes (`pnpm typecheck`)
+- [ ] Linting passes (`pnpm lint`)
+- [ ] New components have both `.spec.ts` and `.ct.tsx` files
+- [ ] Visual snapshots are updated if needed
+- [ ] Tests cover all component variants and props
+- [ ] Accessibility is tested (ARIA attributes, keyboard navigation)
+
+## Test Coverage
+
+Generate coverage reports to ensure comprehensive testing:
+
+```bash
+cd packages/components
+pnpm test --coverage
+```
+
+Coverage reports are generated using Vitest's built-in coverage tool (@vitest/coverage-v8).
+
+<Note>
+Aim for high test coverage, but focus on meaningful tests rather than achieving 100% coverage. Quality over quantity.
+</Note>
+
+## Best Practices
+
+### Unit Tests
+
+- Keep tests focused and isolated
+- Use descriptive test names that explain what is being tested
+- Test behavior, not implementation details
+- Mock external dependencies appropriately
+
+### Component Tests
+
+- Test from the user's perspective
+- Verify visual appearance with snapshots when appropriate
+- Test interactive states (hover, focus, active)
+- Ensure keyboard navigation works
+
+### General
+
+- Write tests as you develop (TDD approach when possible)
+- Keep tests maintainable and easy to understand
+- Update tests when component behavior changes
+- Don't skip failing tests - fix them or remove them
+
+<Warning>
+Never commit code with failing tests. If a test is legitimately broken due to changes, update the test to reflect the new expected behavior.
+</Warning>
+
+## Next Steps
+
+- Learn about the [release process](/contributing/releases) for publishing tested components
+- Review [component creation workflow](/contributing/creating-components) for the complete development cycle

@@ -1,0 +1,419 @@
+---
+title: Formatting Capabilities
+description: Text formatting features, keyboard shortcuts, and serialization options in the Rich Text Editor
+---
+
+# Formatting Capabilities
+
+The Rich Text Editor provides comprehensive text formatting capabilities through plugins, keyboard shortcuts, and programmatic APIs.
+
+## Text Formatting
+
+### Basic Marks
+
+Apply inline text formatting:
+
+| Format | Keyboard Shortcut | Plugin |
+|--------|------------------|--------|
+| **Bold** | `Cmd/Ctrl + B` | `BoldPlugin` |
+| *Italic* | `Cmd/Ctrl + I` | `ItalicPlugin` |
+| <u>Underline</u> | `Cmd/Ctrl + U` | `UnderlinePlugin` |
+| ~~Strikethrough~~ | `Cmd/Ctrl + Shift + X` | `StrikethroughPlugin` |
+| `Code` | `Cmd/Ctrl + E` | `CodePlugin` |
+
+```typescript
+import {
+  BoldPlugin,
+  ItalicPlugin,
+  UnderlinePlugin,
+  StrikethroughPlugin,
+  CodePlugin,
+} from '@frontify/fondue-rte';
+```
+
+### Advanced Marks
+
+Additional inline formatting options:
+
+- **Subscript** - `SubscriptPlugin`
+- **Superscript** - `SuperscriptPlugin`
+
+```typescript
+import { SubscriptPlugin, SuperscriptPlugin } from '@frontify/fondue-rte';
+```
+
+## Block Styles
+
+### Text Styles
+
+The `TextStylePlugin` provides paragraph and heading styles:
+
+```typescript
+import {
+  TextStylePlugin,
+  ParagraphPlugin,
+  Heading1Plugin,
+  Heading2Plugin,
+  Heading3Plugin,
+  Heading4Plugin,
+  QuotePlugin,
+} from '@frontify/fondue-rte';
+
+const textStyles = new TextStylePlugin({
+  textStyles: [
+    new ParagraphPlugin(),
+    new Heading1Plugin(),
+    new Heading2Plugin(),
+    new Heading3Plugin(),
+    new Heading4Plugin(),
+    new QuotePlugin(),
+  ]
+});
+```
+
+**Available text styles:**
+
+- `ParagraphPlugin` - Normal paragraph text
+- `Heading1Plugin` - Heading level 1
+- `Heading2Plugin` - Heading level 2
+- `Heading3Plugin` - Heading level 3
+- `Heading4Plugin` - Heading level 4
+- `QuotePlugin` - Block quote
+- `ImageTitlePlugin` - Image title style
+- `ImageCaptionPlugin` - Image caption style
+- `Custom1Plugin` - Custom style 1
+- `Custom2Plugin` - Custom style 2
+- `Custom3Plugin` - Custom style 3
+
+### Custom Text Styles
+
+Define custom text styles with specific styling:
+
+```typescript
+import { Custom1Plugin } from '@frontify/fondue-rte';
+
+const customStyle = new Custom1Plugin({
+  styles: {
+    fontSize: '18px',
+    lineHeight: '1.6',
+    color: '#333',
+  }
+});
+```
+
+## Alignment
+
+Text alignment options:
+
+| Alignment | Plugin |
+|-----------|--------|
+| Left | `AlignLeftPlugin` |
+| Center | `AlignCenterPlugin` |
+| Right | `AlignRightPlugin` |
+| Justify | `AlignJustifyPlugin` |
+
+```typescript
+import {
+  AlignLeftPlugin,
+  AlignCenterPlugin,
+  AlignRightPlugin,
+  AlignJustifyPlugin,
+} from '@frontify/fondue-rte';
+```
+
+## Lists
+
+### List Types
+
+Create structured lists:
+
+- **Unordered List** - Bullet points (`UnorderedListPlugin`)
+- **Ordered List** - Numbered items (`OrderedListPlugin`)
+- **Checkbox List** - Todo items (`CheckboxListPlugin`)
+
+```typescript
+import {
+  UnorderedListPlugin,
+  OrderedListPlugin,
+  CheckboxListPlugin,
+} from '@frontify/fondue-rte';
+```
+
+### List Shortcuts
+
+- Type `- ` or `* ` to start an unordered list
+- Type `1. ` to start an ordered list
+- Type `[ ] ` to start a checkbox list
+
+## Links
+
+The `LinkPlugin` provides hyperlink functionality with a floating toolbar:
+
+```typescript
+import { LinkPlugin } from '@frontify/fondue-rte';
+```
+
+**Keyboard shortcuts:**
+- `Cmd/Ctrl + Shift + U` - Toggle link editing toolbar
+
+**Features:**
+- Floating toolbar for link editing
+- URL validation
+- Auto-detection of pasted URLs
+- Open link in new tab
+
+### Using Links Programmatically
+
+```typescript
+import {
+  useEditorRef,
+  floatingLinkActions,
+  submitFloatingLink,
+} from '@frontify/fondue-rte';
+
+function MyComponent() {
+  const editor = useEditorRef();
+  
+  const insertLink = () => {
+    submitFloatingLink(editor, {
+      url: 'https://example.com',
+      text: 'Example Link',
+    });
+  };
+}
+```
+
+## Emojis
+
+The `EmojiPlugin` provides an emoji picker:
+
+```typescript
+import { EmojiPlugin } from '@frontify/fondue-rte';
+```
+
+**Features:**
+- Searchable emoji picker
+- Category navigation
+- Recently used emojis
+- Emoji preview
+
+## Mentions
+
+The `MentionPlugin` enables @-mentions with autocomplete:
+
+```typescript
+import { MentionPlugin } from '@frontify/fondue-rte';
+
+const mentionPlugin = new MentionPlugin({
+  mentionables: [
+    { id: '1', value: 'John Doe', avatar: 'https://...' },
+    { id: '2', value: 'Jane Smith', avatar: 'https://...' },
+  ],
+  onMentionSelect: (mention) => {
+    console.log('Selected:', mention);
+  },
+});
+```
+
+**Usage:**
+- Type `@` to trigger the mention dropdown
+- Start typing to filter results
+- Press `Enter` or click to insert mention
+
+## Line Breaks
+
+The `SoftBreakPlugin` handles line breaks:
+
+```typescript
+import { SoftBreakPlugin } from '@frontify/fondue-rte';
+```
+
+**Keyboard shortcuts:**
+- `Shift + Enter` - Insert soft break (line break within block)
+- `Enter` - Insert new block
+
+## Reset Formatting
+
+Clear all formatting from selected text:
+
+```typescript
+import { ResetFormattingPlugin } from '@frontify/fondue-rte';
+```
+
+The reset button appears in the toolbar and removes all inline formatting marks.
+
+### Programmatic Reset
+
+```typescript
+import { resetFormatting } from '@frontify/fondue-rte';
+import { useEditorRef } from '@frontify/fondue-rte';
+
+function MyComponent() {
+  const editor = useEditorRef();
+  
+  const handleReset = () => {
+    resetFormatting(editor);
+  };
+}
+```
+
+## Autoformatting
+
+The `AutoformatPlugin` provides markdown-style shortcuts:
+
+```typescript
+import { AutoformatPlugin } from '@frontify/fondue-rte';
+```
+
+**Auto-format rules:**
+
+| Type | Result |
+|------|--------|
+| `**text**` | **Bold** |
+| `*text*` or `_text_` | *Italic* |
+| `~~text~~` | ~~Strikethrough~~ |
+| `` `text` `` | `Code` |
+| `# ` | Heading 1 |
+| `## ` | Heading 2 |
+| `### ` | Heading 3 |
+| `- ` or `* ` | Unordered list |
+| `1. ` | Ordered list |
+| `[ ] ` | Checkbox |
+
+<Note>
+  Autoformatting is triggered when you type the closing character or press space.
+</Note>
+
+## Serialization
+
+The Rich Text Editor supports multiple serialization formats:
+
+### HTML Serialization
+
+Convert editor content to HTML:
+
+```typescript
+import { serializeToHtml } from '@frontify/fondue-rte';
+
+const html = serializeToHtml(editorValue, {
+  // Serialization options
+});
+```
+
+### Markdown Serialization
+
+Convert editor content to Markdown:
+
+```typescript
+import { serializeToMarkdown } from '@frontify/fondue-rte';
+
+const markdown = serializeToMarkdown(editorValue);
+```
+
+### JSON Format
+
+The editor internally uses Slate's JSON format:
+
+```typescript
+const editorValue = [
+  {
+    type: 'paragraph',
+    children: [
+      { text: 'Hello ' },
+      { text: 'world', bold: true },
+      { text: '!' },
+    ],
+  },
+];
+```
+
+## Utility Functions
+
+### Check if Value is Empty
+
+```typescript
+import { isPlateValueEmpty } from '@frontify/fondue-rte';
+
+const isEmpty = isPlateValueEmpty(value);
+```
+
+### Parse Raw Value
+
+```typescript
+import { parseRawValue } from '@frontify/fondue-rte';
+
+const parsed = parseRawValue({
+  editorId: 'my-editor',
+  raw: jsonString,
+  plugins: myPlugins,
+});
+```
+
+### Get Plain Text
+
+```typescript
+import { getEditorString } from '@frontify/fondue-rte';
+import { useEditorRef } from '@frontify/fondue-rte';
+
+function MyComponent() {
+  const editor = useEditorRef();
+  const plainText = getEditorString(editor, []);
+}
+```
+
+## Keyboard Shortcuts Reference
+
+| Action | Shortcut |
+|--------|----------|
+| Bold | `Cmd/Ctrl + B` |
+| Italic | `Cmd/Ctrl + I` |
+| Underline | `Cmd/Ctrl + U` |
+| Strikethrough | `Cmd/Ctrl + Shift + X` |
+| Code | `Cmd/Ctrl + E` |
+| Link | `Cmd/Ctrl + Shift + U` |
+| Soft break | `Shift + Enter` |
+| New block | `Enter` |
+| Tab (focus next) | `Tab` |
+| Tab (focus previous) | `Shift + Tab` |
+
+<Note>
+  Keyboard shortcuts use `Cmd` on macOS and `Ctrl` on Windows/Linux.
+</Note>
+
+## Styling and Customization
+
+All plugins accept custom styles:
+
+```typescript
+import { BoldPlugin, ItalicPlugin } from '@frontify/fondue-rte';
+
+const boldPlugin = new BoldPlugin({
+  styles: {
+    fontWeight: '700',
+    color: '#000',
+  }
+});
+
+const italicPlugin = new ItalicPlugin({
+  styles: {
+    fontStyle: 'italic',
+    color: '#666',
+  }
+});
+```
+
+### Default Styles
+
+Access default styles for each plugin:
+
+```typescript
+import { defaultStyles } from '@frontify/fondue-rte';
+
+console.log(defaultStyles['LINK_PLUGIN']);
+```
+
+## Related
+
+- [Editor Component](/api/rte/editor) - Main component API
+- [Plugins](/api/rte/plugins) - Plugin configuration and customization
+- [Plate Documentation](https://platejs.org/) - Official Plate framework docs

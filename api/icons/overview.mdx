@@ -1,0 +1,78 @@
+---
+title: Icons Overview
+description: Introduction to the Fondue icon system and component library
+---
+
+The Fondue Icons package provides a comprehensive library of over 340 icons designed for consistency and flexibility across your application. All icons are React components built with TypeScript support.
+
+## Features
+
+- **340+ Icons**: Comprehensive icon set covering common UI needs
+- **Type-safe**: Full TypeScript support with proper types and interfaces
+- **Flexible sizing**: Support for 6 predefined sizes (8, 12, 16, 20, 24, 32)
+- **Customizable**: Color, className, and standard SVG props
+- **Accessible**: Built with proper ARIA attributes and ref forwarding
+- **Tree-shakable**: Import only the icons you need
+
+## Installation
+
+The icons package is part of the Fondue design system:
+
+```bash
+npm install @frontify/fondue-icons
+```
+
+## Quick Start
+
+Import and use icons directly:
+
+```tsx
+import { IconArrowRight, IconCheck } from '@frontify/fondue-icons';
+
+function MyComponent() {
+  return (
+    <div>
+      <IconCheck size={24} />
+      <IconArrowRight size={20} color="#0066CC" />
+    </div>
+  );
+}
+```
+
+## Icon Properties
+
+All Fondue icons accept the following props:
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `8 \| 12 \| 16 \| 20 \| 24 \| 32 \| string` | `24` | Icon size in pixels |
+| `color` | `string` | `'currentColor'` | Icon color (CSS color value) |
+| `className` | `string` | `''` | Additional CSS classes |
+| `ref` | `React.Ref<SVGSVGElement>` | - | React ref forwarding |
+
+Icons also accept all standard SVG element props.
+
+## Architecture
+
+Each icon is created using the `createFondueIcon` utility, which:
+
+- Generates a proper React component with `forwardRef`
+- Applies consistent default attributes
+- Handles size conversion from enum/number/string to pixels
+- Adds Fondue-specific CSS classes for styling
+- Provides data attributes for testing
+
+<Note>
+Icons use `currentColor` by default, making them inherit the text color from their parent element.
+</Note>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Usage Guide" icon="code" href="/api/icons/usage">
+    Learn how to import, size, and customize icons
+  </Card>
+  <Card title="Icon Catalog" icon="grid" href="/api/icons/catalog">
+    Browse all available icons
+  </Card>
+</CardGroup>

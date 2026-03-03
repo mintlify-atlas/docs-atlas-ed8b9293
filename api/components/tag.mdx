@@ -1,0 +1,327 @@
+---
+title: Tag
+description: Categorization and metadata labels with interactive actions and hover states
+---
+
+The Tag component displays categorization labels with support for actions, hover states, and secondary content.
+
+## Import
+
+```tsx
+import { Tag } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function MyTag() {
+  return <Tag>Label</Tag>;
+}
+```
+
+## Props
+
+<ParamField path="variant" type="'default' | 'highlight'" default="'default'">
+  Visual style variant
+</ParamField>
+
+<ParamField path="emphasis" type="'strong' | 'weak'" default="'strong'">
+  Visual emphasis level
+</ParamField>
+
+<ParamField path="size" type="'default' | 'small'" default="'default'">
+  Size of the tag
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable interactions
+</ParamField>
+
+<ParamField path="onClick" type="(event?: MouseEvent<HTMLButtonElement>) => void">
+  Click handler - makes tag interactive
+</ParamField>
+
+<ParamField path="onDismiss" type="(event?: MouseEvent<HTMLButtonElement>) => void">
+  Dismiss handler - shows dismiss button
+</ParamField>
+
+<ParamField path="onAddClick" type="(event?: MouseEvent<HTMLButtonElement>) => void">
+  Add handler - shows add button
+</ParamField>
+
+<ParamField path="title" type="string">
+  Title attribute for tooltip
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label
+</ParamField>
+
+## Compound Components
+
+- `Tag.HoverContent` - Content shown on hover
+- `Tag.SecondaryContent` - Additional inline content
+
+## Examples
+
+### Basic Tags
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function BasicTags() {
+  return (
+    <div>
+      <Tag>React</Tag>
+      <Tag>TypeScript</Tag>
+      <Tag>JavaScript</Tag>
+    </div>
+  );
+}
+```
+
+### Variants
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function TagVariants() {
+  return (
+    <div>
+      <Tag variant="default">Default</Tag>
+      <Tag variant="highlight">Highlight</Tag>
+    </div>
+  );
+}
+```
+
+### Clickable Tags
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function ClickableTags() {
+  return (
+    <div>
+      <Tag onClick={() => console.log('React clicked')}>React</Tag>
+      <Tag onClick={() => console.log('Vue clicked')}>Vue</Tag>
+      <Tag onClick={() => console.log('Angular clicked')}>Angular</Tag>
+    </div>
+  );
+}
+```
+
+### Dismissible Tags
+
+```tsx
+import { Tag } from '@frontify/fondue';
+import { useState } from 'react';
+
+function DismissibleTags() {
+  const [tags, setTags] = useState(['JavaScript', 'TypeScript', 'Python']);
+
+  const removeTag = (tag: string) => {
+    setTags(prev => prev.filter(t => t !== tag));
+  };
+
+  return (
+    <div>
+      {tags.map(tag => (
+        <Tag key={tag} onDismiss={() => removeTag(tag)}>
+          {tag}
+        </Tag>
+      ))}
+    </div>
+  );
+}
+```
+
+### With Add Button
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function AddableTags() {
+  const handleAdd = (skill: string) => {
+    console.log('Adding', skill);
+  };
+
+  return (
+    <div>
+      <Tag onAddClick={() => handleAdd('React')}>React</Tag>
+      <Tag onAddClick={() => handleAdd('Vue')}>Vue</Tag>
+    </div>
+  );
+}
+```
+
+### With Hover Content
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function TagsWithHover() {
+  return (
+    <Tag>
+      <Tag.HoverContent>
+        Click to remove
+      </Tag.HoverContent>
+      Hover over me
+    </Tag>
+  );
+}
+```
+
+### With Secondary Content
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function TagsWithSecondary() {
+  return (
+    <div>
+      <Tag>
+        React
+        <Tag.SecondaryContent>
+          <span style={{ opacity: 0.7 }}>5</span>
+        </Tag.SecondaryContent>
+      </Tag>
+      
+      <Tag>
+        TypeScript
+        <Tag.SecondaryContent>
+          <span style={{ opacity: 0.7 }}>12</span>
+        </Tag.SecondaryContent>
+      </Tag>
+    </div>
+  );
+}
+```
+
+### Small Size
+
+```tsx
+import { Tag } from '@frontify/fondue';
+
+function SmallTags() {
+  return (
+    <div>
+      <Tag size="small">Small Tag</Tag>
+      <Tag size="small" variant="highlight">Small Highlight</Tag>
+    </div>
+  );
+}
+```
+
+### Filter Tags
+
+```tsx
+import { Tag } from '@frontify/fondue';
+import { useState } from 'react';
+
+function FilterTags() {
+  const [filters, setFilters] = useState<string[]>([]);
+  
+  const availableFilters = ['Featured', 'New', 'Sale', 'Popular'];
+
+  const toggleFilter = (filter: string) => {
+    setFilters(prev =>
+      prev.includes(filter)
+        ? prev.filter(f => f !== filter)
+        : [...prev, filter]
+    );
+  };
+
+  return (
+    <div>
+      <h3>Active Filters</h3>
+      <div>
+        {filters.map(filter => (
+          <Tag
+            key={filter}
+            variant="highlight"
+            onDismiss={() => toggleFilter(filter)}
+          >
+            {filter}
+          </Tag>
+        ))}
+      </div>
+      
+      <h3>Add Filters</h3>
+      <div>
+        {availableFilters.filter(f => !filters.includes(f)).map(filter => (
+          <Tag
+            key={filter}
+            onClick={() => toggleFilter(filter)}
+          >
+            {filter}
+          </Tag>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+### Skills Selector
+
+```tsx
+import { Tag } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SkillsSelector() {
+  const [userSkills, setUserSkills] = useState<string[]>(['React', 'TypeScript']);
+  const allSkills = ['React', 'Vue', 'Angular', 'TypeScript', 'JavaScript', 'Node.js'];
+
+  const addSkill = (skill: string) => {
+    if (!userSkills.includes(skill)) {
+      setUserSkills([...userSkills, skill]);
+    }
+  };
+
+  const removeSkill = (skill: string) => {
+    setUserSkills(userSkills.filter(s => s !== skill));
+  };
+
+  return (
+    <div>
+      <h3>Your Skills</h3>
+      <div>
+        {userSkills.map(skill => (
+          <Tag key={skill} variant="highlight" onDismiss={() => removeSkill(skill)}>
+            {skill}
+          </Tag>
+        ))}
+      </div>
+      
+      <h3>Available Skills</h3>
+      <div>
+        {allSkills.filter(s => !userSkills.includes(s)).map(skill => (
+          <Tag key={skill} onAddClick={() => addSkill(skill)}>
+            {skill}
+          </Tag>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Proper button semantics when interactive
+- Keyboard accessible (Tab, Enter, Space)
+- ARIA labels for action buttons
+- Clear focus indicators
+- Disabled state support
+- Screen reader announcements
+
+<Note>
+  Tag renders as a button when `onClick` is provided, otherwise as a div. This ensures proper semantics and keyboard accessibility.
+</Note>
+
+<Tip>
+  Combine `onClick`, `onDismiss`, and `onAddClick` for rich tagging interfaces. Use HoverContent to provide contextual hints.
+</Tip>

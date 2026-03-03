@@ -1,0 +1,342 @@
+---
+title: Release Process
+description: Learn how to release new versions of Fondue packages using changesets
+---
+
+## Overview
+
+Fondue uses [Changesets](https://github.com/changesets/changesets) to manage package versioning and publishing. This automated workflow ensures consistent releases with proper semantic versioning and changelog generation.
+
+## Release Workflow
+
+The release process follows these steps:
+
+<Steps>
+  <Step title="Make your changes">
+    Develop and commit your changes on a feature branch following the [component creation workflow](/contributing/creating-components).
+  </Step>
+
+  <Step title="Create a changeset">
+    Run the changeset command and follow the interactive prompts:
+
+    ```bash
+    pnpm changeset
+    ```
+
+    This will:
+    - Ask which packages have changed
+    - Ask what type of version bump is needed (major, minor, patch)
+    - Prompt you to write a description of the changes
+  </Step>
+
+  <Step title="Commit the changeset">
+    The changeset file is created in `.changeset/` directory. Commit it with your changes:
+
+    ```bash
+    git add .changeset
+    git commit -m "feat: add fancy component"
+    ```
+  </Step>
+
+  <Step title="Open and merge PR">
+    Push your branch and open a pull request. Once approved and merged to `main`, the automation takes over.
+  </Step>
+
+  <Step title="Automated release PR">
+    After merging, a release PR is automatically created that:
+    - Bumps package versions
+    - Updates CHANGELOG.md files
+    - Consolidates all pending changesets
+  </Step>
+
+  <Step title="Publish to npm">
+    When the release PR is merged, packages are automatically published to npm.
+  </Step>
+</Steps>
+
+## Creating Changesets
+
+### Running the Command
+
+```bash
+pnpm changeset
+```
+
+This interactive command will guide you through:
+
+1. **Select packages**: Choose which packages have changed
+2. **Select version bump**: Choose patch, minor, or major
+3. **Write description**: Describe the changes following conventions
+
+### Version Bump Types
+
+Follow semantic versioning principles:
+
+| Type | When to Use | Example |
+|------|-------------|----------|
+| **Patch** | Bug fixes, small changes | 1.0.0 → 1.0.1 |
+| **Minor** | New features, backwards compatible | 1.0.0 → 1.1.0 |
+| **Major** | Breaking changes | 1.0.0 → 2.0.0 |
+
+## Changeset Description Format
+
+Descriptions must be prefixed with a conventional commit type:
+
+### Required Prefixes
+
+<CodeGroup>
+
+```text New Feature
+feat: Add fancy component with customizable variants
+```
+
+```text Bug Fix
+fix: Resolve button click event not firing on mobile
+```
+
+```text Refactor
+refactor: Simplify tooltip positioning logic
+```
+
+```text Performance
+perf: Optimize dropdown rendering for large lists
+```
+
+```text Documentation
+docs: Update Button component usage examples
+```
+
+```text Build
+build: Update Vite to version 5.0
+```
+
+```text Chore
+chore: Update dependencies to latest versions
+```
+
+```text Tests
+test: Add component tests for Select component
+```
+
+```text CI
+ci: Update GitHub Actions workflow
+```
+
+</CodeGroup>
+
+### Prefix Reference
+
+| Prefix | Description |
+|--------|-------------|
+| `feat:` | New feature or enhancement |
+| `fix:` | Bug fix |
+| `refactor:` | Code change that neither fixes a bug nor adds a feature |
+| `perf:` | Performance improvement |
+| `docs:` | Documentation only changes |
+| `build:` | Changes affecting build system or external dependencies |
+| `chore:` | Maintenance tasks, tooling, configuration |
+| `test:` | Adding or correcting tests |
+| `ci:` | CI configuration and script changes |
+
+<Note>
+These prefixes help quickly identify the type of changes included in a release and make changelogs easier to read.
+</Note>
+
+## Writing Good Descriptions
+
+### Best Practices
+
+- **Be clear and concise**: Write 1-2 sentences that are easily understandable
+- **Focus on impact**: Describe what changed and why, not how
+- **User perspective**: Write from the user's point of view
+- **Avoid technical jargon**: Unless necessary for understanding
+
+### Examples
+
+#### Good Descriptions ✅
+
+```text
+feat: Add disabled state to Button component for better form handling
+```
+
+```text
+fix: Resolve tooltip positioning issue when near viewport edges
+```
+
+```text
+perf: Reduce Select component re-renders by 40% through memoization
+```
+
+#### Poor Descriptions ❌
+
+```text
+feat: Updated Button.tsx
+```
+
+```text
+fix: Fixed bug
+```
+
+```text
+chore: Changes
+```
+
+## Changeset Files
+
+When you run `pnpm changeset`, a markdown file is created in `.changeset/`:
+
+```markdown
+---
+"@frontify/fondue-components": minor
+---
+
+feat: Add FancyComponent with size and variant options
+```
+
+This file should be committed with your changes:
+
+```bash
+git add .changeset/random-name-here.md
+git commit -m "feat: add fancy component"
+```
+
+## Automated Release Process
+
+### After Merging to Main
+
+1. **Release PR Creation**: A bot automatically creates/updates a "Version Packages" PR
+2. **Version Bumps**: Package.json versions are updated according to changesets
+3. **Changelog Generation**: CHANGELOG.md files are updated with release notes
+4. **Changeset Consumption**: Changeset files are removed after being processed
+
+### Publishing to npm
+
+When the "Version Packages" PR is merged:
+
+```bash
+# Automatically runs:
+pnpm build
+changeset tag
+pnpm publish -r --access=public
+```
+
+Packages are published to npm with public access.
+
+<Warning>
+Never manually run `pnpm publish` or `pnpm release` unless you're a maintainer and understand the implications. The automated workflow handles publishing.
+</Warning>
+
+## Manual Release (Maintainers Only)
+
+If you need to manually trigger a release:
+
+```bash
+# Build all packages
+pnpm build
+
+# Create git tags for versions
+changeset tag
+
+# Publish to npm
+pnpm publish -r --access=public
+```
+
+<Warning>
+Manual releases should only be performed by maintainers in exceptional circumstances. Always prefer the automated release workflow.
+</Warning>
+
+## Multiple Packages
+
+When your change affects multiple packages:
+
+```bash
+pnpm changeset
+```
+
+Select multiple packages when prompted:
+
+```
+? Which packages would you like to include?
+  ◉ @frontify/fondue-components
+  ◉ @frontify/fondue-icons
+  ◯ @frontify/fondue-charts
+  ◯ @frontify/fondue-tokens
+```
+
+You can create separate changesets for different packages if they have different version bumps or descriptions.
+
+## Changelog
+
+Changesets automatically generates changelogs using [@changesets/changelog-github](https://github.com/changesets/changesets/tree/main/packages/changelog-github).
+
+The generated CHANGELOG.md includes:
+
+- Version number and date
+- Categorized changes (Major, Minor, Patch)
+- Changeset descriptions
+- Links to PRs and commits
+- Contributor credits
+
+## Dependencies
+
+### Updating Dependencies
+
+To update dependencies across the monorepo:
+
+```bash
+pnpm update
+```
+
+This runs [taze](https://github.com/antfu/taze) to update dependencies, excluding major version bumps by default.
+
+## Best Practices
+
+### Changeset Guidelines
+
+- Create one changeset per logical change
+- Write changesets from the user's perspective
+- Include context about why the change was made
+- Use appropriate version bumps (don't overuse major)
+- Proofread your changeset descriptions
+
+### Version Bump Guidelines
+
+- **Patch**: Bug fixes, documentation, internal refactors
+- **Minor**: New features, new components, new props (backwards compatible)
+- **Major**: Breaking API changes, removing features, changing behavior
+
+<Note>
+When in doubt about version bumps, prefer minor over major unless you're certain it's a breaking change. This makes the library more stable and predictable for users.
+</Note>
+
+## Troubleshooting
+
+### Changeset Not Created
+
+If the changeset command doesn't create a file:
+
+1. Ensure you have changes to commit
+2. Check that you're in the root directory
+3. Verify `@changesets/cli` is installed
+
+### Release PR Not Created
+
+If the automated release PR doesn't appear:
+
+1. Check that your changeset was merged to main
+2. Verify GitHub Actions are running
+3. Check for errors in the changeset action logs
+
+### Published Version Incorrect
+
+If the published version doesn't match expectations:
+
+1. Review the changeset type (patch/minor/major)
+2. Check if multiple changesets affected the same package
+3. Verify the current published version on npm
+
+## Next Steps
+
+- Review [getting started](/contributing/getting-started) for setting up your development environment
+- Learn about [creating components](/contributing/creating-components) for the complete workflow
+- Check [testing guidelines](/contributing/testing) to ensure quality before releasing

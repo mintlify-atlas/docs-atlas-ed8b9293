@@ -1,0 +1,352 @@
+---
+title: Treemap
+description: Display hierarchical data using nested rectangles with interactive tooltips
+---
+
+# Treemap
+
+The Treemap component displays hierarchical data using nested rectangles. Each rectangle's size represents a quantitative value, making it ideal for visualizing complex data structures with parent-child relationships.
+
+## Import
+
+```tsx
+import { Treemap } from '@frontify/fondue-charts';
+import '@frontify/fondue-charts/styles';
+```
+
+## Basic Usage
+
+```tsx
+import { Treemap } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    id: '1',
+    label: 'Documents',
+    value: 1500,
+    parentId: null,
+    color: 'blue',
+  },
+  {
+    id: '2',
+    label: 'Reports',
+    value: 800,
+    parentId: '1',
+    color: 'blue',
+  },
+  {
+    id: '3',
+    label: 'Presentations',
+    value: 700,
+    parentId: '1',
+    color: 'blue',
+  },
+  {
+    id: '4',
+    label: 'Images',
+    value: 1200,
+    parentId: null,
+    color: 'green',
+  },
+];
+
+function Example() {
+  return (
+    <Treemap
+      data={data}
+      width={800}
+      height={600}
+      childSumLabel="Total"
+      valueFormatter={(value) => `${value} MB`}
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="data" type="TreemapDataPoint[]" required>
+  An array of data points representing the hierarchical structure.
+  
+  ```tsx
+  type TreemapDataPoint = {
+    id: string;
+    label: string;
+    value: number | null;
+    parentId: string | null;
+    description?: string;
+    color?: string;
+  };
+  ```
+</ParamField>
+
+<ParamField path="width" type="number" required>
+  The width of the treemap in pixels.
+</ParamField>
+
+<ParamField path="height" type="number" required>
+  The height of the treemap in pixels.
+</ParamField>
+
+<ParamField path="childSumLabel" type="string" required>
+  The label to display for the sum of child nodes in tooltips.
+  
+  ```tsx
+  childSumLabel="Total Size"
+  ```
+</ParamField>
+
+<ParamField path="missingValueLabel" type="string" default="''">
+  The label to be displayed for missing or null values.
+  
+  ```tsx
+  missingValueLabel="No data"
+  ```
+</ParamField>
+
+<ParamField path="colorLabelMap" type="ColorLabelMap">
+  A mapping of color keys to label configurations for different states.
+  
+  ```tsx
+  type ColorLabelMap = Record<
+    string,
+    { 
+      singular: string; 
+      plural: string; 
+      group: (groupLength: number) => string 
+    }
+  >;
+  ```
+  
+  Example:
+  ```tsx
+  colorLabelMap={{
+    blue: {
+      singular: 'Document',
+      plural: 'Documents',
+      group: (count) => `${count} documents grouped`
+    },
+    green: {
+      singular: 'Image',
+      plural: 'Images',
+      group: (count) => `${count} images grouped`
+    }
+  }}
+  ```
+</ParamField>
+
+<ParamField path="valueFormatter" type="(value: number) => string">
+  An optional function to format the displayed values.
+  
+  ```tsx
+  valueFormatter={(value) => `${value.toFixed(2)} GB`}
+  ```
+</ParamField>
+
+<ParamField path="legendItems" type="TreemapLegendItem[]">
+  Custom legend items to display above the treemap.
+  
+  ```tsx
+  type TreemapLegendItem = {
+    color: string;
+    label: string;
+  };
+  ```
+  
+  Example:
+  ```tsx
+  legendItems={[
+    { color: 'blue', label: 'Documents' },
+    { color: 'green', label: 'Images' },
+    { color: 'red', label: 'Videos' },
+  ]}
+  ```
+</ParamField>
+
+<ParamField path="sizeThresholds" type="SizeThresholds">
+  Size thresholds for grouping small items on mobile and desktop.
+  
+  ```tsx
+  type SizeThresholds = {
+    mobile: number;
+    desktop: number;
+  };
+  ```
+  
+  Default: `{ mobile: 20, desktop: 15 }`
+</ParamField>
+
+## Hierarchical Data Structure
+
+The Treemap component uses a flat array with parent-child relationships defined through IDs:
+
+- **Root nodes**: Have `parentId: null`
+- **Child nodes**: Reference their parent via `parentId`
+
+```tsx
+const hierarchicalData = [
+  // Root node
+  { id: 'root', label: 'All Files', value: 5000, parentId: null },
+  
+  // First level children
+  { id: 'docs', label: 'Documents', value: 2000, parentId: 'root' },
+  { id: 'media', label: 'Media', value: 3000, parentId: 'root' },
+  
+  // Second level children
+  { id: 'reports', label: 'Reports', value: 1200, parentId: 'docs' },
+  { id: 'letters', label: 'Letters', value: 800, parentId: 'docs' },
+  { id: 'images', label: 'Images', value: 1500, parentId: 'media' },
+  { id: 'videos', label: 'Videos', value: 1500, parentId: 'media' },
+];
+```
+
+## Advanced Usage
+
+### With Color Categories
+
+```tsx
+import { Treemap } from '@frontify/fondue-charts';
+
+const data = [
+  { id: '1', label: 'Active Projects', value: 2500, parentId: null, color: 'green' },
+  { id: '2', label: 'Project A', value: 1500, parentId: '1', color: 'green' },
+  { id: '3', label: 'Project B', value: 1000, parentId: '1', color: 'green' },
+  { id: '4', label: 'Pending Projects', value: 1200, parentId: null, color: 'yellow' },
+  { id: '5', label: 'Project C', value: 700, parentId: '4', color: 'yellow' },
+  { id: '6', label: 'Project D', value: 500, parentId: '4', color: 'yellow' },
+];
+
+const colorLabelMap = {
+  green: {
+    singular: 'active project',
+    plural: 'active projects',
+    group: (count) => `${count} active projects`
+  },
+  yellow: {
+    singular: 'pending project',
+    plural: 'pending projects',
+    group: (count) => `${count} pending projects`
+  },
+};
+
+const legendItems = [
+  { color: 'green', label: 'Active' },
+  { color: 'yellow', label: 'Pending' },
+];
+
+function Example() {
+  return (
+    <Treemap
+      data={data}
+      width={800}
+      height={600}
+      childSumLabel="Total Size"
+      colorLabelMap={colorLabelMap}
+      legendItems={legendItems}
+      valueFormatter={(value) => `${value} MB`}
+    />
+  );
+}
+```
+
+### With Custom Size Thresholds
+
+```tsx
+import { Treemap } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <Treemap
+      data={data}
+      width={800}
+      height={600}
+      childSumLabel="Total"
+      sizeThresholds={{
+        mobile: 30,  // Group items smaller than 30px on mobile
+        desktop: 20, // Group items smaller than 20px on desktop
+      }}
+    />
+  );
+}
+```
+
+<Note>
+  The Treemap component automatically groups very small rectangles together to maintain readability. You can control this behavior with the `sizeThresholds` prop.
+</Note>
+
+### File System Example
+
+```tsx
+import { Treemap } from '@frontify/fondue-charts';
+
+const fileSystemData = [
+  { id: '1', label: 'System', value: null, parentId: null, color: 'blue' },
+  { id: '2', label: 'Applications', value: 15000, parentId: '1', color: 'blue' },
+  { id: '3', label: 'Documents', value: 8000, parentId: '1', color: 'green' },
+  { id: '4', label: 'Photos', value: 25000, parentId: '1', color: 'purple' },
+  { id: '5', label: 'Music', value: 12000, parentId: '1', color: 'orange' },
+  { id: '6', label: 'Work Docs', value: 5000, parentId: '3', color: 'green', description: 'Work related files' },
+  { id: '7', label: 'Personal', value: 3000, parentId: '3', color: 'green', description: 'Personal documents' },
+];
+
+function Example() {
+  return (
+    <Treemap
+      data={fileSystemData}
+      width={1000}
+      height={700}
+      childSumLabel="Total Size"
+      missingValueLabel="Calculating..."
+      valueFormatter={(value) => `${(value / 1000).toFixed(1)} GB`}
+      legendItems={[
+        { color: 'blue', label: 'Applications' },
+        { color: 'green', label: 'Documents' },
+        { color: 'purple', label: 'Photos' },
+        { color: 'orange', label: 'Music' },
+      ]}
+    />
+  );
+}
+```
+
+<Tip>
+  Use the `description` field on data points to provide additional context that will be displayed in the interactive tooltip.
+</Tip>
+
+## Interactive Features
+
+The Treemap component includes interactive tooltips that display:
+
+- Node label and value
+- Formatted value (using `valueFormatter`)
+- Description (if provided)
+- Sum of child nodes (for parent nodes)
+- Color category information (when using `colorLabelMap`)
+
+## Examples
+
+### Responsive Treemap
+
+```tsx
+<div style={{ width: '100%', height: '600px' }}>
+  <Treemap
+    data={data}
+    width={window.innerWidth}
+    height={600}
+    childSumLabel="Total"
+  />
+</div>
+```
+
+### With Missing Values
+
+```tsx
+<Treemap
+  data={data}
+  width={800}
+  height={600}
+  childSumLabel="Total"
+  missingValueLabel="Loading..."
+  valueFormatter={(value) => `${value} items`}
+/>
+```

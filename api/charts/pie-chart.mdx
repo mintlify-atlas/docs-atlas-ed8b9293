@@ -1,0 +1,286 @@
+---
+title: PieChart
+description: Display proportional data in a circular chart with customizable labels
+---
+
+# PieChart
+
+The PieChart component shows proportional data in a circular chart. It supports customizable labels, value formatting, responsive sizing, and automatic legend generation for large datasets.
+
+## Import
+
+```tsx
+import { PieChart } from '@frontify/fondue-charts';
+import '@frontify/fondue-charts/styles';
+```
+
+## Basic Usage
+
+<CodeGroup>
+```tsx Basic Pie Chart
+import { PieChart } from '@frontify/fondue-charts';
+
+const data = [
+  { label: 'Chrome', value: 88 },
+  { label: 'Firefox', value: 12 },
+  { label: 'Safari', value: 3 },
+];
+
+function Example() {
+  return (
+    <PieChart
+      data={data}
+      size={400}
+      showLabelTitle
+      showLabelValue
+      showLabelPercentage
+    />
+  );
+}
+```
+
+```tsx With Value Formatter
+import { PieChart } from '@frontify/fondue-charts';
+
+const data = [
+  { label: 'Product A', value: 1200 },
+  { label: 'Product B', value: 800 },
+  { label: 'Product C', value: 500 },
+];
+
+function Example() {
+  return (
+    <PieChart
+      data={data}
+      size={400}
+      valueFormatter={(value) => `$${value}`}
+      showLabelTitle
+      showLabelValue
+    />
+  );
+}
+```
+
+```tsx Sorted Data
+import { PieChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <PieChart
+      data={data}
+      size={400}
+      shouldSortData
+      showLabelPercentage
+    />
+  );
+}
+```
+</CodeGroup>
+
+## Props
+
+<ParamField path="data" type="PieChartDatum[]" required>
+  An array of data points to be displayed in the chart.
+  
+  ```tsx
+  type PieChartDatum = {
+    value: number;
+    label: string;
+  };
+  ```
+</ParamField>
+
+<ParamField path="size" type="number" required>
+  The diameter of the pie chart in pixels.
+</ParamField>
+
+<ParamField path="valueFormatter" type="(value: number) => string">
+  An optional function to format the displayed values (for example for adding units).
+  
+  ```tsx
+  valueFormatter={(value) => `${value} users`}
+  ```
+</ParamField>
+
+<ParamField path="showLabelTitle" type="boolean" default="false">
+  Shows the slice's label (title) on the chart if set to true.
+</ParamField>
+
+<ParamField path="showLabelValue" type="boolean" default="false">
+  Shows the slice's value on the chart if set to true.
+</ParamField>
+
+<ParamField path="showLabelPercentage" type="boolean" default="false">
+  Shows the slice's percentage on the chart if set to true.
+</ParamField>
+
+<ParamField path="shouldSortData" type="boolean" default="false">
+  Sorts the data by value in descending order if set to true.
+</ParamField>
+
+## Label Display Behavior
+
+The PieChart component automatically switches between direct labels and a legend based on the number of data points:
+
+- **10 or fewer data points**: Labels are displayed directly on or next to each slice
+- **More than 10 data points**: A legend is displayed below the chart
+
+<Note>
+  When displaying more than 10 data points, the component automatically uses a legend instead of direct labels to maintain readability.
+</Note>
+
+## Advanced Usage
+
+### All Label Options
+
+```tsx
+import { PieChart } from '@frontify/fondue-charts';
+
+const data = [
+  { label: 'Chrome', value: 88 },
+  { label: 'Firefox', value: 12 },
+  { label: 'Safari', value: 3 },
+];
+
+function Example() {
+  return (
+    <PieChart
+      data={data}
+      size={400}
+      showLabelTitle
+      showLabelValue
+      showLabelPercentage
+      valueFormatter={(value) => `${value}%`}
+    />
+  );
+}
+```
+
+### Large Dataset with Legend
+
+```tsx
+import { PieChart } from '@frontify/fondue-charts';
+
+const countries = [
+  { label: 'Germany', value: 35 },
+  { label: 'France', value: 15 },
+  { label: 'Italy', value: 15 },
+  { label: 'Spain', value: 10 },
+  { label: 'Japan', value: 5 },
+  { label: 'UK', value: 5 },
+  { label: 'Sweden', value: 23 },
+  { label: 'Norway', value: 5 },
+  { label: 'Denmark', value: 12 },
+  { label: 'Finland', value: 19 },
+  { label: 'Austria', value: 8 },
+  { label: 'Switzerland', value: 3 },
+  { label: 'China', value: 1 },
+];
+
+function Example() {
+  return (
+    <PieChart
+      data={countries}
+      size={400}
+      shouldSortData
+    />
+    // Legend will be displayed automatically
+  );
+}
+```
+
+### Sorted by Value
+
+```tsx
+import { PieChart } from '@frontify/fondue-charts';
+
+const data = [
+  { label: 'Small', value: 10 },
+  { label: 'Large', value: 50 },
+  { label: 'Medium', value: 25 },
+];
+
+function Example() {
+  return (
+    <PieChart
+      data={data}
+      size={400}
+      shouldSortData // Will display: Large, Medium, Small
+      showLabelTitle
+      showLabelPercentage
+    />
+  );
+}
+```
+
+<Tip>
+  Use `shouldSortData` to automatically arrange slices from largest to smallest, making it easier to compare values at a glance.
+</Tip>
+
+### Zero Values Handling
+
+```tsx
+import { PieChart } from '@frontify/fondue-charts';
+
+const data = [
+  { label: 'Active', value: 88 },
+  { label: 'Inactive', value: 0 }, // Will be filtered out
+  { label: 'Pending', value: 12 },
+];
+
+function Example() {
+  return (
+    <PieChart
+      data={data}
+      size={400}
+      showLabelTitle
+      showLabelPercentage
+    />
+  );
+}
+```
+
+<Note>
+  The PieChart component automatically filters out data points with a value of 0 to avoid displaying empty slices.
+</Note>
+
+## Examples
+
+### Responsive Container
+
+```tsx
+<div style={{ width: '100%', maxWidth: '400px' }}>
+  <PieChart
+    data={data}
+    size={400}
+    showLabelTitle
+  />
+</div>
+```
+
+### Percentage Only
+
+```tsx
+<PieChart
+  data={data}
+  size={400}
+  showLabelPercentage
+/>
+```
+
+### Custom Value Format
+
+```tsx
+<PieChart
+  data={data}
+  size={400}
+  valueFormatter={(value) => 
+    new Intl.NumberFormat('en-US', {
+      notation: 'compact',
+      compactDisplay: 'short'
+    }).format(value)
+  }
+  showLabelTitle
+  showLabelValue
+/>
+```

@@ -1,0 +1,580 @@
+---
+title: Migration Guide
+description: Migrate from Fondue v12 to v13 with breaking changes and migration tools
+---
+
+## Overview
+
+Fondue v13 introduces significant changes to improve the package structure, token system, and developer experience. This guide will help you migrate your application from v12 to v13.
+
+## Package Structure Changes
+
+Fondue v13 reorganizes the package into dedicated subpackages:
+
+```
+@frontify/fondue
+ |
+ ├── /components     React components
+ ├── /icons          Icon components
+ ├── /charts         Chart components
+ ├── /rte            Rich Text Editor
+ └── /tokens         Design tokens
+```
+
+## Breaking Changes Summary
+
+- Token system completely overhauled with new naming convention
+- Icons only available in `@frontify/fondue/icons`
+- Rich Text Editor moved to `@frontify/fondue/rte`
+- Tailwind prefix no longer defined by Fondue
+- Many legacy components and utilities removed
+- Updated import paths for all subpackages
+
+## Migration Steps
+
+<Steps>
+  <Step title="Update package version">
+    Update your `package.json`:
+
+    ```json
+    {
+      "dependencies": {
+        "@frontify/fondue": "^13.0.0"
+      }
+    }
+    ```
+
+    Then install:
+
+    ```bash
+    npm install
+    # or
+    pnpm install
+    ```
+  </Step>
+
+  <Step title="Run the deprecated imports codemod">
+    Find and replace deprecated imports:
+
+    ```bash
+    pnpm --package=@frontify/fondue@v13.0.0 dlx find-deprecated-imports <path-to-your-project>
+    ```
+
+    This identifies components and utilities that have been removed or moved.
+  </Step>
+
+  <Step title="Migrate tokens">
+    Update CSS variables and Tailwind classes:
+
+    ```bash
+    pnpm --package=@frontify/fondue@v13.0.0 dlx migrate-tokens <path-to-your-project>
+    ```
+
+    Options:
+    - `--dry`: Preview changes without applying them
+    - `--css`: Migrate only CSS variables
+    - `--tailwind`: Migrate only Tailwind classes
+  </Step>
+
+  <Step title="Update imports manually">
+    Review and update imports that the codemod couldn't handle automatically.
+  </Step>
+</Steps>
+
+## Token System Changes
+
+The token system has been completely redesigned with:
+- Reduced number of tokens
+- More consistent naming convention
+- Better semantic structure
+- Improved dark mode support
+
+### Importing Tokens
+
+<CodeGroup>
+```tsx Before (v12)
+import '@frontify/fondue/style';
+```
+
+```tsx After (v13)
+import "@frontify/fondue/tokens/base";
+```
+</CodeGroup>
+
+### Token Naming Changes
+
+Explore the new token system in the [Storybook token reference](https://fondue-components.frontify.com/?path=/story/tokens_tokens--colors).
+
+Use the `migrate-tokens` codemod to automatically update your token usage.
+
+## Component Import Changes
+
+### Main Components
+
+<CodeGroup>
+```tsx Before (v12)
+import { Button, Checkbox } from '@frontify/fondue';
+```
+
+```tsx After (v13)
+import { Button, Checkbox } from '@frontify/fondue/components';
+```
+</CodeGroup>
+
+### Component Styles
+
+<CodeGroup>
+```tsx Before (v12)
+import '@frontify/fondue/style';
+```
+
+```tsx After (v13)
+import '@frontify/fondue/components/styles';
+```
+</CodeGroup>
+
+## Icon Changes
+
+Icons are now only available in the `/icons` subpackage with updated naming for filled variants.
+
+### Icon Imports
+
+<CodeGroup>
+```tsx Before (v12)
+import { IconColorFan16, IconHeart16 } from '@frontify/fondue';
+
+function MyComponent() {
+    return (
+        <>
+            <IconColorFan16 size={16} />
+            <IconHeart16 size={16} filled />
+        </>
+    );
+}
+```
+
+```tsx After (v13)
+import { IconColorFan, IconHeartFilled } from '@frontify/fondue/icons';
+
+function MyComponent() {
+    return (
+        <>
+            <IconColorFan size={16} />
+            <IconHeartFilled size={16} />
+        </>
+    );
+}
+```
+</CodeGroup>
+
+### Key Changes
+
+- Size is now a prop instead of part of the component name
+- Filled variants are separate components (e.g., `IconHeartFilled`)
+- Import from `@frontify/fondue/icons` only
+
+<Warning>
+  The old pattern `<Icon16 filled />` is no longer supported. Use separate icon components like `<IconFilled />` instead.
+</Warning>
+
+## Rich Text Editor Changes
+
+The RTE has been moved to its own subpackage.
+
+### RTE Imports
+
+<CodeGroup>
+```tsx Before (v12)
+import { RichTextEditor } from '@frontify/fondue';
+import '@frontify/fondue/style';
+```
+
+```tsx After (v13)
+import { RichTextEditor } from '@frontify/fondue/rte';
+import '@frontify/fondue/rte/styles';
+```
+</CodeGroup>
+
+All RTE-related imports must now come from `@frontify/fondue/rte`:
+
+```tsx
+import { 
+    RichTextEditor, 
+    PaddingSizes,
+    Position,
+    type TreeOfNodes,
+    serializeToHtml
+} from '@frontify/fondue/rte';
+```
+
+## Chart Changes
+
+Charts remain largely the same but require updated style imports.
+
+### Chart Imports
+
+<CodeGroup>
+```tsx Before (v12)
+import { LineChart } from '@frontify/fondue/charts';
+import '@frontify/fondue/style';
+```
+
+```tsx After (v13)
+import { LineChart } from '@frontify/fondue/charts';
+import '@frontify/fondue/charts/styles';
+```
+</CodeGroup>
+
+## Tailwind Configuration
+
+The Tailwind preset requires a manual prefix in v13.
+
+### Tailwind Config
+
+<CodeGroup>
+```js Before (v12)
+import frontifyTailwindConfig from '@frontify/fondue/tailwind';
+
+export default {
+    presets: [frontifyTailwindConfig],
+};
+```
+
+```js After (v13)
+import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+export default {
+    prefix: 'tw-',
+    presets: [frontifyTailwindConfig],
+};
+```
+</CodeGroup>
+
+### Using Default Theme Tokens
+
+If you're using tokens from the Tailwind default theme, you need to add them to your config:
+
+```js tailwind.config.js
+import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+export default {
+    prefix: 'tw-',
+    presets: [frontifyTailwindConfig],
+    theme: {
+        extend: {
+            // Add any default Tailwind tokens you need
+            colors: {
+                blue: {
+                    500: '#3B82F6',
+                },
+            },
+        },
+    },
+};
+```
+
+## Removed Components
+
+The following legacy components have been removed:
+
+- AddBlockButton
+- Box (use new version from `/components`)
+- Button (use new version from `/components`)
+- ButtonGroup
+- Card
+- Checkbox (use new version from `/components`)
+- Checklist
+- Code
+- ColorInputFlyout
+- ColorPicker (use new version from `/components`)
+- Container
+- Dialog (use new version from `/components`)
+- DialogBody, DialogFooter, DialogHeader
+- Divider (use new version from `/components`)
+- DropZone
+- Dropdown (use new version from `/components`)
+- FieldsetHeader
+- Flex (use new version from `/components`)
+- FormField
+- Grid (use new version from `/components`)
+- InlineDialog
+- LegacyOrderableList
+- LegacyTooltip
+- LoadingBar (use new version from `/components`)
+- LoadingCircle (use new version from `/components`)
+- Menu
+- Modal
+- MultiInput
+- NumberInput
+- OverflowMenu
+- Popover
+- Popper
+- Portal
+- RadioPill
+- ScrollWrapper
+- SegmentedControls (use SegmentedControl from `/components`)
+- Slider (use new version from `/components`)
+- Stack
+- Switch (use new version from `/components`)
+- Tag (use new version from `/components`)
+- TextInput (use new version from `/components`)
+- Tooltip (use new version from `/components`)
+- TooltipIcon
+- Trigger
+- LegacyStack
+
+<Note>
+  A small number of components that haven't been refactored remain available in `@frontify/fondue` and are marked as legacy. Migrate to new components as soon as possible.
+</Note>
+
+## Removed Utilities and Constants
+
+The following utilities and constants have been removed:
+
+**Color utilities:**
+- `getColorDisplayValue`
+- `isColorLight`
+- `toShortRgb`
+- `toLongRgb`
+
+**Helper functions:**
+- `compose`
+- `debounce`
+- `moveItems`
+- `generateRandomId`
+- `mergeRefs`
+- `clamp`
+
+**Type helpers:**
+- `DraggableItem`
+- `ItemElementType`
+- `getItemElementType`
+- `checkIfContainInteractiveElements`
+
+**Style constants:**
+- `COMMON_INSET_BORDER`
+- `INSET_BORDER`
+- `FOCUS_STYLE`
+- `FOCUS_STYLE_NO_OFFSET`
+- `PARENT_FOCUS_VISIBLE_STYLE`
+- `FOCUS_STYLE_INSET`
+
+**Spacing/layout constants:**
+- `SPACING_VALUES`
+- `PADDING_VALUES_MAP`, `PADDING_X_VALUES_MAP`, `PADDING_Y_VALUES_MAP`, `PADDING_DIRECTIONS`
+- `MARGIN_VALUES_MAP`, `MARGIN_X_VALUES_MAP`, `MARGIN_Y_VALUES_MAP`, `MARGIN_DIRECTIONS`
+- `GAP_MAPPING`, `GAP_X_MAPPING`, `GAP_Y_MAPPING`, `GAP_DIRECTIONS`
+- `GetPaddingClassNames`, `GetMarginClassNames`, `GetGapClassName`
+
+**Input utilities:**
+- `validationClassMap`
+- `validationTextClassMap`
+- `InputStyles`
+- `HelperText`
+- `GetStatusIcon`
+- `InputActions`
+- `InputExtraActions`
+- `GetInputStatusIcon`
+
+**Hooks:**
+- `useClickOutside`
+- `useDebounce`
+
+**Types:**
+- `ColorRgb`
+- `ColorFormat`
+- `CodeProps`
+- `HeadingProps`
+- `TextProps`
+
+## Theme Provider Updates
+
+The ThemeProvider API remains the same but requires updated imports:
+
+<CodeGroup>
+```tsx Before (v12)
+import { ThemeProvider } from '@frontify/fondue';
+import '@frontify/fondue/style';
+```
+
+```tsx After (v13)
+import { ThemeProvider } from '@frontify/fondue/components';
+import "@frontify/fondue/tokens/base";
+```
+</CodeGroup>
+
+## Font Setup
+
+Font import requirements remain unchanged:
+
+```css
+@font-face {
+    font-family: Diatype;
+    font-weight: 1 999;
+    src: url(YOUR_FONT_URL) format('woff');
+}
+
+@font-face {
+    font-family: Geist;
+    src: url(YOUR_FONT_URL) format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+```
+
+## Complete Migration Example
+
+Here's a complete before/after example:
+
+<CodeGroup>
+```tsx Before (v12)
+import '@frontify/fondue/style';
+import { Button, IconColorFan16, RichTextEditor } from '@frontify/fondue';
+import { LineChart } from '@frontify/fondue/charts';
+
+function App() {
+    return (
+        <div className="tw-bg-violet-500">
+            <Button>
+                <IconColorFan16 size={16} />
+                Click Me
+            </Button>
+            <RichTextEditor />
+            <LineChart series={data} width={800} height={400} />
+        </div>
+    );
+}
+```
+
+```tsx After (v13)
+import "@frontify/fondue/tokens/base";
+import '@frontify/fondue/components/styles';
+import '@frontify/fondue/rte/styles';
+import '@frontify/fondue/charts/styles';
+
+import { Button } from '@frontify/fondue/components';
+import { IconColorFan } from '@frontify/fondue/icons';
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { LineChart } from '@frontify/fondue/charts';
+
+function App() {
+    return (
+        <div className="tw-bg-primary-default">
+            <Button>
+                <IconColorFan size={16} />
+                Click Me
+            </Button>
+            <RichTextEditor />
+            <LineChart series={data} width={800} height={400} />
+        </div>
+    );
+}
+```
+</CodeGroup>
+
+## Testing Your Migration
+
+After migration:
+
+1. **Build your application** to catch TypeScript errors:
+   ```bash
+   npm run build
+   ```
+
+2. **Run your tests** to ensure functionality:
+   ```bash
+   npm test
+   ```
+
+3. **Visual regression testing** to catch styling changes:
+   - Review all pages/components visually
+   - Check both light and dark themes
+   - Test responsive breakpoints
+
+4. **Check browser console** for warnings about deprecated usage
+
+## Common Migration Issues
+
+### Issue: Styles Not Applied
+
+**Problem:** Components don't have correct styling.
+
+**Solution:** Ensure you've imported all necessary style files:
+
+```tsx
+import "@frontify/fondue/tokens/base";
+import '@frontify/fondue/components/styles';
+```
+
+### Issue: Icon Not Found
+
+**Problem:** Import error for icon components.
+
+**Solution:** Update icon imports and remove size from component name:
+
+```tsx
+// ❌ Wrong
+import { IconColorFan16 } from '@frontify/fondue';
+
+// ✅ Correct
+import { IconColorFan } from '@frontify/fondue/icons';
+```
+
+### Issue: Tailwind Classes Not Working
+
+**Problem:** Tailwind classes aren't applied.
+
+**Solution:** Add the `tw-` prefix to all Tailwind classes:
+
+```tsx
+// ❌ Wrong
+<div className="bg-primary-default">
+
+// ✅ Correct
+<div className="tw-bg-primary-default">
+```
+
+### Issue: TypeScript Errors
+
+**Problem:** Type errors after updating imports.
+
+**Solution:** Update import paths and type imports:
+
+```tsx
+import { type ButtonProps } from '@frontify/fondue/components';
+import { type FondueIconProps } from '@frontify/fondue/icons';
+```
+
+## Getting Help
+
+If you encounter issues during migration:
+
+1. Check the [Fondue Storybook](https://fondue-components.frontify.com) for component examples
+2. Review the [token reference](https://fondue-components.frontify.com/?path=/story/tokens_tokens--colors)
+3. Search for similar issues in the Fondue repository
+4. Reach out to the Fondue team for support
+
+## Migration Checklist
+
+- [ ] Update `package.json` to v13
+- [ ] Run `find-deprecated-imports` codemod
+- [ ] Run `migrate-tokens` codemod
+- [ ] Update component imports to use `/components`
+- [ ] Update icon imports to use `/icons`
+- [ ] Update RTE imports to use `/rte`
+- [ ] Update chart style imports
+- [ ] Update Tailwind config with prefix
+- [ ] Import base tokens at app root
+- [ ] Import component styles
+- [ ] Update all Tailwind classes with `tw-` prefix
+- [ ] Test build
+- [ ] Test application functionality
+- [ ] Visual regression testing
+- [ ] Update documentation
+
+## Next Steps
+
+- [Learn about the new component API](/guides/using-components)
+- [Explore updated icons](/guides/using-icons)
+- [Configure Tailwind](/guides/tailwind-integration)
+- [Browse component examples](https://fondue-components.frontify.com)

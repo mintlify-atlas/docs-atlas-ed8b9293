@@ -1,0 +1,158 @@
+---
+title: Package Structure
+description: Understanding Fondue's monorepo structure and subpackage exports
+---
+
+Fondue is organized as a monorepo with multiple specialized packages. The main `@frontify/fondue` package provides convenient access to all subpackages through path exports.
+
+## Monorepo Structure
+
+The Fondue design system consists of several independent packages:
+
+- `@frontify/fondue-components` - UI components library
+- `@frontify/fondue-icons` - Icon components
+- `@frontify/fondue-charts` - Data visualization components
+- `@frontify/fondue-rte` - Rich Text Editor components
+- `@frontify/fondue-tokens` - Design tokens and CSS variables
+
+## Subpackage Exports
+
+The `@frontify/fondue` package exports each subpackage through convenient path imports. This allows you to install a single package while keeping code organized.
+
+### Components
+
+Import UI components from the components subpackage:
+
+```tsx
+import { Button, ThemeProvider } from '@frontify/fondue/components';
+import '@frontify/fondue/components/styles';
+
+const App = () => (
+  <ThemeProvider theme="light">
+    <Button>Click Me</Button>
+  </ThemeProvider>
+);
+```
+
+<Note>
+Component styles must be imported separately from `@frontify/fondue/components/styles`. This allows you to import styles once at the root of your application.
+</Note>
+
+### Icons
+
+Import icon components from the icons subpackage:
+
+```tsx
+import { IconArrowRight, IconCheckMark } from '@frontify/fondue/icons';
+
+const MyComponent = () => (
+  <div>
+    <IconCheckMark size={24} />
+    <IconArrowRight size={24} />
+  </div>
+);
+```
+
+### Charts
+
+Import data visualization components from the charts subpackage:
+
+```tsx
+import { BarChart, LineChart } from '@frontify/fondue/charts';
+import '@frontify/fondue/charts/styles';
+
+const Dashboard = () => (
+  <div>
+    <BarChart data={chartData} />
+  </div>
+);
+```
+
+<Note>
+Don't forget to import chart styles from `@frontify/fondue/charts/styles`.
+</Note>
+
+### Rich Text Editor
+
+Import RTE components from the rte subpackage:
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import '@frontify/fondue/rte/styles';
+
+const Editor = () => (
+  <RichTextEditor />
+);
+```
+
+### Tokens
+
+Import design tokens and configuration:
+
+<Tabs>
+  <Tab title="CSS Variables">
+    ```tsx
+    import '@frontify/fondue/tokens/base';
+
+    // Base tokens are now available as CSS variables
+    // --color-primary-default, --border-radius-medium, etc.
+    ```
+  </Tab>
+  <Tab title="Tailwind Config">
+    ```tsx
+    import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+    export default {
+      presets: [frontifyTailwindConfig],
+      content: ['./src/**/*.{js,ts,jsx,tsx}'],
+    };
+    ```
+  </Tab>
+</Tabs>
+
+## Package Exports Reference
+
+Here's the complete list of available exports from `@frontify/fondue`:
+
+<Accordion title="View all package exports">
+  ```json
+  {
+    "./components": "@frontify/fondue-components",
+    "./components/styles": "Component CSS",
+    "./icons": "@frontify/fondue-icons",
+    "./charts": "@frontify/fondue-charts",
+    "./charts/styles": "Chart CSS",
+    "./rte": "@frontify/fondue-rte",
+    "./rte/styles": "RTE CSS",
+    "./tokens/base": "Base CSS variables",
+    "./tokens/tailwind": "Tailwind config",
+    "./legacyTokens/base": "Deprecated base tokens",
+    "./legacyTokens/tailwind": "Deprecated Tailwind config"
+  }
+  ```
+</Accordion>
+
+## Legacy Components
+
+If you need to use a legacy component (indicated by a [legacy] badge in Storybook), import directly from `@frontify/fondue`:
+
+```tsx
+import { Button } from '@frontify/fondue';
+import '@frontify/fondue/styles';
+
+const App = () => <Button>Legacy Button</Button>;
+```
+
+<Info>
+Legacy components are maintained for backwards compatibility but new projects should use components from `@frontify/fondue/components` instead.
+</Info>
+
+## Independent Package Installation
+
+You can also install packages independently if you only need specific functionality:
+
+```bash
+npm install @frontify/fondue-components @frontify/fondue-tokens
+```
+
+This approach gives you more control over bundle size but requires managing peer dependencies manually.

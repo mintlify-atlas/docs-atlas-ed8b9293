@@ -1,0 +1,376 @@
+---
+title: Table
+description: Structured data display with sorting, sticky headers, and responsive features
+---
+
+The Table component displays tabular data with features like sorting, sticky headers/columns, and flexible layouts.
+
+## Import
+
+```tsx
+import { Table } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Table } from '@frontify/fondue';
+
+function MyTable() {
+  return (
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>Name</Table.HeaderCell>
+          <Table.HeaderCell>Email</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.RowCell>John Doe</Table.RowCell>
+          <Table.RowCell>john@example.com</Table.RowCell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `Table.Root` - Container with table configuration
+- `Table.Caption` - Table caption for accessibility
+- `Table.Header` - Header section with column headers
+- `Table.HeaderCell` - Column header cell
+- `Table.Body` - Body section with data rows
+- `Table.Row` - Table row
+- `Table.RowCell` - Data cell
+
+## Table.Root
+
+<ParamField path="layout" type="'auto' | 'fixed'" default="'auto'">
+  Table layout algorithm
+</ParamField>
+
+<ParamField path="fontSize" type="'small' | 'medium'" default="'medium'">
+  Font size of table content
+</ParamField>
+
+<ParamField path="gutter" type="string" default="'0px'">
+  Additional spacing between cells (e.g., '16px', '1rem')
+</ParamField>
+
+<ParamField path="noBorder" type="boolean" default="false">
+  Remove top and bottom borders
+</ParamField>
+
+## Table.Header
+
+<ParamField path="sticky" type="boolean" default="false">
+  Make header stick to top when scrolling
+</ParamField>
+
+## Table.HeaderCell
+
+<ParamField path="scope" type="'col' | 'row'" default="'col'">
+  Scope of the header cell
+</ParamField>
+
+<ParamField path="colSpan" type="number">
+  Number of columns to span
+</ParamField>
+
+<ParamField path="width" type="string">
+  Column width (CSS value)
+</ParamField>
+
+<ParamField path="sortDirection" type="'ascending' | 'descending' | undefined">
+  Current sort direction
+</ParamField>
+
+<ParamField path="onSortChange" type="(direction: SortDirection) => void">
+  Callback when sort changes (makes column sortable)
+</ParamField>
+
+<ParamField path="align" type="'left' | 'center' | 'right'" default="'left'">
+  Horizontal alignment
+</ParamField>
+
+<ParamField path="truncate" type="boolean" default="false">
+  Truncate overflow with ellipsis
+</ParamField>
+
+<ParamField path="noShrink" type="boolean" default="false">
+  Prevent column from shrinking
+</ParamField>
+
+<ParamField path="state" type="'idle' | 'loading'" default="'idle'">
+  Loading state for the header
+</ParamField>
+
+## Table.Body
+
+<ParamField path="firstColumnSticky" type="boolean" default="false">
+  Make first column sticky on horizontal scroll
+</ParamField>
+
+<ParamField path="lastColumnSticky" type="boolean" default="false">
+  Make last column sticky on horizontal scroll
+</ParamField>
+
+## Table.Row
+
+<ParamField path="selected" type="boolean" default="false">
+  Selected state
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable interactions
+</ParamField>
+
+<ParamField path="onClick" type="(selected: boolean) => void">
+  Click handler (makes row interactive)
+</ParamField>
+
+## Table.RowCell
+
+<ParamField path="colSpan" type="number">
+  Number of columns to span
+</ParamField>
+
+<ParamField path="truncate" type="boolean" default="false">
+  Truncate overflow
+</ParamField>
+
+<ParamField path="align" type="'left' | 'center' | 'right'" default="'left'">
+  Horizontal alignment
+</ParamField>
+
+## Examples
+
+### Sortable Columns
+
+```tsx
+import { Table } from '@frontify/fondue';
+import { useState } from 'react';
+
+type SortDirection = 'ascending' | 'descending' | undefined;
+
+function SortableTable() {
+  const [sortColumn, setSortColumn] = useState<string | null>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>(undefined);
+
+  const handleSort = (column: string) => (direction: SortDirection) => {
+    setSortColumn(column);
+    setSortDirection(direction);
+  };
+
+  return (
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell
+            sortDirection={sortColumn === 'name' ? sortDirection : undefined}
+            onSortChange={handleSort('name')}
+          >
+            Name
+          </Table.HeaderCell>
+          <Table.HeaderCell
+            sortDirection={sortColumn === 'email' ? sortDirection : undefined}
+            onSortChange={handleSort('email')}
+          >
+            Email
+          </Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.RowCell>Alice</Table.RowCell>
+          <Table.RowCell>alice@example.com</Table.RowCell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+```
+
+### Sticky Header
+
+```tsx
+import { Table, ScrollArea } from '@frontify/fondue';
+
+function StickyHeaderTable() {
+  return (
+    <ScrollArea maxHeight="400px">
+      <Table.Root>
+        <Table.Header sticky>
+          <Table.Row>
+            <Table.HeaderCell>Column 1</Table.HeaderCell>
+            <Table.HeaderCell>Column 2</Table.HeaderCell>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {Array.from({ length: 50 }, (_, i) => (
+            <Table.Row key={i}>
+              <Table.RowCell>Row {i + 1}</Table.RowCell>
+              <Table.RowCell>Data {i + 1}</Table.RowCell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table.Root>
+    </ScrollArea>
+  );
+}
+```
+
+### Selectable Rows
+
+```tsx
+import { Table } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SelectableTable() {
+  const [selected, setSelected] = useState<number[]>([]);
+
+  const toggleRow = (id: number) => {
+    setSelected(prev =>
+      prev.includes(id)
+        ? prev.filter(item => item !== id)
+        : [...prev, id]
+    );
+  };
+
+  return (
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>Name</Table.HeaderCell>
+          <Table.HeaderCell>Status</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row
+          selected={selected.includes(1)}
+          onClick={() => toggleRow(1)}
+        >
+          <Table.RowCell>Item 1</Table.RowCell>
+          <Table.RowCell>Active</Table.RowCell>
+        </Table.Row>
+        <Table.Row
+          selected={selected.includes(2)}
+          onClick={() => toggleRow(2)}
+        >
+          <Table.RowCell>Item 2</Table.RowCell>
+          <Table.RowCell>Inactive</Table.RowCell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+```
+
+### Sticky Columns
+
+```tsx
+import { Table, ScrollArea } from '@frontify/fondue';
+
+function StickyColumnsTable() {
+  return (
+    <ScrollArea maxWidth="600px">
+      <Table.Root layout="fixed">
+        <Table.Header sticky>
+          <Table.Row>
+            <Table.HeaderCell width="150px">Name</Table.HeaderCell>
+            <Table.HeaderCell width="200px">Description</Table.HeaderCell>
+            <Table.HeaderCell width="200px">Details</Table.HeaderCell>
+            <Table.HeaderCell width="200px">More Info</Table.HeaderCell>
+            <Table.HeaderCell width="150px">Actions</Table.HeaderCell>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body firstColumnSticky lastColumnSticky>
+          <Table.Row>
+            <Table.RowCell>Item 1</Table.RowCell>
+            <Table.RowCell>Long description text here</Table.RowCell>
+            <Table.RowCell>Additional details</Table.RowCell>
+            <Table.RowCell>More information</Table.RowCell>
+            <Table.RowCell>Edit | Delete</Table.RowCell>
+          </Table.Row>
+        </Table.Body>
+      </Table.Root>
+    </ScrollArea>
+  );
+}
+```
+
+### With Caption
+
+```tsx
+import { Table } from '@frontify/fondue';
+
+function TableWithCaption() {
+  return (
+    <Table.Root>
+      <Table.Caption>
+        User Directory - Last updated: March 2026
+      </Table.Caption>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>Name</Table.HeaderCell>
+          <Table.HeaderCell>Email</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.RowCell>John Doe</Table.RowCell>
+          <Table.RowCell>john@example.com</Table.RowCell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+```
+
+### Alignment & Truncation
+
+```tsx
+import { Table } from '@frontify/fondue';
+
+function AlignedTable() {
+  return (
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell align="left">Product</Table.HeaderCell>
+          <Table.HeaderCell align="center">Quantity</Table.HeaderCell>
+          <Table.HeaderCell align="right">Price</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.RowCell truncate>Very long product name that will be truncated</Table.RowCell>
+          <Table.RowCell align="center">5</Table.RowCell>
+          <Table.RowCell align="right">$99.99</Table.RowCell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Semantic table markup
+- Keyboard navigation
+- ARIA attributes for sorting
+- Screen reader announcements
+- Focus management
+- Proper header associations
+- Caption for context
+
+<Note>
+  For large tables, combine sticky headers with ScrollArea for the best user experience.
+</Note>
+
+<Tip>
+  Use `layout="fixed"` with defined column widths for better performance with large datasets.
+</Tip>

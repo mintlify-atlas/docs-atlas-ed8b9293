@@ -1,0 +1,269 @@
+---
+title: Date Picker
+description: Date and date range selection component with calendar interface
+---
+
+The DatePicker component provides an intuitive calendar interface for selecting single dates or date ranges.
+
+## Import
+
+```tsx
+import { DatePicker } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+<CodeGroup>
+```tsx Single Date
+import { DatePicker } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SingleDatePicker() {
+  const [date, setDate] = useState<Date | null>(null);
+
+  return (
+    <DatePicker
+      value={date}
+      onChange={setDate}
+    />
+  );
+}
+```
+
+```tsx Date Range
+import { DatePicker } from '@frontify/fondue';
+import { useState } from 'react';
+
+function RangeDatePicker() {
+  const [range, setRange] = useState({ from: null, to: null });
+
+  return (
+    <DatePicker.Range
+      value={range}
+      onChange={setRange}
+    />
+  );
+}
+```
+</CodeGroup>
+
+## DatePicker (Single)
+
+The default DatePicker component is for single date selection.
+
+<ParamField path="value" type="Date | null">
+  Currently selected date
+</ParamField>
+
+<ParamField path="onChange" type="(date: Date | null) => void">
+  Callback when date selection changes
+</ParamField>
+
+<ParamField path="defaultValue" type="Date">
+  Default selected date for uncontrolled usage
+</ParamField>
+
+<ParamField path="minDate" type="Date">
+  Minimum selectable date
+</ParamField>
+
+<ParamField path="maxDate" type="Date">
+  Maximum selectable date
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the date picker
+</ParamField>
+
+## DatePicker.Range
+
+For selecting date ranges with start and end dates.
+
+<ParamField path="value" type="{ from: Date | null; to: Date | null }">
+  Currently selected date range
+</ParamField>
+
+<ParamField path="onChange" type="(range: DatePickerDateRange) => void">
+  Callback when date range changes
+</ParamField>
+
+<ParamField path="defaultValue" type="{ from: Date; to: Date }">
+  Default date range for uncontrolled usage
+</ParamField>
+
+<ParamField path="minDate" type="Date">
+  Minimum selectable date
+</ParamField>
+
+<ParamField path="maxDate" type="Date">
+  Maximum selectable date
+</ParamField>
+
+## DatePicker.Input
+
+Text input component for manual date entry.
+
+<ParamField path="value" type="string">
+  Input value
+</ParamField>
+
+<ParamField path="onChange" type="(value: string) => void">
+  Change handler
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text
+</ParamField>
+
+## Examples
+
+### With Min/Max Dates
+
+```tsx
+import { DatePicker } from '@frontify/fondue';
+import { useState } from 'react';
+
+function BoundedDatePicker() {
+  const [date, setDate] = useState<Date | null>(null);
+  const today = new Date();
+  const nextMonth = new Date();
+  nextMonth.setMonth(nextMonth.getMonth() + 1);
+
+  return (
+    <DatePicker
+      value={date}
+      onChange={setDate}
+      minDate={today}
+      maxDate={nextMonth}
+    />
+  );
+}
+```
+
+### Last 7 Days Range
+
+```tsx
+import { DatePicker } from '@frontify/fondue';
+import { useState } from 'react';
+
+function Last7Days() {
+  const [range, setRange] = useState(() => {
+    const to = new Date();
+    const from = new Date();
+    from.setDate(from.getDate() - 7);
+    return { from, to };
+  });
+
+  return (
+    <DatePicker.Range
+      value={range}
+      onChange={setRange}
+    />
+  );
+}
+```
+
+### With Custom Input
+
+```tsx
+import { DatePicker } from '@frontify/fondue';
+import { useState } from 'react';
+
+function DatePickerWithInput() {
+  const [date, setDate] = useState<Date | null>(null);
+  const [inputValue, setInputValue] = useState('');
+
+  return (
+    <div>
+      <DatePicker.Input
+        value={inputValue}
+        onChange={setInputValue}
+        placeholder="MM/DD/YYYY"
+      />
+      <DatePicker
+        value={date}
+        onChange={(newDate) => {
+          setDate(newDate);
+          if (newDate) {
+            setInputValue(newDate.toLocaleDateString());
+          }
+        }}
+      />
+    </div>
+  );
+}
+```
+
+### Preset Ranges
+
+```tsx
+import { DatePicker, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function PresetRanges() {
+  const [range, setRange] = useState({ from: null, to: null });
+
+  const presets = {
+    today: () => {
+      const today = new Date();
+      return { from: today, to: today };
+    },
+    thisWeek: () => {
+      const to = new Date();
+      const from = new Date();
+      from.setDate(from.getDate() - 7);
+      return { from, to };
+    },
+    thisMonth: () => {
+      const to = new Date();
+      const from = new Date();
+      from.setDate(1);
+      return { from, to };
+    }
+  };
+
+  return (
+    <div>
+      <div>
+        <Button size="small" onClick={() => setRange(presets.today())}>
+          Today
+        </Button>
+        <Button size="small" onClick={() => setRange(presets.thisWeek())}>
+          Last 7 Days
+        </Button>
+        <Button size="small" onClick={() => setRange(presets.thisMonth())}>
+          This Month
+        </Button>
+      </div>
+      <DatePicker.Range value={range} onChange={setRange} />
+    </div>
+  );
+}
+```
+
+## Type Definitions
+
+```typescript
+type DatePickerDate = Date | null;
+
+type DatePickerDateRange = {
+  from: Date | null;
+  to: Date | null;
+};
+```
+
+## Accessibility
+
+- Keyboard navigation with arrow keys
+- Date announcements for screen readers
+- Clear focus indicators
+- Supports ARIA labels
+- Proper date formatting for locale
+
+<Note>
+  The DatePicker uses native Date objects. Make sure to handle time zones appropriately for your use case.
+</Note>
+
+<Tip>
+  For date range selection, the component automatically handles hover states to preview the selection before confirmation.
+</Tip>

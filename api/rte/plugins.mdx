@@ -1,0 +1,395 @@
+---
+title: RTE Plugins
+description: Available Plate-based plugins for the Rich Text Editor and how to configure them
+---
+
+# RTE Plugins
+
+The Rich Text Editor uses a plugin-based architecture built on [Plate](https://platejs.org/). Plugins provide formatting capabilities, interactive features, and custom behavior.
+
+## Plugin Architecture
+
+Plugins are managed through the `PluginComposer` class, which composes multiple plugins into a cohesive editor configuration.
+
+```typescript
+import { PluginComposer } from '@frontify/fondue-rte';
+
+const plugins = new PluginComposer();
+plugins.setPlugin(
+  [/* first group */],
+  [/* second group */]
+);
+```
+
+## Default Plugins
+
+The editor comes with a default plugin set that includes common formatting and editing features:
+
+```typescript
+import { defaultPlugins } from '@frontify/fondue-rte';
+
+<RichTextEditor plugins={defaultPlugins} />
+```
+
+**Default plugins include:**
+
+- **SoftBreakPlugin** - Line breaks within blocks
+- **TextStylePlugin** - Paragraph and heading styles
+- **BoldPlugin** - Bold text formatting
+- **ItalicPlugin** - Italic text formatting
+- **UnderlinePlugin** - Underlined text
+- **StrikethroughPlugin** - Strikethrough text
+- **LinkPlugin** - Hyperlinks with floating toolbar
+- **CodePlugin** - Inline code formatting
+- **AlignLeftPlugin** - Left text alignment
+- **AlignCenterPlugin** - Center text alignment
+- **AlignRightPlugin** - Right text alignment
+- **AlignJustifyPlugin** - Justified text alignment
+- **UnorderedListPlugin** - Bullet lists
+- **CheckboxListPlugin** - Todo/checkbox lists
+- **OrderedListPlugin** - Numbered lists
+- **ResetFormattingPlugin** - Clear all formatting
+- **EmojiPlugin** - Emoji picker and insertion
+
+<Note>
+  See the source at `/packages/rte/src/components/RichTextEditor/Plugins/defaultPlugins.ts` for the complete configuration.
+</Note>
+
+## Built-in Plate Plugins
+
+The RTE package uses these Plate plugins from `@udecode/plate-*`:
+
+### Core Plugins
+
+- `@udecode/plate-core` - Core editor functionality
+- `@udecode/plate-paragraph` - Paragraph elements
+- `@udecode/plate-break` - Line and block breaks
+- `@udecode/plate-normalizers` - Document normalization
+
+### Formatting Plugins
+
+- `@udecode/plate-basic-marks` - Bold, italic, underline, strikethrough, code
+- `@udecode/plate-alignment` - Text alignment (left, center, right, justify)
+- `@udecode/plate-font` - Font family, size, and color
+- `@udecode/plate-indent` - Text indentation
+
+### List Plugins
+
+- `@udecode/plate-list` - Ordered and unordered lists
+
+### Rich Content Plugins
+
+- `@udecode/plate-link` - Hyperlinks with floating toolbar
+- `@udecode/plate-emoji` - Emoji support
+- `@udecode/plate-mention` - User mentions and autocomplete
+- `@udecode/plate-code-block` - Code blocks
+
+### UI Plugins
+
+- `@udecode/plate-floating` - Floating toolbars and UI
+- `@udecode/plate-combobox` - Autocomplete combobox
+
+### Behavior Plugins
+
+- `@udecode/plate-autoformat` - Auto-formatting rules
+
+## Custom Plugin Configuration
+
+Create a custom plugin set by instantiating a `PluginComposer` and adding plugins:
+
+```typescript
+import {
+  PluginComposer,
+  BoldPlugin,
+  ItalicPlugin,
+  UnderlinePlugin,
+  LinkPlugin,
+  TextStylePlugin,
+  ParagraphPlugin,
+  SoftBreakPlugin,
+} from '@frontify/fondue-rte';
+
+const customPlugins = new PluginComposer();
+
+// Add soft breaks
+customPlugins.setPlugin(new SoftBreakPlugin());
+
+// Add text styles
+customPlugins.setPlugin(
+  new TextStylePlugin({ textStyles: [new ParagraphPlugin()] })
+);
+
+// Add formatting in groups
+customPlugins.setPlugin(
+  [new BoldPlugin(), new ItalicPlugin(), new UnderlinePlugin()],
+  [new LinkPlugin()]
+);
+
+<RichTextEditor plugins={customPlugins} />
+```
+
+## Plugin Groups
+
+Plugins are organized into groups that appear together in the toolbar:
+
+```typescript
+const plugins = new PluginComposer();
+
+plugins.setPlugin(
+  // First toolbar group - basic formatting
+  [
+    new BoldPlugin(),
+    new ItalicPlugin(),
+    new UnderlinePlugin(),
+  ],
+  // Second toolbar group - advanced formatting
+  [
+    new LinkPlugin(),
+    new CodePlugin(),
+    new EmojiPlugin(),
+  ]
+);
+```
+
+## Available Plugin Classes
+
+### Text Formatting
+
+```typescript
+import {
+  BoldPlugin,
+  ItalicPlugin,
+  UnderlinePlugin,
+  StrikethroughPlugin,
+  CodePlugin,
+  SubscriptPlugin,
+  SuperscriptPlugin,
+} from '@frontify/fondue-rte';
+```
+
+### Text Styles
+
+```typescript
+import {
+  TextStylePlugin,
+  ParagraphPlugin,
+  Heading1Plugin,
+  Heading2Plugin,
+  Heading3Plugin,
+  Heading4Plugin,
+  QuotePlugin,
+  ImageTitlePlugin,
+  ImageCaptionPlugin,
+  Custom1Plugin,
+  Custom2Plugin,
+  Custom3Plugin,
+} from '@frontify/fondue-rte';
+
+const textStyles = new TextStylePlugin({
+  textStyles: [
+    new ParagraphPlugin(),
+    new Heading1Plugin(),
+    new Heading2Plugin(),
+  ]
+});
+```
+
+### Alignment
+
+```typescript
+import {
+  AlignLeftPlugin,
+  AlignCenterPlugin,
+  AlignRightPlugin,
+  AlignJustifyPlugin,
+} from '@frontify/fondue-rte';
+```
+
+### Lists
+
+```typescript
+import {
+  UnorderedListPlugin,
+  OrderedListPlugin,
+  CheckboxListPlugin,
+} from '@frontify/fondue-rte';
+```
+
+### Interactive Features
+
+```typescript
+import {
+  LinkPlugin,
+  MentionPlugin,
+  EmojiPlugin,
+} from '@frontify/fondue-rte';
+
+// Configure mention plugin with data
+const mentionPlugin = new MentionPlugin({
+  mentionables: [
+    { id: '1', value: 'John Doe' },
+    { id: '2', value: 'Jane Smith' },
+  ]
+});
+```
+
+### Utility Plugins
+
+```typescript
+import {
+  SoftBreakPlugin,
+  ResetFormattingPlugin,
+  AutoformatPlugin,
+  FontColorPlugin,
+  ColumnBreakPlugin,
+  BlurOnBreakPlugin,
+} from '@frontify/fondue-rte';
+```
+
+## Plugin Styling
+
+Plugins can accept custom styles:
+
+```typescript
+import { BoldPlugin } from '@frontify/fondue-rte';
+
+const boldPlugin = new BoldPlugin({
+  styles: {
+    fontWeight: '700',
+    color: '#000',
+  }
+});
+```
+
+## Minimal Editor Example
+
+Create a minimal editor with only basic formatting:
+
+```typescript
+import {
+  PluginComposer,
+  SoftBreakPlugin,
+  TextStylePlugin,
+  ParagraphPlugin,
+  BoldPlugin,
+  ItalicPlugin,
+} from '@frontify/fondue-rte';
+
+const minimalPlugins = new PluginComposer();
+minimalPlugins
+  .setPlugin(new SoftBreakPlugin())
+  .setPlugin(new TextStylePlugin({ textStyles: [new ParagraphPlugin()] }))
+  .setPlugin([new BoldPlugin(), new ItalicPlugin()]);
+
+<RichTextEditor plugins={minimalPlugins} />
+```
+
+## Full-Featured Editor Example
+
+```typescript
+import {
+  PluginComposer,
+  SoftBreakPlugin,
+  TextStylePlugin,
+  ParagraphPlugin,
+  Heading1Plugin,
+  Heading2Plugin,
+  BoldPlugin,
+  ItalicPlugin,
+  UnderlinePlugin,
+  StrikethroughPlugin,
+  LinkPlugin,
+  CodePlugin,
+  AlignLeftPlugin,
+  AlignCenterPlugin,
+  AlignRightPlugin,
+  UnorderedListPlugin,
+  OrderedListPlugin,
+  CheckboxListPlugin,
+  EmojiPlugin,
+  ResetFormattingPlugin,
+} from '@frontify/fondue-rte';
+
+const fullPlugins = new PluginComposer();
+fullPlugins
+  .setPlugin(new SoftBreakPlugin())
+  .setPlugin(
+    new TextStylePlugin({
+      textStyles: [
+        new ParagraphPlugin(),
+        new Heading1Plugin(),
+        new Heading2Plugin(),
+      ]
+    })
+  )
+  .setPlugin(
+    [
+      new BoldPlugin(),
+      new ItalicPlugin(),
+      new UnderlinePlugin(),
+      new StrikethroughPlugin(),
+      new LinkPlugin(),
+      new CodePlugin(),
+    ],
+    [
+      new AlignLeftPlugin(),
+      new AlignCenterPlugin(),
+      new AlignRightPlugin(),
+      new UnorderedListPlugin(),
+      new CheckboxListPlugin(),
+      new OrderedListPlugin(),
+      new ResetFormattingPlugin(),
+      new EmojiPlugin(),
+    ]
+  );
+
+<RichTextEditor plugins={fullPlugins} />
+```
+
+## Plugin Composer API
+
+```typescript
+class PluginComposer {
+  // Add plugins in groups
+  setPlugin(...plugins: Plugins): this;
+  
+  // Access composed elements
+  get elements: Record<string, PlatePluginComponent>;
+  
+  // Access all plugins
+  get plugins: PlatePlugin[];
+  
+  // Access toolbar configuration
+  get buttons: ToolbarButtons;
+  
+  // Access inline elements
+  get inline: InlineData[];
+  
+  // Check if toolbar is enabled
+  get hasToolbar: boolean;
+  
+  // Access plugin styles
+  get getStyles: Record<string, CSSProperties>;
+  
+  // Access original plugin instances
+  get registeredPlugins: readonly Plugin[];
+}
+```
+
+## Disabling the Toolbar
+
+Create a composer without a toolbar:
+
+```typescript
+const plugins = new PluginComposer({ noToolbar: true });
+```
+
+<Warning>
+  When disabling the toolbar, users can only format text using keyboard shortcuts.
+</Warning>
+
+## Related
+
+- [Editor Component](/api/rte/editor) - Main component props
+- [Formatting](/api/rte/formatting) - Text formatting capabilities
+- [Plate Documentation](https://platejs.org/) - Official Plate framework docs

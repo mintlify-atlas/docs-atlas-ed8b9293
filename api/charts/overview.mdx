@@ -1,0 +1,99 @@
+---
+title: Charts Overview
+description: Interactive data visualization components built with Visx for the Fondue design system
+---
+
+# Charts Overview
+
+The Fondue Charts package (`@frontify/fondue-charts`) is Frontify's data visualization library that provides a collection of interactive, accessible chart components built on top of Visx.
+
+## Installation
+
+```bash npm
+npm install @frontify/fondue-charts
+```
+
+```bash yarn
+yarn add @frontify/fondue-charts
+```
+
+```bash pnpm
+pnpm add @frontify/fondue-charts
+```
+
+## Available Charts
+
+The Charts package includes the following components:
+
+### Bar Chart
+Display categorical data with rectangular bars. Supports horizontal and vertical orientation, multiple series, and overlapped display styles.
+
+[View Bar Chart Documentation](/api/charts/bar-chart)
+
+### Line Chart
+Visualize trends over time with line series. Supports multiple data series, area fills, missing data handling, and mark lines.
+
+[View Line Chart Documentation](/api/charts/line-chart)
+
+### Pie Chart
+Show proportional data in a circular chart. Supports customizable labels, value formatting, and responsive sizing.
+
+[View Pie Chart Documentation](/api/charts/pie-chart)
+
+### Treemap
+Display hierarchical data using nested rectangles. Ideal for visualizing complex data structures with parent-child relationships.
+
+[View Treemap Documentation](/api/charts/treemap)
+
+### Linear Gauge
+Represent progress or distribution with a horizontal gauge. Perfect for showing percentages or parts of a whole.
+
+[View Linear Gauge Documentation](/api/charts/linear-gauge)
+
+## Common Features
+
+### Value Formatting
+All chart components support a `valueFormatter` prop that accepts a function to format displayed values:
+
+```tsx
+valueFormatter={(value) => `$${value.toFixed(2)}`}
+```
+
+### Legend Control
+Most charts include a legend that can be positioned or hidden:
+
+```tsx
+hideLegend={false}
+legendPosition="top" // or "bottom"
+```
+
+### Responsive Design
+Charts automatically adapt to their container size when width is not specified, making them suitable for responsive layouts.
+
+### Interactive Tooltips
+All charts include interactive tooltips that display detailed information on hover or touch.
+
+## Styling
+
+Import the required styles in your application:
+
+```tsx
+import '@frontify/fondue-charts/styles';
+```
+
+## TypeScript Support
+
+The Charts package is written in TypeScript and provides full type definitions for all components and their props.
+
+```tsx
+import { BarChart, type BarChartProps, type BarChartSeries } from '@frontify/fondue-charts';
+```
+
+## Dependencies
+
+The Charts package requires the following peer dependencies:
+
+- React 18+
+- `@frontify/fondue-tokens`
+
+The package uses Visx internally for chart rendering and D3 for data transformations.

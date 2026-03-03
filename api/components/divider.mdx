@@ -1,0 +1,181 @@
+---
+title: Divider
+description: Visual separator between content sections with customizable styles
+---
+
+The Divider component creates visual separation between content areas with various styles and orientations.
+
+## Import
+
+```tsx
+import { Divider } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function MyDivider() {
+  return <Divider />;
+}
+```
+
+## Props
+
+<ParamField path="variant" type="'noline' | 'dashed' | 'solid'" default="'solid'">
+  Line style of the divider
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'small' | 'medium' | 'large'" default="'medium'">
+  Spacing around the divider
+</ParamField>
+
+<ParamField path="color" type="'weak' | 'default' | 'strong'" default="'default'">
+  Color intensity of the divider
+</ParamField>
+
+<ParamField path="direction" type="'horizontal' | 'vertical'" default="'horizontal'">
+  Orientation of the divider
+</ParamField>
+
+<ParamField path="as" type="'div' | 'li'" default="'div'">
+  HTML element to render
+</ParamField>
+
+<ParamField path="decorative" type="boolean" default="false">
+  Mark as purely visual (removed from accessibility tree)
+</ParamField>
+
+## Examples
+
+### Horizontal Divider
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function HorizontalDividers() {
+  return (
+    <div>
+      <p>Content above</p>
+      <Divider />
+      <p>Content below</p>
+    </div>
+  );
+}
+```
+
+### Vertical Divider
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function VerticalDivider() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', height: '50px' }}>
+      <span>Left</span>
+      <Divider direction="vertical" />
+      <span>Right</span>
+    </div>
+  );
+}
+```
+
+### Variants
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function DividerVariants() {
+  return (
+    <div>
+      <Divider variant="solid" />
+      <Divider variant="dashed" />
+      <Divider variant="noline" />
+    </div>
+  );
+}
+```
+
+### Color Intensity
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function DividerColors() {
+  return (
+    <div>
+      <Divider color="weak" />
+      <Divider color="default" />
+      <Divider color="strong" />
+    </div>
+  );
+}
+```
+
+### Spacing Control
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function DividerPadding() {
+  return (
+    <div>
+      <p>Section 1</p>
+      <Divider padding="small" />
+      <p>Section 2</p>
+      <Divider padding="large" />
+      <p>Section 3</p>
+    </div>
+  );
+}
+```
+
+### In Lists
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function ListDivider() {
+  return (
+    <ul>
+      <li>Item 1</li>
+      <Divider as="li" decorative />
+      <li>Item 2</li>
+      <Divider as="li" decorative />
+      <li>Item 3</li>
+    </ul>
+  );
+}
+```
+
+### No Line (Spacer)
+
+```tsx
+import { Divider } from '@frontify/fondue';
+
+function Spacer() {
+  return (
+    <div>
+      <p>Content with space below</p>
+      <Divider variant="noline" padding="large" />
+      <p>Content with space above</p>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Semantic separator role by default
+- Can be marked as decorative for visual-only dividers
+- Proper ARIA attributes
+- Supports list item rendering
+
+<Note>
+  Use `variant="noline"` to create spacing without a visible line. This is useful for consistent vertical rhythm.
+</Note>
+
+<Tip>
+  Set `decorative={true}` for purely visual dividers that don't convey semantic meaning.
+</Tip>

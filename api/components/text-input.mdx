@@ -1,0 +1,377 @@
+---
+title: Text Input
+description: Single-line text entry field with status indicators and validation support
+---
+
+The TextInput component provides a single-line input field with support for various input types, validation states, and customization.
+
+## Import
+
+```tsx
+import { TextInput } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { TextInput } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MyTextInput() {
+  const [value, setValue] = useState('');
+
+  return (
+    <TextInput
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder="Enter text"
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="id" type="string">
+  HTML id attribute
+</ParamField>
+
+<ParamField path="name" type="string">
+  Form name attribute
+</ParamField>
+
+<ParamField path="value" type="string | number">
+  Controlled value
+</ParamField>
+
+<ParamField path="defaultValue" type="string | number">
+  Default value for uncontrolled usage
+</ParamField>
+
+<ParamField path="type" type="'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' | 'date' | 'time' | 'hidden'" default="'text'">
+  Input type
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the input
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Mark as required in forms
+</ParamField>
+
+<ParamField path="readOnly" type="boolean" default="false">
+  Make input read-only
+</ParamField>
+
+<ParamField path="spellCheck" type="boolean" default="true">
+  Enable spell checking
+</ParamField>
+
+<ParamField path="autoComplete" type="string" default="'on'">
+  Autocomplete attribute value
+</ParamField>
+
+<ParamField path="maxLength" type="number">
+  Maximum character length
+</ParamField>
+
+<ParamField path="status" type="'neutral' | 'success' | 'error' | 'loading'" default="'neutral'">
+  Visual status indicator
+</ParamField>
+
+<ParamField path="onChange" type="(event: ChangeEvent<HTMLInputElement>) => void">
+  Change event handler
+</ParamField>
+
+<ParamField path="onBlur" type="(event: FocusEvent<HTMLInputElement>) => void">
+  Blur event handler
+</ParamField>
+
+<ParamField path="onFocus" type="(event: FocusEvent<HTMLInputElement>) => void">
+  Focus event handler
+</ParamField>
+
+<ParamField path="onKeyDown" type="(event: KeyboardEvent<HTMLInputElement>) => void">
+  Key down handler
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of description element
+</ParamField>
+
+## Compound Components
+
+- `TextInput.Root` - Root container (same as default export)
+- `TextInput.Slot` - Named slot for icons/buttons
+
+## Examples
+
+### With Label
+
+```tsx
+import { TextInput, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function InputWithLabel() {
+  const [value, setValue] = useState('');
+
+  return (
+    <div>
+      <Label htmlFor="email">Email Address</Label>
+      <TextInput
+        id="email"
+        type="email"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="you@example.com"
+      />
+    </div>
+  );
+}
+```
+
+### Status States
+
+```tsx
+import { TextInput } from '@frontify/fondue';
+
+function StatusStates() {
+  return (
+    <div>
+      <TextInput status="neutral" placeholder="Neutral" />
+      <TextInput status="success" value="Valid input" />
+      <TextInput status="error" value="Invalid input" />
+      <TextInput status="loading" placeholder="Loading..." />
+    </div>
+  );
+}
+```
+
+### With Icons
+
+```tsx
+import { TextInput } from '@frontify/fondue';
+import { IconSearch, IconMail } from '@frontify/fondue-icons';
+import { useState } from 'react';
+
+function InputWithIcons() {
+  const [search, setSearch] = useState('');
+
+  return (
+    <div>
+      <TextInput.Root
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        placeholder="Search..."
+      >
+        <TextInput.Slot name="left">
+          <IconSearch size={16} />
+        </TextInput.Slot>
+      </TextInput.Root>
+      
+      <TextInput.Root
+        type="email"
+        placeholder="Email"
+      >
+        <TextInput.Slot name="left">
+          <IconMail size={16} />
+        </TextInput.Slot>
+      </TextInput.Root>
+    </div>
+  );
+}
+```
+
+### Password Input
+
+```tsx
+import { TextInput, Button } from '@frontify/fondue';
+import { IconEye, IconEyeSlash } from '@frontify/fondue-icons';
+import { useState } from 'react';
+
+function PasswordInput() {
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <TextInput.Root
+      type={showPassword ? 'text' : 'password'}
+      value={password}
+      onChange={(e) => setPassword(e.target.value)}
+      placeholder="Enter password"
+    >
+      <TextInput.Slot name="right">
+        <button
+          type="button"
+          onClick={() => setShowPassword(!showPassword)}
+          style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+        >
+          {showPassword ? <IconEyeSlash size={16} /> : <IconEye size={16} />}
+        </button>
+      </TextInput.Slot>
+    </TextInput.Root>
+  );
+}
+```
+
+### Form Validation
+
+```tsx
+import { TextInput, Label, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function FormValidation() {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+
+  const validateEmail = (value: string) => {
+    if (!value) {
+      setError('Email is required');
+      return false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      setError('Invalid email format');
+      return false;
+    }
+    setError('');
+    return true;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (validateEmail(email)) {
+      console.log('Valid email:', email);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <Label htmlFor="email" required>Email</Label>
+        <TextInput
+          id="email"
+          type="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (error) validateEmail(e.target.value);
+          }}
+          onBlur={() => validateEmail(email)}
+          status={error ? 'error' : 'neutral'}
+          aria-describedby={error ? 'email-error' : undefined}
+          aria-errormessage={error ? 'email-error' : undefined}
+        />
+        {error && (
+          <p id="email-error" style={{ color: 'red', fontSize: '14px' }}>
+            {error}
+          </p>
+        )}
+      </div>
+      <Button type="submit">Submit</Button>
+    </form>
+  );
+}
+```
+
+### Number Input
+
+```tsx
+import { TextInput, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function NumberInput() {
+  const [quantity, setQuantity] = useState(1);
+
+  return (
+    <div>
+      <Label htmlFor="quantity">Quantity</Label>
+      <TextInput
+        id="quantity"
+        type="number"
+        value={quantity}
+        onChange={(e) => setQuantity(Number(e.target.value))}
+        min="1"
+        max="100"
+      />
+    </div>
+  );
+}
+```
+
+### Search Input
+
+```tsx
+import { TextInput, Button } from '@frontify/fondue';
+import { IconSearch, IconCross } from '@frontify/fondue-icons';
+import { useState } from 'react';
+
+function SearchInput() {
+  const [search, setSearch] = useState('');
+
+  return (
+    <TextInput.Root
+      type="search"
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+      placeholder="Search..."
+    >
+      <TextInput.Slot name="left">
+        <IconSearch size={16} />
+      </TextInput.Slot>
+      {search && (
+        <TextInput.Slot name="right">
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+          >
+            <IconCross size={16} />
+          </button>
+        </TextInput.Slot>
+      )}
+    </TextInput.Root>
+  );
+}
+```
+
+### Disabled & Read-Only
+
+```tsx
+import { TextInput } from '@frontify/fondue';
+
+function DisabledInputs() {
+  return (
+    <div>
+      <TextInput disabled placeholder="Disabled input" />
+      <TextInput readOnly value="Read-only value" />
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Semantic input element
+- Label associations
+- ARIA attributes for states
+- Error announcements
+- Keyboard accessible
+- Focus indicators
+- Required attribute support
+
+<Note>
+  Use the `status` prop to show visual feedback. Combine with `aria-describedby` and `aria-errormessage` for accessible error messages.
+</Note>
+
+<Tip>
+  Use TextInput.Slot to add icons, buttons, or other elements inside the input. Place visual indicators on the left, actions on the right.
+</Tip>

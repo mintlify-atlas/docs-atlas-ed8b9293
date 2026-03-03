@@ -1,0 +1,408 @@
+---
+title: Tailwind Integration
+description: Configure Tailwind CSS to work with Fondue design tokens
+---
+
+## Overview
+
+Fondue provides a Tailwind CSS preset that exposes all design tokens as Tailwind utility classes. This allows you to use Fondue's design system tokens directly in your Tailwind classes.
+
+## Installation
+
+Ensure you have both Fondue and Tailwind CSS installed:
+
+```bash
+npm install @frontify/fondue tailwindcss
+# or
+pnpm add @frontify/fondue tailwindcss
+```
+
+## Configuration
+
+<Steps>
+  <Step title="Import the Fondue preset">
+    In your `tailwind.config.js` or `tailwind.config.ts`, import and use the Fondue preset:
+
+    ```js tailwind.config.js
+    import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+    export default {
+        presets: [frontifyTailwindConfig],
+        content: [
+            './src/**/*.{js,jsx,ts,tsx}',
+            // Add your content paths
+        ],
+    };
+    ```
+  </Step>
+
+  <Step title="Set a class prefix">
+    Fondue v13+ requires you to set a prefix for Tailwind classes. We recommend using `tw-`:
+
+    ```js tailwind.config.js
+    import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+    export default {
+        prefix: 'tw-',
+        presets: [frontifyTailwindConfig],
+        content: [
+            './src/**/*.{js,jsx,ts,tsx}',
+        ],
+    };
+    ```
+
+    <Note>
+      The prefix helps avoid conflicts with other CSS frameworks and makes it clear which classes are Tailwind utilities.
+    </Note>
+  </Step>
+
+  <Step title="Import Tailwind directives">
+    In your main CSS file, import Tailwind's directives:
+
+    ```css styles.css
+    @tailwind base;
+    @tailwind components;
+    @tailwind utilities;
+    ```
+  </Step>
+</Steps>
+
+## Using Design Tokens
+
+Once configured, all Fondue design tokens are available as Tailwind classes.
+
+### Color Tokens
+
+```tsx
+import { Button } from '@frontify/fondue/components';
+
+function ColorExample() {
+    return (
+        <div className="tw-bg-primary-default tw-text-primary-on-primary">
+            <Button className="tw-bg-positive-default hover:tw-bg-positive-hover">
+                Success Button
+            </Button>
+        </div>
+    );
+}
+```
+
+**Available color categories:**
+- Primary colors: `tw-bg-primary-default`, `tw-text-primary-on-primary`
+- Box colors: `tw-bg-box-neutral`, `tw-bg-box-neutral-hover`
+- Text colors: `tw-text-body-default`, `tw-text-body-weak`
+- Border colors: `tw-border-line`, `tw-border-line-strong`
+- State colors: `tw-bg-positive-default`, `tw-bg-negative-default`, `tw-bg-warning-default`
+
+<Tip>
+  Explore all available color tokens in the [Fondue Storybook](https://fondue-components.frontify.com/?path=/story/tokens_tokens--colors).
+</Tip>
+
+### Spacing Tokens
+
+```tsx
+function SpacingExample() {
+    return (
+        <div className="tw-p-4 tw-m-6 tw-gap-2">
+            <div className="tw-px-3 tw-py-2">Content</div>
+        </div>
+    );
+}
+```
+
+### Typography Utilities
+
+Fondue provides typography utilities that combine font-size, line-height, font-weight, letter-spacing, and text-transform:
+
+```tsx
+function TypographyExample() {
+    return (
+        <>
+            <h1 className="tw-heading-xx-large-strong">
+                Extra Large Heading
+            </h1>
+            <h2 className="tw-heading-large-strong">
+                Large Heading
+            </h2>
+            <p className="tw-body-large">
+                Large body text
+            </p>
+            <p className="tw-body-medium-strong">
+                Medium strong body text
+            </p>
+            <span className="tw-body-small">
+                Small body text
+            </span>
+        </>
+    );
+}
+```
+
+<Warning>
+  Typography utilities are for styling only and don't affect semantic meaning. Use appropriate HTML elements for accessibility.
+</Warning>
+
+**Available typography utilities:**
+- Headings: `tw-heading-xx-large-strong`, `tw-heading-x-large-strong`, `tw-heading-large-strong`, `tw-heading-medium-strong`, `tw-heading-small-strong`
+- Body text: `tw-body-large`, `tw-body-large-strong`, `tw-body-medium`, `tw-body-medium-strong`, `tw-body-small`, `tw-body-small-strong`
+- Labels: `tw-label-large`, `tw-label-medium`, `tw-label-small`
+
+### Border Radius
+
+```tsx
+function BorderRadiusExample() {
+    return (
+        <>
+            <div className="tw-rounded-sm">Small radius</div>
+            <div className="tw-rounded-md">Medium radius</div>
+            <div className="tw-rounded-lg">Large radius</div>
+            <div className="tw-rounded-full">Full radius</div>
+        </>
+    );
+}
+```
+
+## CSS Variables Alternative
+
+If you prefer not to use Tailwind, you can access design tokens directly as CSS variables:
+
+```css
+.my-element {
+    background-color: var(--color-primary-default);
+    color: var(--color-primary-on-primary);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-medium);
+}
+```
+
+### Variable Naming Convention
+
+CSS variables follow this pattern:
+- Colors: `--color-{category}-{variant}`
+- Spacing: `--spacing-{size}`
+- Radius: `--radius-{size}`
+- Typography: `--font-size-{size}`, `--line-height-{size}`, etc.
+
+## Theme Support
+
+Tokens automatically adapt to the theme when using `ThemeProvider`:
+
+```tsx
+import { ThemeProvider } from '@frontify/fondue/components';
+import "@frontify/fondue/tokens/base";
+
+function ThemedApp() {
+    return (
+        <ThemeProvider theme="dark">
+            <div className="tw-bg-box-neutral tw-text-body-default">
+                {/* Colors automatically use dark theme values */}
+            </div>
+        </ThemeProvider>
+    );
+}
+```
+
+## Responsive Design
+
+Use Tailwind's responsive prefixes with Fondue tokens:
+
+```tsx
+function ResponsiveExample() {
+    return (
+        <div className="tw-p-2 md:tw-p-4 lg:tw-p-6">
+            <h1 className="tw-heading-medium-strong lg:tw-heading-large-strong">
+                Responsive Heading
+            </h1>
+        </div>
+    );
+}
+```
+
+## Extending the Configuration
+
+Add custom values to your Tailwind config while preserving Fondue tokens:
+
+```js tailwind.config.js
+import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+
+export default {
+    prefix: 'tw-',
+    presets: [frontifyTailwindConfig],
+    content: ['./src/**/*.{js,jsx,ts,tsx}'],
+    theme: {
+        extend: {
+            // Add custom values
+            spacing: {
+                '128': '32rem',
+            },
+            colors: {
+                'custom-blue': '#1DA1F2',
+            },
+        },
+    },
+};
+```
+
+<Note>
+  Use `theme.extend` to add custom values without overriding Fondue tokens.
+</Note>
+
+## Common Patterns
+
+### Layout with Flexbox
+
+```tsx
+function FlexLayout() {
+    return (
+        <div className="tw-flex tw-flex-col tw-gap-4">
+            <div className="tw-flex tw-justify-between tw-items-center">
+                <h1 className="tw-heading-large-strong">Title</h1>
+                <button className="tw-px-4 tw-py-2 tw-bg-primary-default tw-text-white tw-rounded-md">
+                    Action
+                </button>
+            </div>
+        </div>
+    );
+}
+```
+
+### Grid Layouts
+
+```tsx
+function GridLayout() {
+    return (
+        <div className="tw-grid tw-grid-cols-1 md:tw-grid-cols-2 lg:tw-grid-cols-3 tw-gap-4">
+            <div className="tw-p-4 tw-bg-box-neutral tw-rounded-md">Card 1</div>
+            <div className="tw-p-4 tw-bg-box-neutral tw-rounded-md">Card 2</div>
+            <div className="tw-p-4 tw-bg-box-neutral tw-rounded-md">Card 3</div>
+        </div>
+    );
+}
+```
+
+### Cards with Hover States
+
+```tsx
+function HoverCard() {
+    return (
+        <div className="tw-p-4 tw-bg-box-neutral hover:tw-bg-box-neutral-hover tw-rounded-md tw-transition-colors">
+            <h3 className="tw-heading-small-strong tw-mb-2">Card Title</h3>
+            <p className="tw-body-medium tw-text-body-weak">Card description</p>
+        </div>
+    );
+}
+```
+
+## Using with Fondue Components
+
+Combine Tailwind utilities with Fondue components:
+
+```tsx
+import { Button, Flex } from '@frontify/fondue/components';
+
+function CombinedExample() {
+    return (
+        <Flex className="tw-gap-4 tw-p-6 tw-bg-box-neutral tw-rounded-lg">
+            <Button className="tw-flex-1">Cancel</Button>
+            <Button variant="positive" className="tw-flex-1">Confirm</Button>
+        </Flex>
+    );
+}
+```
+
+## JIT Mode
+
+Tailwind's JIT (Just-In-Time) mode is enabled by default. It generates styles on-demand as you use them:
+
+```tsx
+// These classes are generated only if used
+<div className="tw-w-[137px] tw-h-[42px]" />
+```
+
+## Purging Unused Styles
+
+Tailwind automatically purges unused styles in production. Ensure your `content` paths are correct:
+
+```js tailwind.config.js
+export default {
+    prefix: 'tw-',
+    presets: [frontifyTailwindConfig],
+    content: [
+        './src/**/*.{js,jsx,ts,tsx}',
+        './pages/**/*.{js,jsx,ts,tsx}',
+        './components/**/*.{js,jsx,ts,tsx}',
+        // Add all paths where you use Tailwind classes
+    ],
+};
+```
+
+## Migration from v12
+
+If you're upgrading from Fondue v12:
+
+<Steps>
+  <Step title="Update preset import">
+    ```js
+    // ❌ Old (v12)
+    import frontifyTailwindConfig from '@frontify/fondue/tailwind';
+
+    // ✅ New (v13+)
+    import frontifyTailwindConfig from '@frontify/fondue/tokens/tailwind';
+    ```
+  </Step>
+
+  <Step title="Add prefix">
+    ```js
+    export default {
+        prefix: 'tw-', // Required in v13+
+        presets: [frontifyTailwindConfig],
+    };
+    ```
+  </Step>
+
+  <Step title="Migrate token classes">
+    Use the codemod to migrate your Tailwind classes:
+
+    ```bash
+    pnpm --package=@frontify/fondue@v13.0.0 dlx migrate-tokens <path-to-your-project> --tailwind
+    ```
+  </Step>
+</Steps>
+
+See the [Migration Guide](/guides/migration#tailwind-configuration) for complete details.
+
+## Troubleshooting
+
+### Classes Not Applied
+
+1. Ensure Tailwind directives are imported in your CSS
+2. Check that your `content` paths include all files using Tailwind
+3. Verify the prefix is used consistently (`tw-`)
+
+### Conflicts with Other Frameworks
+
+If you're using Fondue alongside another CSS framework:
+
+```js tailwind.config.js
+export default {
+    prefix: 'tw-', // Prevents conflicts
+    presets: [frontifyTailwindConfig],
+    important: true, // Optional: increase specificity
+};
+```
+
+### TypeScript Autocomplete
+
+For better TypeScript autocomplete with Tailwind classes, install the Tailwind CSS IntelliSense extension for your editor.
+
+## Resources
+
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [Fondue Token Reference](https://fondue-components.frontify.com/?path=/story/tokens_tokens--colors)
+- [Tailwind IntelliSense Extension](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
+
+## Next Steps
+
+- [Learn about using components](/guides/using-components)
+- [View token reference](/api/tokens/colors)
+- [Explore the migration guide](/guides/migration)

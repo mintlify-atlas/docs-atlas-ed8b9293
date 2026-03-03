@@ -1,0 +1,228 @@
+---
+title: Creating Components
+description: Learn the workflow for creating new components in Fondue
+---
+
+## Overview
+
+This guide covers the complete workflow for adding new components to the Fondue design system, from creating the initial files to submitting your pull request.
+
+## Component Creation Workflow
+
+<Steps>
+  <Step title="Create a new branch">
+    Create a new branch for your component:
+
+    ```bash
+    git checkout -b feat/add-fancy-component
+    ```
+
+    <Note>
+    Branch names typically follow the pattern: `prefix/description-in-kebab-case`
+    
+    Common prefixes based on conventional commits:
+    - `feat/` - New features
+    - `fix/` - Bug fixes
+    - `chore/` - Maintenance tasks
+    - `docs/` - Documentation changes
+    </Note>
+  </Step>
+
+  <Step title="Generate component files">
+    Use the component generator script:
+
+    ```bash
+    pnpm create:component FancyComponent
+    ```
+
+    This creates a new folder in `packages/components/src/components/FancyComponent/` with all necessary files.
+  </Step>
+
+  <Step title="Implement the component">
+    Write your component code, tests, and stories in the generated files.
+  </Step>
+
+  <Step title="Open a pull request">
+    Push your branch and open a PR for review.
+
+    ```bash
+    git push origin feat/add-fancy-component
+    ```
+  </Step>
+
+  <Step title="Squash and merge">
+    Once approved, squash merge your PR to maintain a clean commit history.
+  </Step>
+</Steps>
+
+## Component Generator
+
+The `pnpm create:component` script automatically generates the following files:
+
+### Generated Files
+
+```bash
+pnpm create:component FancyComponent
+```
+
+Creates:
+
+```
+src/components/FancyComponent/
+├── FancyComponent.tsx              # React component
+├── FancyComponent.spec.ts          # Unit tests (Vitest)
+├── FancyComponent.ct.tsx           # Component tests (Playwright)
+├── FancyComponent.stories.tsx      # Storybook stories
+└── styles/
+    └── fancy-component.module.scss # SCSS module
+```
+
+### File Descriptions
+
+| File | Purpose |
+|------|----------|
+| `FancyComponent.tsx` | Your React component implementation 🧙‍♀️ |
+| `FancyComponent.spec.ts` | Unit tests using Vitest 🔬 |
+| `FancyComponent.ct.tsx` | Visual/component tests with Playwright 🎭 |
+| `FancyComponent.stories.tsx` | Storybook stories for documentation 📄 |
+| `styles/fancy-component.module.scss` | SCSS module for styling 🎨 |
+
+## Styling Approach
+
+Fondue components use a specific styling pattern:
+
+### SCSS Modules with Data Attributes
+
+Components use SCSS modules combined with data attributes for variants:
+
+```tsx
+// Component implementation
+export const FancyComponent = ({ size = 'medium' }) => {
+  return (
+    <div 
+      className={styles.fancyComponent}
+      data-size={size}
+    >
+      {/* Component content */}
+    </div>
+  );
+};
+```
+
+```scss
+// SCSS module
+.fancyComponent {
+  // Base styles
+  
+  &[data-size="small"] {
+    // Small variant styles
+  }
+  
+  &[data-size="large"] {
+    // Large variant styles
+  }
+}
+```
+
+<Note>
+Refer to existing components like `Button` or `Label` for examples of this styling pattern.
+</Note>
+
+## Development Workflow
+
+### Running Storybook
+
+Start Storybook to preview your component during development:
+
+<CodeGroup>
+
+```bash All Packages
+pnpm storybook
+```
+
+```bash Components Only
+cd packages/components
+pnpm storybook
+```
+
+</CodeGroup>
+
+Your component stories will be available at [http://localhost:6006](http://localhost:6006) (components package) or [http://localhost:6010](http://localhost:6010) (main Storybook).
+
+### Running Tests
+
+Test your component as you develop:
+
+<CodeGroup>
+
+```bash Unit Tests (Watch)
+cd packages/components
+pnpm test:watch
+```
+
+```bash Component Tests
+cd packages/components
+pnpm test:components
+```
+
+```bash All Tests
+cd packages/components
+pnpm test
+```
+
+</CodeGroup>
+
+## Building Packages
+
+Before submitting your PR, ensure the package builds successfully:
+
+<CodeGroup>
+
+```bash Build Components
+pnpm build:components
+```
+
+```bash Build All
+pnpm build
+```
+
+```bash From Package Directory
+cd packages/components
+pnpm build
+```
+
+</CodeGroup>
+
+## Best Practices
+
+### Component Guidelines
+
+- **Accessibility**: Ensure your component is accessible (use ARIA attributes, keyboard navigation)
+- **TypeScript**: Use proper TypeScript types for props and exports
+- **Documentation**: Write clear Storybook stories that demonstrate all variants
+- **Testing**: Aim for high test coverage with both unit and component tests
+
+### Code Quality
+
+Run these checks before submitting:
+
+```bash
+# Type checking
+pnpm typecheck
+
+# Linting
+pnpm lint
+
+# Fix linting issues
+cd packages/components
+pnpm lint:fix
+```
+
+<Warning>
+Ensure all tests pass and there are no TypeScript or linting errors before opening your pull request.
+</Warning>
+
+## Next Steps
+
+- Review [testing guidelines](/contributing/testing) for comprehensive testing strategies
+- Learn about the [release process](/contributing/releases) to understand how your component will be published

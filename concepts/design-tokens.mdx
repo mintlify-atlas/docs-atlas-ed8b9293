@@ -1,0 +1,217 @@
+---
+title: Design Tokens
+description: Understanding Fondue's design token system and CSS variables
+---
+
+Fondue uses a design token system to maintain consistency across all components. Tokens are defined as CSS variables and can be used directly in your styles or through Tailwind classes.
+
+## What are Design Tokens?
+
+Design tokens are the atomic values of your design system. They define colors, spacing, typography, borders, and other visual properties in a centralized, reusable format.
+
+Fondue tokens are:
+- Synchronized from Figma using Style Dictionary
+- Available as CSS variables
+- Mapped to Tailwind utility classes
+- Theme-aware (light/dark mode)
+
+## Importing Tokens
+
+Import the base token CSS file at the root of your application:
+
+```tsx
+import '@frontify/fondue/tokens/base';
+```
+
+This makes all design tokens available as CSS variables throughout your application.
+
+## Token Categories
+
+Fondue tokens are organized into several categories:
+
+<Tabs>
+  <Tab title="Colors">
+    Color tokens define the entire color palette including semantic colors for different states.
+
+    ```css
+    :root {
+      --color-primary-default: rgba(106, 203, 117, 1);
+      --color-primary-hover: rgba(135, 219, 135, 1);
+      --color-error-default: rgba(222, 36, 23, 1);
+      --color-neutral-00: rgba(255, 255, 255, 1);
+      --color-neutral-100: rgba(0, 0, 0, 1);
+    }
+    ```
+  </Tab>
+  <Tab title="Spacing">
+    Spacing tokens haven't been explicitly defined in the base CSS, but border radius tokens are available:
+
+    ```css
+    :root {
+      --border-radius-small: 0.125rem;
+      --border-radius-medium: 0.25rem;
+      --border-radius-large: 0.5rem;
+      --border-radius-x-large: 0.75rem;
+    }
+    ```
+  </Tab>
+  <Tab title="Borders">
+    Border width tokens for consistent stroke weights:
+
+    ```css
+    :root {
+      --border-width-default: 1px;
+      --border-width-large: 2px;
+    }
+    ```
+  </Tab>
+  <Tab title="Semantic Colors">
+    Semantic colors for containers, states, and interactions:
+
+    ```css
+    :root {
+      --color-container-error-default: var(--color-error-20);
+      --color-container-error-on-error-container: var(--color-error-75);
+      --color-container-success-default: var(--color-success-30);
+      --color-container-warning-default: var(--color-warning-30);
+      --color-disabled-default: var(--color-neutral-40);
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Using CSS Variables
+
+You can use token CSS variables directly in your stylesheets:
+
+```css
+.my-element {
+  background-color: var(--color-primary-default);
+  color: var(--color-primary-on-primary);
+  border-radius: var(--border-radius-medium);
+  border-width: var(--border-width-default);
+}
+```
+
+<Info>
+CSS variables automatically respond to theme changes when using `ThemeProvider`. The same variable name will reference different values in light vs dark themes.
+</Info>
+
+## Color Token Structure
+
+Fondue uses a structured naming convention for color tokens:
+
+### Neutral Colors
+
+Neutral colors use a 0-100 scale:
+
+```css
+--color-neutral-00   /* White */
+--color-neutral-05   /* Lightest gray */
+--color-neutral-10
+--color-neutral-50   /* Mid gray */
+--color-neutral-100  /* Black */
+```
+
+### Semantic Colors
+
+Semantic colors follow the pattern `--color-{semantic}-{variant}`:
+
+```css
+/* Error colors */
+--color-error-default
+--color-error-hover
+--color-error-active
+--color-error-on-error
+
+/* Container colors */
+--color-container-error-default
+--color-container-error-on-error-container
+--color-container-success-default
+--color-container-warning-default
+```
+
+### Chart Colors
+
+Specialized colors for data visualization:
+
+```css
+--color-charts-primary-default: rgba(106, 203, 117, 1);
+--color-charts-primary-hover: rgba(135, 219, 135, 1);
+--color-charts-primary-subtle: rgba(106, 203, 117, 0.1);
+
+--color-charts-negative-default: rgba(237, 122, 115, 1);
+--color-charts-secondary-default: rgba(213, 155, 255, 1);
+--color-charts-tertiary-default: rgba(230, 162, 60, 1);
+```
+
+## Accessing Tokens as JSON
+
+For programmatic access to token values, you can import JSON files:
+
+```tsx
+import allTokens from '@frontify/fondue/tokens/json';
+import colors from '@frontify/fondue/tokens/json/colors';
+import semantic from '@frontify/fondue/tokens/json/semantic';
+import utilities from '@frontify/fondue/tokens/json/utilities';
+
+// Access token data
+const primaryColor = colors.charts.primary.default.value;
+```
+
+The JSON structure provides metadata about each token:
+
+```json
+{
+  "name": "color-charts-primary-default",
+  "type": "color",
+  "value": "var(--color-charts-primary-default)",
+  "path": ["light", "color", "charts", "primary", "default"]
+}
+```
+
+## Line Colors
+
+Line colors with opacity variants for different visual weights:
+
+```css
+--color-line-subtle: rgba(135, 135, 129, 0.2);
+--color-line-mid: rgba(135, 135, 129, 0.5);
+--color-line-strong: var(--color-neutral-95);
+```
+
+## Focus States
+
+```css
+--color-focus-default: rgba(65, 150, 251, 1);
+--color-focus-contrast: var(--color-neutral-00);
+```
+
+## Best Practices
+
+<Note>
+**Always use tokens instead of hard-coded values**
+
+This ensures your application automatically adapts to theme changes and stays consistent with the design system.
+</Note>
+
+<Accordion title="Use semantic tokens when possible">
+  Prefer semantic tokens like `--color-error-default` over primitive tokens like `--color-error-60`. Semantic tokens convey intent and may map to different primitives in different themes.
+</Accordion>
+
+<Accordion title="Reference tokens in Figma">
+  Fondue tokens are synchronized from Figma. Check the [Fondue design documentation](https://weare.frontify.com/document/1266) to see how tokens are defined and used in designs.
+</Accordion>
+
+## Token Migration
+
+If you're migrating from legacy tokens, Fondue provides tools to help:
+
+```tsx
+import '@frontify/fondue/legacyTokens/base';
+import legacyTailwindConfig from '@frontify/fondue/legacyTokens/tailwind';
+```
+
+<Info>
+Legacy tokens are deprecated. New projects should use tokens from `@frontify/fondue/tokens/base`.
+</Info>

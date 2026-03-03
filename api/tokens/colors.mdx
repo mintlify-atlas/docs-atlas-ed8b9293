@@ -1,0 +1,317 @@
+---
+title: Color Tokens
+description: Semantic color tokens for the Fondue design system
+---
+
+## Overview
+
+Fondue's color system provides semantic tokens organized by purpose, with support for interactive states (hover, active) and color roles (on-color variants for accessible text).
+
+## Naming Convention
+
+Color tokens follow a hierarchical naming pattern:
+
+```
+color-{category}-{variant}-{state}
+```
+
+### CSS Variables
+
+```css
+var(--color-primary-default)
+var(--color-container-error-hover)
+var(--color-surface-active)
+```
+
+### Tailwind Classes
+
+```jsx
+<div className="bg-primary text-primary-on-primary">
+<div className="bg-container-error hover:bg-container-error-hover">
+<div className="text-error">
+```
+
+## Color Categories
+
+### Primary Colors
+
+Core brand colors for primary actions and emphasis.
+
+<CodeGroup>
+```css CSS Variables
+--color-primary-default: var(--color-neutral-95);
+--color-primary-hover: var(--color-neutral-85);
+--color-primary-active: var(--color-neutral-80);
+--color-primary-on-primary: var(--color-neutral-00);
+--color-primary-on-primary-variant: var(--color-neutral-20);
+```
+
+```jsx Tailwind
+<button className="bg-primary hover:bg-primary-hover active:bg-primary-active text-primary-on-primary">
+  Primary Button
+</button>
+```
+
+```jsx React
+const styles = {
+  backgroundColor: 'var(--color-primary-default)',
+  color: 'var(--color-primary-on-primary)'
+}
+```
+</CodeGroup>
+
+### Secondary Colors
+
+For secondary actions and less prominent elements.
+
+<CodeGroup>
+```css CSS Variables
+--color-secondary-default: var(--color-neutral-70);
+--color-secondary-hover: var(--color-neutral-80);
+--color-secondary-active: var(--color-neutral-85);
+--color-secondary-on-secondary: var(--color-neutral-00);
+```
+
+```jsx Tailwind
+<button className="bg-secondary hover:bg-secondary-hover text-secondary-on-secondary">
+  Secondary Button
+</button>
+```
+</CodeGroup>
+
+### Semantic Colors
+
+Contextual colors for status, feedback, and communication.
+
+<Tabs>
+  <Tab title="Error">
+    ```css
+    --color-error-default: var(--color-error-60);
+    --color-error-hover: var(--color-error-70);
+    --color-error-active: var(--color-error-80);
+    --color-error-on-error: var(--color-error-00);
+    ```
+
+    **Tailwind Usage:**
+    ```jsx
+    <div className="bg-error text-error-on-error">
+      Error message
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Success">
+    ```css
+    --color-success-default: var(--color-success-60);
+    --color-success-hover: var(--color-success-70);
+    --color-success-active: var(--color-success-80);
+    --color-success-on-success: var(--color-success-00);
+    ```
+
+    **Tailwind Usage:**
+    ```jsx
+    <div className="bg-success text-success-on-success">
+      Success message
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Warning">
+    ```css
+    --color-warning-default: var(--color-warning-60);
+    --color-warning-hover: var(--color-warning-70);
+    --color-warning-active: var(--color-warning-80);
+    --color-warning-on-warning: var(--color-warning-00);
+    ```
+
+    **Tailwind Usage:**
+    ```jsx
+    <div className="bg-warning text-warning-on-warning">
+      Warning message
+    </div>
+    ```
+  </Tab>
+
+  <Tab title="Highlight">
+    ```css
+    --color-highlight-default: var(--color-marker-60);
+    --color-highlight-hover: var(--color-marker-70);
+    --color-highlight-active: var(--color-marker-80);
+    --color-highlight-on-highlight: var(--color-marker-00);
+    ```
+
+    **Tailwind Usage:**
+    ```jsx
+    <div className="bg-highlight text-highlight-on-highlight">
+      Highlighted content
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+### Container Colors
+
+Background colors for containers with semantic meaning.
+
+<CodeGroup>
+```css Error Container
+--color-container-error-default: var(--color-error-20);
+--color-container-error-hover: var(--color-error-25);
+--color-container-error-active: var(--color-error-30);
+--color-container-error-on-error-container: var(--color-error-75);
+```
+
+```css Success Container
+--color-container-success-default: var(--color-success-30);
+--color-container-success-hover: var(--color-success-10);
+--color-container-success-active: var(--color-success-05);
+--color-container-success-on-success-container: var(--color-success-80);
+```
+
+```css Warning Container
+--color-container-warning-default: var(--color-warning-30);
+--color-container-warning-hover: var(--color-warning-20);
+--color-container-warning-active: var(--color-warning-10);
+--color-container-warning-on-warning-container: var(--color-warning-90);
+```
+</CodeGroup>
+
+```jsx
+<div className="bg-container-error text-container-error-on-error-container">
+  Error notification with light background
+</div>
+```
+
+### Surface Colors
+
+Background colors for surfaces and cards.
+
+```css
+--color-surface-default: var(--color-neutral-00);
+--color-surface-hover: var(--color-neutral-15);
+--color-surface-active: var(--color-neutral-20);
+--color-surface-dim: var(--color-neutral-05);
+```
+
+```jsx
+<div className="bg-surface hover:bg-surface-hover">
+  Interactive surface
+</div>
+```
+
+### Line Colors
+
+Border and divider colors.
+
+```css
+--color-line-subtle: rgba(135, 135, 129, 0.2);
+--color-line-mid: rgba(135, 135, 129, 0.5);
+--color-line-strong: var(--color-neutral-95);
+```
+
+```jsx
+<div className="border border-line-subtle">
+  Subtle border
+</div>
+```
+
+### Chart Colors
+
+Colors for data visualization.
+
+<CodeGroup>
+```css Primary Chart
+--color-charts-primary-default: rgba(106, 203, 117, 1);
+--color-charts-primary-hover: rgba(135, 219, 135, 1);
+--color-charts-primary-subtle: rgba(106, 203, 117, 0.1);
+```
+
+```css Negative Chart
+--color-charts-negative-default: rgba(237, 122, 115, 1);
+--color-charts-negative-hover: rgba(244, 165, 161, 1);
+--color-charts-negative-subtle: rgba(237, 122, 115, 0.1);
+```
+
+```css Secondary Chart
+--color-charts-secondary-default: rgba(213, 155, 255, 1);
+--color-charts-secondary-hover: rgba(229, 179, 255, 1);
+--color-charts-secondary-subtle: rgba(213, 155, 255, 0.1);
+```
+</CodeGroup>
+
+### Focus & Disabled States
+
+```css
+/* Focus ring */
+--color-focus-default: rgba(65, 150, 251, 1);
+--color-focus-contrast: var(--color-neutral-00);
+
+/* Disabled state */
+--color-disabled-default: var(--color-neutral-40);
+--color-disabled-on-disabled: var(--color-neutral-10);
+```
+
+```jsx
+<button className="ring-focus disabled:bg-disabled disabled:text-disabled-on-disabled">
+  Button
+</button>
+```
+
+<Note>
+**Accessibility Note:** Always use "on-" color variants (e.g., `on-primary`, `on-error-container`) for text on colored backgrounds to ensure WCAG contrast compliance.
+</Note>
+
+## Color Scales
+
+Fondue provides 0-100 scales for semantic colors:
+
+<Tabs>
+  <Tab title="Neutral">
+    ```css
+    --color-neutral-00: rgba(255, 255, 255, 1);  /* White */
+    --color-neutral-05: rgba(248, 248, 245, 1);
+    --color-neutral-10: rgba(245, 245, 241, 1);
+    --color-neutral-50: rgba(164, 164, 158, 1);  /* Mid */
+    --color-neutral-95: rgba(17, 17, 16, 1);
+    --color-neutral-100: rgba(0, 0, 0, 1);       /* Black */
+    ```
+  </Tab>
+
+  <Tab title="Error">
+    ```css
+    --color-error-00: rgba(255, 255, 255, 1);
+    --color-error-10: rgba(253, 219, 218, 1);
+    --color-error-60: rgba(222, 36, 23, 1);      /* Default */
+    --color-error-100: rgba(0, 0, 0, 1);
+    ```
+  </Tab>
+
+  <Tab title="Success">
+    ```css
+    --color-success-00: rgba(255, 255, 255, 1);
+    --color-success-10: rgba(197, 242, 193, 1);
+    --color-success-60: rgba(22, 133, 0, 1);     /* Default */
+    --color-success-100: rgba(0, 0, 0, 1);
+    ```
+  </Tab>
+
+  <Tab title="Warning">
+    ```css
+    --color-warning-00: rgba(255, 255, 255, 1);
+    --color-warning-10: rgba(255, 239, 188, 1);
+    --color-warning-60: rgba(180, 83, 9, 1);     /* Default */
+    --color-warning-100: rgba(0, 0, 0, 1);
+    ```
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+1. **Use semantic tokens** - Prefer `color-error-default` over raw color values
+2. **Include interactive states** - Use hover/active variants for interactive elements
+3. **Ensure contrast** - Always pair backgrounds with appropriate "on-" text colors
+4. **Avoid direct scale access** - Use semantic tokens (`color-primary-default`) instead of scale values (`color-neutral-95`) in application code
+
+<Note>
+Color tokens are automatically updated when switching between light and dark themes. Always use CSS variables or Tailwind classes instead of hardcoded color values.
+</Note>

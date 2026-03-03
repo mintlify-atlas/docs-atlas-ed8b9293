@@ -1,0 +1,108 @@
+---
+title: Rich Text Editor Overview
+description: Introduction to the Fondue Rich Text Editor package built with Plate and Slate.js
+---
+
+# Rich Text Editor Overview
+
+The Fondue Rich Text Editor (`@frontify/fondue-rte`) is a powerful rich text editing component built on the [Plate](https://platejs.org/) editor framework, which is based on [Slate.js](https://www.slatejs.org/).
+
+## Installation
+
+Install the package using npm or pnpm:
+
+<CodeGroup>
+```bash npm
+npm install @frontify/fondue-rte
+```
+
+```bash pnpm
+pnpm add @frontify/fondue-rte
+```
+</CodeGroup>
+
+<Note>
+  The RTE package requires React 18 or higher as a peer dependency.
+</Note>
+
+## Quick Start
+
+Import and use the Rich Text Editor in your React component:
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue-rte';
+import '@frontify/fondue-rte/styles';
+
+function MyComponent() {
+  const [value, setValue] = useState('');
+
+  return (
+    <RichTextEditor
+      value={value}
+      onTextChange={(newValue) => setValue(newValue)}
+      placeholder="Start typing..."
+    />
+  );
+}
+```
+
+## Key Features
+
+- **Plugin-based architecture** - Built on Plate's extensible plugin system
+- **Full-featured editing** - Text formatting, lists, links, alignment, emojis, and more
+- **Fondue integration** - Seamlessly integrated with Fondue design tokens and components
+- **TypeScript support** - Full type safety and IntelliSense
+- **Accessibility** - Comprehensive ARIA support and keyboard navigation
+- **Customizable** - Configure plugins, styling, and behavior
+
+## Package Structure
+
+The package exports multiple modules:
+
+```typescript
+import {
+  // Main component
+  RichTextEditor,
+  
+  // Plugin system
+  PluginComposer,
+  defaultPlugins,
+  
+  // Plate utilities
+  PlateEditor,
+  PlatePlugin,
+  useEditorState,
+  
+  // Hooks and utilities
+  createPluginFactory,
+  getPluginType,
+  // ... and more
+} from '@frontify/fondue-rte';
+```
+
+## Related Packages
+
+The RTE package is part of the Fondue design system and depends on:
+
+- `@frontify/fondue-components` - Core Fondue components
+- `@frontify/fondue-tokens` - Design tokens
+- `@frontify/fondue-icons` - Icon components
+- `@frontify/fondue-charts` - Chart components
+
+## Architecture
+
+The Rich Text Editor is built on three layers:
+
+1. **Slate.js** - The core editing engine providing the data model and operations
+2. **Plate** - A plugin framework that extends Slate with a component architecture
+3. **Fondue RTE** - Custom plugins, styling, and components following Fondue design system
+
+<Note>
+  See the [Plate documentation](https://platejs.org/) for advanced usage and plugin development.
+</Note>
+
+## Next Steps
+
+- Learn about the [Editor component](/api/rte/editor) and its props
+- Explore available [Plugins](/api/rte/plugins) for rich text features
+- Understand [Formatting capabilities](/api/rte/formatting)

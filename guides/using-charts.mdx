@@ -1,0 +1,545 @@
+---
+title: Using Charts
+description: Create data visualizations with Fondue chart components
+---
+
+## Overview
+
+Fondue provides a set of chart components built on [Visx](https://airbnb.io/visx/) for creating data visualizations that align with the Fondue design system.
+
+## Installation
+
+Charts are included in the main Fondue package:
+
+```bash
+npm install @frontify/fondue
+```
+
+## Setup
+
+<Steps>
+  <Step title="Import chart styles">
+    Import the chart styles at the root of your application:
+
+    ```tsx
+    import '@frontify/fondue/charts/styles';
+    ```
+  </Step>
+
+  <Step title="Import chart components">
+    Import charts from the `@frontify/fondue/charts` subpackage:
+
+    ```tsx
+    import { LineChart, BarChart, PieChart } from '@frontify/fondue/charts';
+    ```
+  </Step>
+</Steps>
+
+## Available Chart Components
+
+Fondue provides the following chart components:
+
+- **LineChart**: Display trends over time
+- **AreaStackChart**: Stacked area charts for cumulative data
+- **BarChart**: Compare values across categories
+- **PieChart**: Show proportional data
+- **LinearGauge**: Progress indicators and gauges
+- **Treemap**: Hierarchical data visualization
+- **ChartHeading**: Consistent chart titles and descriptions
+
+## Line Chart
+
+Display time-series data with single or multiple lines:
+
+```tsx
+import { LineChart, type LineChartSeries } from '@frontify/fondue/charts';
+
+function SalesChart() {
+    const series: LineChartSeries[] = [
+        {
+            name: 'Revenue',
+            dataPoints: [
+                { value: 1000, timestamp: new Date('2024-01-01') },
+                { value: 1500, timestamp: new Date('2024-02-01') },
+                { value: 1200, timestamp: new Date('2024-03-01') },
+            ],
+        },
+    ];
+
+    return (
+        <LineChart
+            series={series}
+            width={800}
+            height={400}
+            valueFormatter={(value) => `$${value.toFixed(2)}`}
+        />
+    );
+}
+```
+
+### Multiple Series
+
+Display up to three data series:
+
+```tsx
+import { LineChart, type LineChartSeries } from '@frontify/fondue/charts';
+
+function ComparisonChart() {
+    const series: LineChartSeries[] = [
+        {
+            name: 'Product A',
+            dataPoints: [
+                { value: 100, timestamp: new Date('2024-01-01') },
+                { value: 150, timestamp: new Date('2024-02-01') },
+            ],
+        },
+        {
+            name: 'Product B',
+            dataPoints: [
+                { value: 80, timestamp: new Date('2024-01-01') },
+                { value: 120, timestamp: new Date('2024-02-01') },
+            ],
+        },
+        {
+            name: 'Product C',
+            dataPoints: [
+                { value: 90, timestamp: new Date('2024-01-01') },
+                { value: 110, timestamp: new Date('2024-02-01') },
+            ],
+        },
+    ];
+
+    return (
+        <LineChart
+            series={series}
+            width={1000}
+            height={500}
+            hideGlyphs={true}
+            valueFormatter={(value) => `${value} units`}
+        />
+    );
+}
+```
+
+### Line Chart Props
+
+- `series`: `LineChartSeries[]` (required) - Array of data series
+- `width`: `number` - Chart width in pixels
+- `height`: `number` (required) - Chart height in pixels
+- `hideGlyphs`: `boolean` - Hide data point markers (default: `false`)
+- `hideArea`: `boolean` - Hide area fill under lines (default: `false`)
+- `hideLegend`: `boolean` - Hide the legend (default: `false`)
+- `legendPosition`: `"top" | "bottom"` - Legend placement (default: `"top"`)
+- `highlightNegativeValues`: `boolean` - Render negative values in red (default: `false`)
+- `missingValueLabel`: `string` - Label for missing data (default: `"-"`)
+- `locale`: `string` - Locale for date formatting
+- `valueFormatter`: `(value: number) => string` - Format displayed values
+- `markLine`: `MarkLineProps` - Add horizontal reference line
+
+### Adding Context to Data Points
+
+Provide additional context displayed in tooltips:
+
+```tsx
+const series: LineChartSeries[] = [
+    {
+        name: 'Sales',
+        dataPoints: [
+            {
+                value: 1000,
+                timestamp: new Date('2024-01-01'),
+                valueContext: '(10% increase from last month)',
+            },
+        ],
+    },
+];
+```
+
+### Mark Lines
+
+Add reference lines to highlight specific values:
+
+```tsx
+<LineChart
+    series={series}
+    width={1000}
+    height={500}
+    markLine={{
+        value: 32,
+        name: 'Freezing Point',
+    }}
+    valueFormatter={(value) => `${value}°F`}
+/>
+```
+
+## Bar Chart
+
+Compare categorical data with vertical or horizontal bars:
+
+```tsx
+import { BarChart, type BarChartSeries } from '@frontify/fondue/charts';
+
+function BrandValueChart() {
+    const series: BarChartSeries[] = [
+        {
+            name: 'Brand Value',
+            dataPoints: [
+                { label: 'Apple', value: 200 },
+                { label: 'Microsoft', value: 180 },
+                { label: 'Amazon', value: 170 },
+                { label: 'Google', value: 165 },
+            ],
+        },
+    ];
+
+    return (
+        <BarChart
+            series={series}
+            width={1000}
+            height={500}
+            valueFormatter={(value) => `$${value}B`}
+        />
+    );
+}
+```
+
+### Grouped Bars
+
+Compare multiple series side by side:
+
+```tsx
+import { BarChart, type BarChartSeries } from '@frontify/fondue/charts';
+
+function BrowserUsageChart() {
+    const series: BarChartSeries[] = [
+        {
+            name: 'Chrome',
+            dataPoints: [
+                { label: '2021', value: 65 },
+                { label: '2022', value: 67 },
+                { label: '2023', value: 68 },
+            ],
+        },
+        {
+            name: 'Firefox',
+            dataPoints: [
+                { label: '2021', value: 18 },
+                { label: '2022', value: 16 },
+                { label: '2023', value: 15 },
+            ],
+        },
+        {
+            name: 'Safari',
+            dataPoints: [
+                { label: '2021', value: 15 },
+                { label: '2022', value: 15 },
+                { label: '2023', value: 16 },
+            ],
+        },
+    ];
+
+    return (
+        <BarChart
+            series={series}
+            width={1000}
+            height={500}
+            displayStyle="default"
+            valueFormatter={(value) => `${value}%`}
+        />
+    );
+}
+```
+
+### Bar Chart Props
+
+- `series`: `BarChartSeries[]` (required) - Array of data series
+- `width`: `number` - Chart width in pixels
+- `height`: `number` (required) - Chart height in pixels
+- `displayStyle`: `"default" | "overlapped"` - Bar grouping style
+- `horizontal`: `boolean` - Render bars horizontally (default: `false`)
+- `hideLegend`: `boolean` - Hide the legend (default: `false`)
+- `legendPosition`: `"top" | "bottom"` - Legend placement (default: `"top"`)
+- `allowDecimalTickValues`: `boolean` - Allow decimal axis values (default: `true`)
+- `valueFormatter`: `(value: number) => string` - Format displayed values
+- `labelFormatter`: `(label: string) => string` - Format axis labels
+- `onBarClick`: `(event) => void` - Click handler for bars
+
+### Adding Interactivity
+
+Handle bar clicks with custom data:
+
+```tsx
+type BarData = {
+    label: string;
+    value: number;
+    details: { url: string };
+};
+
+const series: BarChartSeries<{ url: string }>[] = [
+    {
+        name: 'Planets',
+        dataPoints: [
+            { label: 'Mercury', value: 2439, details: { url: '/mercury' } },
+            { label: 'Venus', value: 6051, details: { url: '/venus' } },
+        ],
+    },
+];
+
+<BarChart
+    series={series}
+    width={1000}
+    height={500}
+    onBarClick={(e) => {
+        window.location.href = e.datum.details.url;
+    }}
+/>;
+```
+
+## Pie Chart
+
+Visualize proportional data:
+
+```tsx
+import { PieChart, type PieChartData } from '@frontify/fondue/charts';
+
+function MarketShareChart() {
+    const data: PieChartData[] = [
+        { name: 'Product A', value: 45 },
+        { name: 'Product B', value: 30 },
+        { name: 'Product C', value: 15 },
+        { name: 'Other', value: 10 },
+    ];
+
+    return (
+        <PieChart
+            data={data}
+            width={600}
+            height={400}
+            valueFormatter={(value) => `${value}%`}
+        />
+    );
+}
+```
+
+## Area Stack Chart
+
+Show cumulative data over time:
+
+```tsx
+import { AreaStackChart, type LineChartSeries } from '@frontify/fondue/charts';
+
+function CumulativeChart() {
+    const series: LineChartSeries[] = [
+        {
+            name: 'Category A',
+            dataPoints: [
+                { value: 100, timestamp: new Date('2024-01-01') },
+                { value: 150, timestamp: new Date('2024-02-01') },
+            ],
+        },
+        {
+            name: 'Category B',
+            dataPoints: [
+                { value: 80, timestamp: new Date('2024-01-01') },
+                { value: 120, timestamp: new Date('2024-02-01') },
+            ],
+        },
+    ];
+
+    return (
+        <AreaStackChart
+            series={series}
+            width={1000}
+            height={500}
+        />
+    );
+}
+```
+
+## Linear Gauge
+
+Display progress or single metric values:
+
+```tsx
+import { LinearGauge } from '@frontify/fondue/charts';
+
+function ProgressIndicator() {
+    return (
+        <LinearGauge
+            value={75}
+            max={100}
+            width={400}
+            height={80}
+            valueFormatter={(value) => `${value}%`}
+        />
+    );
+}
+```
+
+## Treemap
+
+Visualize hierarchical data:
+
+```tsx
+import { Treemap, type TreemapData } from '@frontify/fondue/charts';
+
+function FileSystemChart() {
+    const data: TreemapData = {
+        name: 'root',
+        children: [
+            {
+                name: 'Documents',
+                value: 1000,
+            },
+            {
+                name: 'Images',
+                value: 2500,
+            },
+            {
+                name: 'Videos',
+                value: 5000,
+            },
+        ],
+    };
+
+    return (
+        <Treemap
+            data={data}
+            width={800}
+            height={600}
+        />
+    );
+}
+```
+
+## Chart Heading
+
+Add consistent titles and descriptions to charts:
+
+```tsx
+import { ChartHeading, LineChart } from '@frontify/fondue/charts';
+import { IconRocket } from '@frontify/fondue/icons';
+
+function ChartWithHeading() {
+    return (
+        <>
+            <ChartHeading
+                title="Sales Performance"
+                description="Monthly revenue trends for 2024"
+                icon={<IconRocket size={24} />}
+            />
+            <LineChart
+                series={series}
+                width={1000}
+                height={500}
+            />
+        </>
+    );
+}
+```
+
+## Handling Missing Data
+
+Represent missing data points with `null` values:
+
+```tsx
+const series: LineChartSeries[] = [
+    {
+        name: 'Temperature',
+        dataPoints: [
+            { value: 20, timestamp: new Date('2024-01-01') },
+            { value: null, timestamp: new Date('2024-01-02') }, // Missing data
+            { value: 25, timestamp: new Date('2024-01-03') },
+        ],
+    },
+];
+
+<LineChart
+    series={series}
+    width={1000}
+    height={500}
+    missingValueLabel="No data"
+/>;
+```
+
+## Responsive Charts
+
+Create responsive charts using container width:
+
+```tsx
+import { LineChart } from '@frontify/fondue/charts';
+import { useRef, useEffect, useState } from 'react';
+
+function ResponsiveChart() {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [width, setWidth] = useState(0);
+
+    useEffect(() => {
+        const updateWidth = () => {
+            if (containerRef.current) {
+                setWidth(containerRef.current.offsetWidth);
+            }
+        };
+
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+        return () => window.removeEventListener('resize', updateWidth);
+    }, []);
+
+    return (
+        <div ref={containerRef}>
+            {width > 0 && (
+                <LineChart
+                    series={series}
+                    width={width}
+                    height={400}
+                />
+            )}
+        </div>
+    );
+}
+```
+
+## Accessibility
+
+Charts automatically include:
+- ARIA labels for screen readers
+- Keyboard navigation support
+- High contrast colors
+- Semantic HTML structure
+
+<Tip>
+  Always provide meaningful chart titles and descriptions using `ChartHeading` or ARIA labels.
+</Tip>
+
+## Customizing Colors
+
+Chart colors are derived from design tokens and automatically support light/dark themes. Colors are assigned in order for multiple series.
+
+## Performance Tips
+
+<Note>
+  For large datasets:
+  - Use `hideGlyphs={true}` on line charts to improve rendering performance
+  - Consider data sampling or aggregation for datasets with thousands of points
+  - Set explicit width/height to avoid unnecessary recalculations
+</Note>
+
+## TypeScript Support
+
+All chart components have full TypeScript support:
+
+```tsx
+import { 
+    type LineChartProps, 
+    type LineChartSeries,
+    type BarChartProps,
+    type BarChartSeries 
+} from '@frontify/fondue/charts';
+```
+
+## Next Steps
+
+- [View chart examples in Storybook](https://fondue-components.frontify.com)
+- [Learn about using components](/guides/using-components)
+- [Configure theme colors](/guides/tailwind-integration)

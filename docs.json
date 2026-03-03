@@ -1,122 +1,157 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Fondue",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
   },
-  "favicon": "/favicon.svg",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/Frontify/fondue"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Frontify/fondue"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Concepts",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "concepts/packages",
+              "concepts/theming",
+              "concepts/design-tokens",
+              "concepts/styling"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Guides",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "guides/using-components",
+              "guides/using-icons",
+              "guides/using-charts",
+              "guides/rich-text-editor",
+              "guides/tailwind-integration",
+              "guides/migration"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Contributing",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "contributing/getting-started",
+              "contributing/creating-components",
+              "contributing/testing",
+              "contributing/releases"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "API Reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Components",
             "pages": [
-              "api-reference/introduction"
+              "api/components/overview",
+              "api/components/accordion",
+              "api/components/badge",
+              "api/components/button",
+              "api/components/checkbox",
+              "api/components/color-picker",
+              "api/components/date-picker",
+              "api/components/dialog",
+              "api/components/divider",
+              "api/components/dropdown",
+              "api/components/flyout",
+              "api/components/label",
+              "api/components/link",
+              "api/components/loading",
+              "api/components/notice",
+              "api/components/radio-list",
+              "api/components/scroll-area",
+              "api/components/select",
+              "api/components/slider",
+              "api/components/switch",
+              "api/components/table",
+              "api/components/tabs",
+              "api/components/tag",
+              "api/components/text-input",
+              "api/components/textarea",
+              "api/components/tooltip"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Layout Components",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api/layout/box",
+              "api/layout/flex",
+              "api/layout/grid",
+              "api/layout/section"
+            ]
+          },
+          {
+            "group": "Typography",
+            "pages": [
+              "api/typography/heading",
+              "api/typography/text"
+            ]
+          },
+          {
+            "group": "Charts",
+            "pages": [
+              "api/charts/overview",
+              "api/charts/bar-chart",
+              "api/charts/line-chart",
+              "api/charts/pie-chart",
+              "api/charts/treemap",
+              "api/charts/linear-gauge"
+            ]
+          },
+          {
+            "group": "Icons",
+            "pages": [
+              "api/icons/overview",
+              "api/icons/usage",
+              "api/icons/catalog"
+            ]
+          },
+          {
+            "group": "Rich Text Editor",
+            "pages": [
+              "api/rte/overview",
+              "api/rte/editor",
+              "api/rte/plugins",
+              "api/rte/formatting"
+            ]
+          },
+          {
+            "group": "Design Tokens",
+            "pages": [
+              "api/tokens/colors",
+              "api/tokens/spacing",
+              "api/tokens/typography",
+              "api/tokens/shadows",
+              "api/tokens/borders"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

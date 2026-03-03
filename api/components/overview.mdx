@@ -1,0 +1,149 @@
+---
+title: UI Components
+description: Complete reference for all Fondue design system UI components
+---
+
+The Fondue component library provides a comprehensive set of accessible, customizable UI components built with React and TypeScript.
+
+## Component Categories
+
+<CardGroup cols={2}>
+  <Card title="Form Components" icon="pen-to-square" href="#form-components">
+    Interactive form elements for user input
+  </Card>
+  <Card title="Layout Components" icon="table-cells" href="#layout-components">
+    Components for organizing content and structure
+  </Card>
+  <Card title="Feedback Components" icon="bell" href="#feedback-components">
+    Visual feedback and status indicators
+  </Card>
+  <Card title="Navigation Components" icon="compass" href="#navigation-components">
+    Components for navigation and interaction patterns
+  </Card>
+</CardGroup>
+
+## Form Components
+
+<CardGroup cols={3}>
+  <Card title="Button" href="/api/components/button">
+    Primary action trigger with multiple variants
+  </Card>
+  <Card title="Checkbox" href="/api/components/checkbox">
+    Boolean selection input with indeterminate state
+  </Card>
+  <Card title="Radio List" href="/api/components/radio-list">
+    Single selection from multiple options
+  </Card>
+  <Card title="Switch" href="/api/components/switch">
+    Toggle control for binary states
+  </Card>
+  <Card title="Text Input" href="/api/components/text-input">
+    Single-line text entry field
+  </Card>
+  <Card title="Textarea" href="/api/components/textarea">
+    Multi-line text entry field
+  </Card>
+  <Card title="Select" href="/api/components/select">
+    Dropdown selection component
+  </Card>
+  <Card title="Color Picker" href="/api/components/color-picker">
+    Color selection interface
+  </Card>
+  <Card title="Date Picker" href="/api/components/date-picker">
+    Date and range selection
+  </Card>
+  <Card title="Slider" href="/api/components/slider">
+    Numeric value selection via dragging
+  </Card>
+</CardGroup>
+
+## Layout Components
+
+<CardGroup cols={3}>
+  <Card title="Accordion" href="/api/components/accordion">
+    Collapsible content sections
+  </Card>
+  <Card title="Dialog" href="/api/components/dialog">
+    Modal overlay for focused interactions
+  </Card>
+  <Card title="Divider" href="/api/components/divider">
+    Visual separator between content
+  </Card>
+  <Card title="Scroll Area" href="/api/components/scroll-area">
+    Custom scrollable container
+  </Card>
+  <Card title="Table" href="/api/components/table">
+    Structured data display
+  </Card>
+  <Card title="Tabs" href="/api/components/tabs">
+    Tabbed navigation interface
+  </Card>
+</CardGroup>
+
+## Feedback Components
+
+<CardGroup cols={3}>
+  <Card title="Badge" href="/api/components/badge">
+    Status and label indicator
+  </Card>
+  <Card title="Notice" href="/api/components/notice">
+    Alert and notification message
+  </Card>
+  <Card title="Tag" href="/api/components/tag">
+    Categorization and metadata labels
+  </Card>
+  <Card title="Loading" href="/api/components/loading">
+    Progress and loading indicators
+  </Card>
+  <Card title="Tooltip" href="/api/components/tooltip">
+    Contextual information overlay
+  </Card>
+</CardGroup>
+
+## Navigation Components
+
+<CardGroup cols={3}>
+  <Card title="Dropdown" href="/api/components/dropdown">
+    Contextual menu with items
+  </Card>
+  <Card title="Flyout" href="/api/components/flyout">
+    Popover panel for additional content
+  </Card>
+  <Card title="Link" href="/api/components/link">
+    Navigation hyperlink
+  </Card>
+  <Card title="Label" href="/api/components/label">
+    Form field label with associations
+  </Card>
+</CardGroup>
+
+## Design Principles
+
+All Fondue components follow these core principles:
+
+- **Accessibility First**: WCAG 2.1 AA compliant with keyboard navigation and screen reader support
+- **Composable**: Built with Radix UI primitives for maximum flexibility
+- **Type-Safe**: Full TypeScript support with comprehensive prop types
+- **Themeable**: Consistent design tokens and customization options
+- **Responsive**: Mobile-first responsive design patterns
+
+## Usage
+
+Import components from the `@frontify/fondue` package:
+
+```tsx
+import { Button, Dialog, TextInput } from '@frontify/fondue';
+
+function MyComponent() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>
+        <Button>Open Dialog</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <TextInput placeholder="Enter text" />
+      </Dialog.Content>
+    </Dialog.Root>
+  );
+}
+```

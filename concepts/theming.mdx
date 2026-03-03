@@ -1,0 +1,231 @@
+---
+title: Theming
+description: Using ThemeProvider to enable theme switching and manage design tokens
+---
+
+Fondue provides a flexible theming system through the `ThemeProvider` component. This allows you to apply light and dark themes, manage translations, and control text direction.
+
+## ThemeProvider Component
+
+The `ThemeProvider` wraps your application and provides theme context to all Fondue components.
+
+### Basic Usage
+
+```tsx
+import '@frontify/fondue/tokens/base';
+import { ThemeProvider } from '@frontify/fondue/components';
+
+const App = () => (
+  <ThemeProvider theme="light">
+    {/* Your application */}
+  </ThemeProvider>
+);
+```
+
+<Note>
+You must import base tokens (`@frontify/fondue/tokens/base`) before using the `ThemeProvider`. This provides the CSS variables that themes reference.
+</Note>
+
+## Available Themes
+
+Fondue currently provides two built-in themes:
+
+- `light` (default)
+- `dark`
+
+```tsx
+import { ThemeProvider } from '@frontify/fondue/components';
+
+const App = () => (
+  <ThemeProvider theme="dark">
+    {/* Components will use dark theme tokens */}
+  </ThemeProvider>
+);
+```
+
+## Theme Switching
+
+You can dynamically switch themes by changing the `theme` prop:
+
+```tsx
+import { useState } from 'react';
+import { ThemeProvider, Button } from '@frontify/fondue/components';
+
+const App = () => {
+  const [theme, setTheme] = useState('light');
+
+  const toggleTheme = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  };
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Button onClick={toggleTheme}>
+        Switch to {theme === 'light' ? 'dark' : 'light'} mode
+      </Button>
+    </ThemeProvider>
+  );
+};
+```
+
+## Nested Themes
+
+The `ThemeProvider` supports nesting to apply different themes to specific sections of your application:
+
+```tsx
+import { ThemeProvider } from '@frontify/fondue/components';
+
+const App = () => (
+  <ThemeProvider theme="light">
+    <ComponentUsingLightTheme />
+    
+    <ThemeProvider theme="dark">
+      <ComponentUsingDarkTheme />
+    </ThemeProvider>
+  </ThemeProvider>
+);
+```
+
+<Info>
+The closest `ThemeProvider` ancestor determines which theme is applied. This allows for flexible theme composition.
+</Info>
+
+## ThemeProvider Props
+
+<Accordion title="theme">
+  The theme to apply. Available values: `"light"` or `"dark"`.
+  
+  **Default:** `"light"`
+  
+  ```tsx
+  <ThemeProvider theme="dark">
+    {children}
+  </ThemeProvider>
+  ```
+</Accordion>
+
+<Accordion title="dir">
+  Text direction for internationalization support.
+  
+  **Default:** `"ltr"`
+  
+  **Values:** `"ltr"` | `"rtl"`
+  
+  ```tsx
+  <ThemeProvider theme="light" dir="rtl">
+    {children}
+  </ThemeProvider>
+  ```
+</Accordion>
+
+<Accordion title="translations">
+  Translations object for component strings. Import from `@frontify/fondue/components/locales` or provide your own.
+  
+  **Default:** `enUS`
+  
+  ```tsx
+  import { deDE } from '@frontify/fondue/components/locales';
+  
+  <ThemeProvider translations={deDE}>
+    {children}
+  </ThemeProvider>
+  ```
+</Accordion>
+
+<Accordion title="asChild">
+  Merge props with a child element instead of rendering a wrapper div.
+  
+  **Default:** `false`
+  
+  ```tsx
+  <ThemeProvider theme="light" asChild>
+    <main>
+      {children}
+    </main>
+  </ThemeProvider>
+  ```
+</Accordion>
+
+## Using the Theme Hook
+
+Access the current theme context using the `useFondueTheme` hook:
+
+```tsx
+import { useFondueTheme } from '@frontify/fondue/components';
+
+const MyComponent = () => {
+  const { theme, dir, translations } = useFondueTheme();
+  
+  return (
+    <div>
+      Current theme: {theme}
+    </div>
+  );
+};
+```
+
+## Complete Example
+
+Here's a full example with theme switching, RTL support, and translations:
+
+<CodeGroup>
+```tsx App.tsx
+import '@frontify/fondue/tokens/base';
+import '@frontify/fondue/components/styles';
+import { useState } from 'react';
+import { ThemeProvider, Button } from '@frontify/fondue/components';
+import { deDE } from '@frontify/fondue/components/locales';
+
+const App = () => {
+  const [theme, setTheme] = useState('light');
+  const [dir, setDir] = useState('ltr');
+
+  return (
+    <ThemeProvider 
+      theme={theme} 
+      dir={dir}
+      translations={deDE}
+    >
+      <div>
+        <Button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+          Toggle Theme
+        </Button>
+        <Button onClick={() => setDir(dir === 'ltr' ? 'rtl' : 'ltr')}>
+          Toggle Direction
+        </Button>
+      </div>
+    </ThemeProvider>
+  );
+};
+
+export default App;
+```
+
+```tsx Component.tsx
+import { useFondueTheme } from '@frontify/fondue/components';
+
+const ThemedComponent = () => {
+  const { theme, dir } = useFondueTheme();
+  
+  return (
+    <div>
+      <p>Current theme: {theme}</p>
+      <p>Direction: {dir}</p>
+    </div>
+  );
+};
+```
+</CodeGroup>
+
+## How Theming Works
+
+The `ThemeProvider` applies theme-specific CSS classes to a wrapper element. These classes scope CSS variables that components use for colors, spacing, and other design tokens.
+
+```tsx
+// ThemeProvider renders:
+<div dir="ltr" className="light fondue-theme-provider">
+  {children}
+</div>
+```
+
+Themes are implemented as CSS modules that define variable values specific to each theme mode.

@@ -1,0 +1,303 @@
+---
+title: BarChart
+description: Display categorical data with rectangular bars in vertical or horizontal orientation
+---
+
+# BarChart
+
+The BarChart component displays categorical data using rectangular bars. It supports vertical and horizontal orientations, multiple data series, and various display styles.
+
+## Import
+
+```tsx
+import { BarChart } from '@frontify/fondue-charts';
+import '@frontify/fondue-charts/styles';
+```
+
+## Basic Usage
+
+<CodeGroup>
+```tsx Single Series
+import { BarChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Revenue',
+    dataPoints: [
+      { label: 'Q1', value: 1200 },
+      { label: 'Q2', value: 1800 },
+      { label: 'Q3', value: 1600 },
+      { label: 'Q4', value: 2100 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <BarChart
+      series={data}
+      height={400}
+      width={800}
+      valueFormatter={(value) => `$${value}`}
+    />
+  );
+}
+```
+
+```tsx Multiple Series
+import { BarChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Revenue',
+    dataPoints: [
+      { label: 'Q1', value: 1200 },
+      { label: 'Q2', value: 1800 },
+    ],
+  },
+  {
+    name: 'Expenses',
+    dataPoints: [
+      { label: 'Q1', value: 800 },
+      { label: 'Q2', value: 1100 },
+    ],
+  },
+];
+
+function Example() {
+  return <BarChart series={data} height={400} width={800} />;
+}
+```
+
+```tsx Horizontal Bars
+import { BarChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Top Brands',
+    dataPoints: [
+      { label: 'Apple', value: 200 },
+      { label: 'Microsoft', value: 180 },
+      { label: 'Amazon', value: 170 },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <BarChart
+      series={data}
+      height={400}
+      width={800}
+      horizontal
+    />
+  );
+}
+```
+</CodeGroup>
+
+## Props
+
+<ParamField path="series" type="BarChartSeries[]" required>
+  An array of up to three series to be displayed in the chart. Each series contains a name and an array of data points.
+  
+  ```tsx
+  type BarChartSeries = {
+    name: string;
+    dataPoints: BarChartDataPoint[];
+  };
+  
+  type BarChartDataPoint = {
+    label: string;
+    value: number | null;
+    description?: string;
+    valueContext?: string;
+    imageUrl?: string;
+  };
+  ```
+</ParamField>
+
+<ParamField path="height" type="number" required>
+  The height of the chart in pixels.
+</ParamField>
+
+<ParamField path="width" type="number">
+  The width of the chart in pixels. If not provided, the chart will adjust its width to the container.
+</ParamField>
+
+<ParamField path="horizontal" type="boolean" default="false">
+  Renders the bars horizontally instead of vertically.
+</ParamField>
+
+<ParamField path="displayStyle" type="'default' | 'overlapped'" default="'default'">
+  Controls how multiple series are displayed:
+  - `default`: Bars are grouped next to each other
+  - `overlapped`: Bars are rendered on top of each other
+</ParamField>
+
+<ParamField path="hideLegend" type="boolean" default="false">
+  Hides the legend if set to true.
+</ParamField>
+
+<ParamField path="legendPosition" type="'top' | 'bottom'" default="'top'">
+  Controls whether the legend is placed above or below the chart.
+</ParamField>
+
+<ParamField path="allowDecimalTickValues" type="boolean" default="true">
+  Allows decimal values on the linear axis.
+</ParamField>
+
+<ParamField path="valueFormatter" type="(value: number) => string">
+  An optional function to format the displayed values (for example for adding units).
+  
+  ```tsx
+  valueFormatter={(value) => `$${value.toFixed(2)}`}
+  ```
+</ParamField>
+
+<ParamField path="labelFormatter" type="(label: string) => string">
+  An optional function to format the displayed labels both on the axis and in the tooltip. Useful when labels need to be unique internally but displayed differently.
+  
+  ```tsx
+  labelFormatter={(label) => label.replace(/-\d+$/, '')}
+  ```
+</ParamField>
+
+<ParamField path="onBarClick" type="(e: BarChartClickHandlerParams) => void">
+  Callback function triggered when a bar is clicked. The event parameter includes the clicked data point and its details.
+  
+  ```tsx
+  onBarClick={(e) => console.log(e.datum)}
+  ```
+</ParamField>
+
+## Advanced Usage
+
+### With Click Handlers
+
+```tsx
+import { BarChart, type BarChartSeries } from '@frontify/fondue-charts';
+
+type DataWithUrl = {
+  url: string;
+};
+
+const data: BarChartSeries<DataWithUrl>[] = [
+  {
+    name: 'Products',
+    dataPoints: [
+      { label: 'Product A', value: 100, details: { url: '/products/a' } },
+      { label: 'Product B', value: 150, details: { url: '/products/b' } },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <BarChart<DataWithUrl>
+      series={data}
+      height={400}
+      onBarClick={(e) => {
+        window.location.href = e.datum.details.url;
+      }}
+    />
+  );
+}
+```
+
+### With Tooltip Images
+
+```tsx
+import { BarChart } from '@frontify/fondue-charts';
+
+const data = [
+  {
+    name: 'Planets',
+    dataPoints: [
+      { 
+        label: 'Earth', 
+        value: 12742,
+        imageUrl: 'https://example.com/earth.jpg'
+      },
+      { 
+        label: 'Mars', 
+        value: 6779,
+        imageUrl: 'https://example.com/mars.jpg'
+      },
+    ],
+  },
+];
+
+function Example() {
+  return (
+    <BarChart
+      series={data}
+      height={400}
+      valueFormatter={(value) => `${value} km`}
+    />
+  );
+}
+```
+
+<Note>
+  The BarChart component supports up to 3 series. Each data point can include optional `description`, `valueContext`, and `imageUrl` fields that are displayed in the tooltip.
+</Note>
+
+### Overlapped Display Style
+
+```tsx
+import { BarChart } from '@frontify/fondue-charts';
+
+function Example() {
+  return (
+    <BarChart
+      series={data}
+      height={400}
+      displayStyle="overlapped"
+    />
+  );
+}
+```
+
+<Tip>
+  Use the `overlapped` display style when you want to compare values across series in the same category. This is particularly useful for showing actual vs. target values.
+</Tip>
+
+## Examples
+
+### Responsive Width
+
+```tsx
+<div style={{ width: '100%' }}>
+  <BarChart
+    series={data}
+    height={400}
+    // width is omitted to make it responsive
+  />
+</div>
+```
+
+### Legend Below Chart
+
+```tsx
+<BarChart
+  series={data}
+  height={400}
+  legendPosition="bottom"
+/>
+```
+
+### Custom Value Formatting
+
+```tsx
+<BarChart
+  series={data}
+  height={400}
+  valueFormatter={(value) => 
+    new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD'
+    }).format(value)
+  }
+/>
+```

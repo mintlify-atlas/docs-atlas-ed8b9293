@@ -1,0 +1,381 @@
+---
+title: Typography Tokens
+description: Typography scale and text styles for the Fondue design system
+---
+
+## Overview
+
+Fondue's typography system provides semantic type styles and foundational tokens for font families, sizes, weights, line heights, and letter spacing.
+
+## Font Families
+
+Two font stacks are available:
+
+```css
+--typography-font-family-primary: /* System font stack */
+--typography-font-family-monospace: /* Monospace font stack */
+```
+
+<CodeGroup>
+```jsx Text
+<p style={{ fontFamily: 'var(--typography-font-family-primary)' }}>
+  Primary text
+</p>
+```
+
+```jsx Code
+<code style={{ fontFamily: 'var(--typography-font-family-monospace)' }}>
+  Code snippet
+</code>
+```
+</CodeGroup>
+
+## Font Sizes
+
+A 7-step scale for consistent text sizing:
+
+```css
+--typography-font-size-xx-small: /* Smallest */
+--typography-font-size-x-small: /* Extra small */
+--typography-font-size-small: /* Small */
+--typography-font-size-medium: /* Base size */
+--typography-font-size-large: /* Large */
+--typography-font-size-x-large: /* Extra large */
+--typography-font-size-xx-large: /* Largest */
+```
+
+## Font Weights
+
+Three weight variants for visual hierarchy:
+
+```css
+--typography-font-weight-regular: /* Normal text */
+--typography-font-weight-medium: /* Emphasized text */
+--typography-font-weight-bold: /* Strong emphasis */
+```
+
+## Line Heights
+
+Vertical spacing options for different text densities:
+
+```css
+--typography-line-height-tight: /* Condensed */
+--typography-line-height-medium: /* Comfortable */
+--typography-line-height-loose: /* Relaxed */
+--typography-line-height-wide: /* Generous */
+--typography-line-height-extra-loose: /* Maximum */
+```
+
+## Letter Spacing
+
+```css
+--typography-letter-spacing-default: /* Normal tracking */
+--typography-letter-spacing-wide: /* Increased tracking */
+```
+
+## Text Transform
+
+```css
+--typography-text-transform-default: /* No transform */
+--typography-text-transform-uppercase: /* ALL CAPS */
+```
+
+## Text Styles
+
+Fondue provides pre-composed text styles combining multiple typography properties.
+
+### Tailwind Utility Classes
+
+All text styles are available as Tailwind utilities:
+
+<Tabs>
+  <Tab title="Body Text">
+    <CodeGroup>
+    ```jsx Large Body
+    <p className="body-large">
+      Large body text (regular weight)
+    </p>
+    
+    <p className="body-large-strong">
+      Large body text (medium weight)
+    </p>
+    
+    <p className="body-large-x-strong">
+      Large body text (bold weight)
+    </p>
+    ```
+
+    ```jsx Medium Body
+    <p className="body-medium">
+      Medium body text (regular weight)
+    </p>
+    
+    <p className="body-medium-strong">
+      Medium body text (medium weight)
+    </p>
+    
+    <p className="body-medium-x-strong">
+      Medium body text (bold weight)
+    </p>
+    ```
+
+    ```jsx Small Body
+    <p className="body-small">
+      Small body text (regular weight)
+    </p>
+    
+    <p className="body-small-strong">
+      Small body text (medium weight)
+    </p>
+    ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Headings">
+    ```jsx
+    <h1 className="headline-large">
+      Large Headline
+    </h1>
+    
+    <h2 className="headline-medium">
+      Medium Headline
+    </h2>
+    
+    <h3 className="headline-small">
+      Small Headline
+    </h3>
+    
+    <h4 className="title-large">
+      Large Title
+    </h4>
+    
+    <h5 className="title-medium">
+      Medium Title
+    </h5>
+    
+    <h6 className="title-small">
+      Small Title
+    </h6>
+    ```
+  </Tab>
+
+  <Tab title="Labels">
+    ```jsx
+    <span className="label-large">
+      Large Label
+    </span>
+    
+    <span className="label-medium">
+      Medium Label
+    </span>
+    
+    <span className="label-small">
+      Small Label
+    </span>
+    
+    <span className="label-x-small">
+      Extra Small Label
+    </span>
+    
+    {/* Uppercase variants */}
+    <span className="label-large-prominent">
+      LARGE LABEL UPPERCASE
+    </span>
+    
+    <span className="label-medium-prominent">
+      MEDIUM LABEL UPPERCASE
+    </span>
+    ```
+  </Tab>
+
+  <Tab title="Code">
+    ```jsx
+    <code className="code-large">
+      Large code snippet
+    </code>
+    
+    <code className="code-medium">
+      Medium code snippet
+    </code>
+    
+    <code className="code-small">
+      Small code snippet
+    </code>
+    ```
+  </Tab>
+</Tabs>
+
+## CSS Variable Usage
+
+For custom text styles, compose from foundation tokens:
+
+<CodeGroup>
+```css Custom Style
+.custom-text {
+  font-family: var(--typography-font-family-primary);
+  font-size: var(--typography-font-size-large);
+  font-weight: var(--typography-font-weight-medium);
+  line-height: var(--typography-line-height-medium);
+  letter-spacing: var(--typography-letter-spacing-default);
+}
+```
+
+```jsx React Inline Styles
+const textStyle = {
+  fontFamily: 'var(--typography-font-family-primary)',
+  fontSize: 'var(--typography-font-size-medium)',
+  fontWeight: 'var(--typography-font-weight-regular)',
+  lineHeight: 'var(--typography-line-height-wide)'
+}
+
+<p style={textStyle}>Custom styled text</p>
+```
+</CodeGroup>
+
+## Text Style Composition
+
+Each text style sets multiple properties:
+
+```css
+/* Example: .body-large */
+.body-large {
+  font-family: var(--typography-font-family-primary);
+  font-size: var(--typography-font-size-large);
+  font-weight: var(--typography-font-weight-regular);
+  text-transform: var(--typography-text-transform-default);
+  letter-spacing: var(--typography-letter-spacing-default);
+  line-height: var(--typography-line-height-wide);
+}
+```
+
+## Typography Scale Reference
+
+| Style | Size Token | Weight | Line Height | Use Case |
+|-------|-----------|--------|-------------|----------|
+| `headline-large` | `xx-large` | bold | tight | Major page headings |
+| `headline-medium` | `x-large` | bold | tight | Section headings |
+| `headline-small` | `large` | bold | medium | Subsection headings |
+| `title-large` | `large` | medium | medium | Card titles |
+| `body-large` | `large` | regular | wide | Large body text |
+| `body-medium` | `medium` | regular | medium | Default body text |
+| `body-small` | `small` | regular | medium | Secondary body text |
+| `label-medium` | `small` | medium | tight | Form labels, buttons |
+| `label-small` | `x-small` | medium | tight | Captions, metadata |
+| `code-medium` | `medium` | regular | medium | Code snippets |
+
+## Responsive Typography
+
+Combine text styles with responsive utilities:
+
+```jsx
+<h1 className="headline-small md:headline-medium lg:headline-large">
+  Responsive Heading
+</h1>
+
+<p className="body-small md:body-medium lg:body-large">
+  Responsive body text
+</p>
+```
+
+## Component Examples
+
+<CodeGroup>
+```jsx Article Layout
+<article>
+  <h1 className="headline-large mb-spacing-small">
+    Article Title
+  </h1>
+  <p className="label-small text-secondary mb-spacing-large">
+    Published on March 3, 2026
+  </p>
+  <div className="space-y-spacing-medium">
+    <p className="body-large">
+      Introduction paragraph with larger text.
+    </p>
+    <p className="body-medium">
+      Regular body paragraph.
+    </p>
+  </div>
+</article>
+```
+
+```jsx Card Component
+<div className="p-spacing-large bg-surface rounded">
+  <h3 className="title-medium mb-spacing-x-small">
+    Card Title
+  </h3>
+  <p className="body-small text-secondary mb-spacing-medium">
+    Card description text
+  </p>
+  <button className="label-medium">
+    Action Button
+  </button>
+</div>
+```
+
+```jsx Form Field
+<div className="space-y-spacing-x-small">
+  <label className="label-medium block">
+    Email Address
+  </label>
+  <input
+    type="email"
+    className="body-medium"
+  />
+  <span className="label-small text-secondary">
+    We'll never share your email
+  </span>
+</div>
+```
+</CodeGroup>
+
+## Best Practices
+
+1. **Use semantic styles** - Prefer `body-medium` over manual font-size declarations
+2. **Limit font sizes** - Stick to 3-4 text sizes per page for visual consistency
+3. **Match hierarchy to importance** - Larger/bolder text for more important content
+4. **Consider line length** - Use appropriate line-height for text block width
+5. **Test readability** - Ensure body text is at least `body-medium` size for accessibility
+
+<Note>
+**Accessibility:** Maintain a minimum of 16px (typically `body-medium`) for body text. Use sufficient contrast between text and background colors (4.5:1 for normal text, 3:1 for large text).
+</Note>
+
+## Text Color Integration
+
+Combine typography tokens with color tokens:
+
+```jsx
+<h1 className="headline-large text-primary">
+  Primary Heading
+</h1>
+
+<p className="body-medium text-secondary">
+  Secondary text for less emphasis
+</p>
+
+<span className="label-small text-error">
+  Error message
+</span>
+
+<code className="code-small text-highlight">
+  highlighted code
+</code>
+```
+
+## Monospace Typography
+
+For code and technical content:
+
+```jsx
+<pre className="code-medium bg-container-secondary p-spacing-medium rounded">
+  <code>
+    const greeting = "Hello, World!";
+    console.log(greeting);
+  </code>
+</pre>
+
+<p className="body-medium">
+  Install the package: <code className="code-small">npm install fondue</code>
+</p>
+```

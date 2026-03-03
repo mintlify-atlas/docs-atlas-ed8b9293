@@ -1,0 +1,359 @@
+---
+title: Text
+description: A typography component for rendering text with consistent styling across different sizes, weights, and colors.
+---
+
+The `Text` component provides a flexible way to render text content with various semantic HTML elements while maintaining consistent typography styles. It supports multiple sizes, weights, colors, and specialized rendering for different contexts.
+
+## Import
+
+```typescript
+import { Text } from '@frontify/fondue';
+```
+
+## Usage
+
+<CodeGroup>
+
+```tsx Basic Example
+import { Text } from '@frontify/fondue';
+
+function Example() {
+  return <Text>Hello World</Text>;
+}
+```
+
+```tsx Different Sizes
+import { Text } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Text size="large">Large Text</Text>
+      <Text size="medium">Medium Text (default)</Text>
+      <Text size="small">Small Text</Text>
+      <Text size="x-small">Extra Small Text</Text>
+    </>
+  );
+}
+```
+
+```tsx Font Weights
+import { Text } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Text weight="default">Default Weight</Text>
+      <Text weight="strong">Strong Weight</Text>
+      <Text weight="x-strong">Extra Strong Weight</Text>
+    </>
+  );
+}
+```
+
+```tsx Colored Text
+import { Text } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Text color="default">Default Color</Text>
+      <Text color="weak">Weak Color</Text>
+      <Text color="interactive">Interactive Color</Text>
+      <Text color="negative">Negative Color</Text>
+      <Text color="positive">Positive Color</Text>
+      <Text color="warning">Warning Color</Text>
+    </>
+  );
+}
+```
+
+```tsx Semantic Elements
+import { Text } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <>
+      <Text as="p">Paragraph text</Text>
+      <Text as="a" href="https://example.com" target="_blank">
+        Link text
+      </Text>
+      <Text as="strong">Important text</Text>
+      <Text as="em">Emphasized text</Text>
+      <Text as="label" for="input-id">
+        Label text
+      </Text>
+    </>
+  );
+}
+```
+
+</CodeGroup>
+
+## Props
+
+<ParamField path="as" type="'a' | 'abbr' | 'address' | 'em' | 'label' | 'li' | 'span' | 'strong' | 'time' | 'p'" default="'span'">
+  The HTML element to render. Choose the appropriate semantic element for your content.
+  
+  - `span` - Default inline element
+  - `p` - Paragraph
+  - `a` - Anchor/link (requires `href`)
+  - `strong` - Strong importance
+  - `em` - Emphasized text
+  - `label` - Form label
+  - `li` - List item
+  - `abbr` - Abbreviation
+  - `address` - Contact information
+  - `time` - Time/date
+</ParamField>
+
+<ParamField path="size" type="'x-small' | 'small' | 'medium' | 'large'" default="'medium'">
+  The size of the text.
+  
+  - `x-small` - Extra small text
+  - `small` - Small text
+  - `medium` - Standard text size
+  - `large` - Large text size
+</ParamField>
+
+<ParamField path="weight" type="'default' | 'strong' | 'x-strong'" default="'default'">
+  The font weight of the text.
+  
+  - `default` - Normal font weight
+  - `strong` - Bold font weight
+  - `x-strong` - Extra bold font weight
+</ParamField>
+
+<ParamField path="color" type="'default' | 'weak' | 'x-weak' | 'disabled' | 'negative' | 'positive' | 'warning' | 'interactive'" default="'default'">
+  The color of the text.
+  
+  - `default` - Default text color
+  - `weak` - Slightly subdued color
+  - `x-weak` - More subdued color
+  - `disabled` - Disabled state color
+  - `negative` - Error or destructive color
+  - `positive` - Success or positive color
+  - `warning` - Warning or cautionary color
+  - `interactive` - Interactive element color
+</ParamField>
+
+<ParamField path="boxColor" type="'neutral' | 'selected' | 'disabled' | 'positive' | 'negative' | 'warning'">
+  Optional color prop that uses the inverse box color when accessibility contrast is needed. Use this when placing text within colored boxes to ensure proper contrast.
+  
+  When set, this takes precedence over the `color` prop.
+</ParamField>
+
+<ParamField path="id" type="string">
+  HTML id attribute for the element.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the text element.
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS classes to apply to the text element.
+</ParamField>
+
+### Element-Specific Props
+
+Depending on the `as` prop value, additional props become available:
+
+#### Link (`as="a"`)
+
+<ParamField path="href" type="string">
+  The URL the link points to.
+</ParamField>
+
+<ParamField path="target" type="HTMLAttributeAnchorTarget">
+  Where to open the linked document (e.g., `_blank`, `_self`).
+</ParamField>
+
+<ParamField path="rel" type="string">
+  Relationship between current document and linked document.
+</ParamField>
+
+<ParamField path="title" type="string">
+  Tooltip text for the link.
+</ParamField>
+
+#### Abbreviation (`as="abbr"`)
+
+<ParamField path="title" type="string">
+  Full expansion of the abbreviation.
+</ParamField>
+
+#### Label (`as="label"`)
+
+<ParamField path="for" type="string">
+  ID of the form element this label is associated with.
+</ParamField>
+
+#### List Item (`as="li"`)
+
+<ParamField path="value" type="string">
+  Value of the list item (for ordered lists).
+</ParamField>
+
+#### Time (`as="time"`)
+
+<ParamField path="dateTime" type="string">
+  Machine-readable datetime value.
+</ParamField>
+
+### Accessibility Props
+
+<ParamField path="role" type="string">
+  ARIA role attribute.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the text element.
+</ParamField>
+
+<ParamField path="aria-hidden" type="boolean">
+  Whether the element should be hidden from assistive technologies.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this text.
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this text.
+</ParamField>
+
+<ParamField path="aria-expanded" type="boolean">
+  Whether the element controls an expandable section.
+</ParamField>
+
+<ParamField path="aria-haspopup" type="boolean | 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'>">
+  Indicates the element triggers a popup.
+</ParamField>
+
+## Types
+
+### TextSize
+
+```typescript
+type TextSize = 'x-small' | 'small' | 'medium' | 'large';
+```
+
+### TextWeight
+
+```typescript
+type TextWeight = 'default' | 'strong' | 'x-strong';
+```
+
+### TextColor
+
+```typescript
+type TextColor = 
+  | 'default' 
+  | 'weak' 
+  | 'x-weak' 
+  | 'disabled' 
+  | 'negative' 
+  | 'positive' 
+  | 'warning' 
+  | 'interactive';
+```
+
+### BoxColor
+
+```typescript
+type BoxColor = 
+  | 'neutral' 
+  | 'selected' 
+  | 'disabled' 
+  | 'positive' 
+  | 'negative' 
+  | 'warning';
+```
+
+## Examples
+
+### Body Text
+
+```tsx
+<Text as="p" size="medium">
+  This is a paragraph of body text with standard styling.
+</Text>
+```
+
+### Link
+
+```tsx
+<Text 
+  as="a" 
+  href="https://example.com" 
+  target="_blank" 
+  rel="noopener noreferrer"
+  color="interactive"
+>
+  Visit our website
+</Text>
+```
+
+### Form Label
+
+```tsx
+<Text as="label" for="email" weight="strong">
+  Email Address
+</Text>
+<input id="email" type="email" />
+```
+
+### Status Text
+
+```tsx
+<>
+  <Text color="positive" weight="strong">
+    Success! Your changes were saved.
+  </Text>
+  
+  <Text color="negative" weight="strong">
+    Error: Please check your input.
+  </Text>
+  
+  <Text color="warning">
+    Warning: This action will affect multiple items.
+  </Text>
+</>
+```
+
+### Text in Colored Box
+
+```tsx
+{/* Use boxColor for proper contrast on colored backgrounds */}
+<div style={{ backgroundColor: 'var(--positive-bg)', padding: '16px' }}>
+  <Text boxColor="positive" weight="strong">
+    This text has proper contrast on a positive background
+  </Text>
+</div>
+```
+
+### Metadata Text
+
+```tsx
+<Text as="time" dateTime="2024-03-15" size="small" color="weak">
+  March 15, 2024
+</Text>
+```
+
+### Abbreviation
+
+```tsx
+<Text as="abbr" title="HyperText Markup Language">
+  HTML
+</Text>
+```
+
+<Note>
+  Use the `boxColor` prop when placing text on colored backgrounds to ensure proper accessibility contrast. This prop automatically adjusts the text color to maintain readability.
+</Note>
+
+<Note>
+  Choose the `as` prop based on the semantic meaning of your content. For example, use `<Text as="strong">` for important text, `<Text as="em">` for emphasized text, and `<Text as="a">` for links.
+</Note>

@@ -1,0 +1,251 @@
+---
+title: Flex
+description: A flexible layout component that implements CSS Flexbox for arranging children in rows or columns.
+---
+
+The `Flex` component provides a flexbox-based layout system with props for controlling direction, alignment, justification, wrapping, and spacing between children.
+
+## Import
+
+```typescript
+import { Flex } from '@frontify/fondue';
+```
+
+## Usage
+
+<CodeGroup>
+
+```tsx Basic Example
+import { Flex, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Flex gap={4} direction="column">
+      <Box>Item 1</Box>
+      <Box>Item 2</Box>
+      <Box>Item 3</Box>
+    </Flex>
+  );
+}
+```
+
+```tsx Horizontal Layout
+import { Flex, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Flex gapX={3} direction="row" align="center">
+      <Box>Left</Box>
+      <Box>Center</Box>
+      <Box>Right</Box>
+    </Flex>
+  );
+}
+```
+
+```tsx Responsive Direction
+import { Flex, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Flex 
+      direction={{ base: 'column', md: 'row' }}
+      gap={{ base: 4, md: 8 }}
+      align="center"
+      justify="space-between"
+    >
+      <Box>Responsive Item 1</Box>
+      <Box>Responsive Item 2</Box>
+      <Box>Responsive Item 3</Box>
+    </Flex>
+  );
+}
+```
+
+```tsx Nested Flex
+import { Flex, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Flex direction="column" gap={4}>
+      <Flex gapX={3}>
+        <Box>Row 1 - Item 1</Box>
+        <Box>Row 1 - Item 2</Box>
+      </Flex>
+      <Flex p={5}>
+        <Box>Row 2 - Item 1</Box>
+        <Box>Row 2 - Item 2</Box>
+      </Flex>
+    </Flex>
+  );
+}
+```
+
+</CodeGroup>
+
+## Props
+
+### Component Props
+
+<ParamField path="as" type="'div' | 'span'" default="'div'">
+  The element to render the Flex component as.
+</ParamField>
+
+<ParamField path="display" type="Responsive<'none' | 'flex' | 'inline-flex'>" default="'flex'">
+  The display property.
+</ParamField>
+
+<ParamField path="direction" type="Responsive<'row' | 'row-reverse' | 'column' | 'column-reverse'>" default="'row'">
+  The direction of the flex container. Controls whether children are laid out horizontally or vertically.
+</ParamField>
+
+<ParamField path="align" type="Responsive<'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'>">
+  The alignment of children along the cross axis (align-items).
+</ParamField>
+
+<ParamField path="justify" type="Responsive<'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'>">
+  The justification of children along the main axis (justify-content).
+</ParamField>
+
+<ParamField path="wrap" type="Responsive<'nowrap' | 'wrap' | 'wrap-reverse'>">
+  Controls whether flex items wrap onto multiple lines.
+</ParamField>
+
+<ParamField path="gap" type="Responsive<SizeValue>">
+  The gap between children on both axes. Accepts token values (0-64) or CSS strings.
+</ParamField>
+
+<ParamField path="gapX" type="Responsive<SizeValue>">
+  The horizontal gap between children (column-gap).
+</ParamField>
+
+<ParamField path="gapY" type="Responsive<SizeValue>">
+  The vertical gap between children (row-gap).
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the Flex container.
+</ParamField>
+
+<ParamField path="data-test-id" type="string" default="'fondue-flex'">
+  Test identifier for the component.
+</ParamField>
+
+### Layout Props
+
+The Flex component extends all `LayoutComponentProps` for spacing, sizing, overflow, and positioning. See the [Box component](/api/layout/box#props) for the full list of layout props.
+
+### Accessibility Props
+
+<ParamField path="role" type="string">
+  ARIA role attribute.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the component.
+</ParamField>
+
+<ParamField path="aria-hidden" type="boolean">
+  Whether the component should be hidden from assistive technologies.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this component.
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this component.
+</ParamField>
+
+<ParamField path="aria-expanded" type="boolean">
+  Whether the component is expanded.
+</ParamField>
+
+<ParamField path="aria-haspopup" type="boolean | 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'>">
+  Indicates the component has a popup.
+</ParamField>
+
+## Types
+
+### SizeValue
+
+Accepts spacing tokens, CSS values, or sizing keywords:
+
+```typescript
+type SizeValue = 
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 56 | 64
+  | string 
+  | number
+  | 'auto' 
+  | 'fit-content' 
+  | 'intrinsic' 
+  | 'max-content' 
+  | 'min-content';
+```
+
+### Responsive\<T\>
+
+Makes any value responsive across breakpoints:
+
+```typescript
+type Responsive<T> = T | {
+  base?: T;
+  xs?: T;
+  sm?: T;
+  md?: T;
+  lg?: T;
+  xl?: T;
+  '2xl'?: T;
+};
+```
+
+## Examples
+
+### Centered Content
+
+```tsx
+<Flex align="center" justify="center" height="100vh">
+  <div>Centered content</div>
+</Flex>
+```
+
+### Navigation Bar
+
+```tsx
+<Flex justify="space-between" align="center" p={4}>
+  <div>Logo</div>
+  <Flex gapX={6}>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </Flex>
+</Flex>
+```
+
+### Card Grid
+
+```tsx
+<Flex wrap="wrap" gap={4}>
+  <Box width="200px">Card 1</Box>
+  <Box width="200px">Card 2</Box>
+  <Box width="200px">Card 3</Box>
+  <Box width="200px">Card 4</Box>
+</Flex>
+```
+
+### With Size Tokens
+
+```tsx
+<Flex direction="column" gap={4}>
+  <Flex px={36} gapX={12}>
+    <Box>Item with large spacing</Box>
+  </Flex>
+  <Flex p={5}>
+    <Box>Item with medium padding</Box>
+  </Flex>
+</Flex>
+```
+
+<Note>
+  Use `gapX` and `gapY` to control spacing independently on different axes, or use `gap` to set uniform spacing.
+</Note>

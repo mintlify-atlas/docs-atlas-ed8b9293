@@ -1,0 +1,476 @@
+---
+title: Rich Text Editor
+description: Setup and use the Fondue Rich Text Editor component
+---
+
+## Overview
+
+The Fondue Rich Text Editor (RTE) is a full-featured rich text editing component built on [Plate](https://platejs.org/), which is based on [Slate.js](https://www.slatejs.org/). It provides comprehensive text editing capabilities integrated with the Fondue design system.
+
+## Installation
+
+The RTE is included in the main Fondue package:
+
+```bash
+npm install @frontify/fondue
+# or
+pnpm add @frontify/fondue
+```
+
+## Setup
+
+<Steps>
+  <Step title="Import RTE styles">
+    Import the RTE styles at the root of your application:
+
+    ```tsx
+    import '@frontify/fondue/rte/styles';
+    ```
+  </Step>
+
+  <Step title="Import RTE components">
+    Import the RTE from the `@frontify/fondue/rte` subpackage:
+
+    ```tsx
+    import { RichTextEditor } from '@frontify/fondue/rte';
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  In Fondue v13+, the Rich Text Editor has been moved to its own subpackage. Update your imports from `@frontify/fondue` to `@frontify/fondue/rte`.
+</Warning>
+
+## Basic Usage
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { useState } from 'react';
+
+function MyEditor() {
+    const [content, setContent] = useState('');
+
+    return (
+        <RichTextEditor
+            value={content}
+            onTextChange={(value) => setContent(value)}
+            placeholder="Start typing..."
+        />
+    );
+}
+```
+
+## Props Reference
+
+### Core Props
+
+- `id`: `string` - Unique identifier for the editor
+- `value`: `string` - Editor content as JSON string
+- `placeholder`: `string` - Placeholder text (default: `""`)
+- `readonly`: `boolean` - Make editor read-only (default: `false`)
+- `onTextChange`: `(value: string) => void` - Callback when content changes
+- `onBlur`: `(value: string) => void` - Callback when editor loses focus
+
+### Layout Props
+
+- `padding`: `PaddingSizes` - Editor padding
+  - `PaddingSizes.None`: `"tw-p-0"`
+  - `PaddingSizes.Small`: `"tw-py-2 tw-px-3"`
+  - `PaddingSizes.Medium`: `"tw-p-5"`
+  - `PaddingSizes.Large`: `"tw-p-6"`
+  - `PaddingSizes.XLarge`: `"tw-p-8"`
+- `border`: `boolean` - Show border (default: `true`)
+- `position`: `Position` - Toolbar position
+  - `Position.FLOATING`: Floating toolbar
+  - `Position.STICKY`: Sticky toolbar
+
+### Advanced Props
+
+- `plugins`: `PluginComposer` - Custom plugin configuration
+- `onValueChanged`: `(value: TreeOfNodes | null) => void` - Callback with parsed value
+- `updateValueOnChange`: `boolean` - Update value on every change (default: `false`)
+- `toolbarWidth`: `number` - Custom toolbar width
+- `hideExternalFloatingModals`: `(editorId: string) => void` - Hide external modals
+- `placeholderOpacity`: `"low" | "high"` - Placeholder opacity (default: `"low"`)
+
+## Controlled Component
+
+Use the RTE as a controlled component:
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { useState } from 'react';
+
+function ControlledEditor() {
+    const [content, setContent] = useState<string>('');
+
+    const handleSave = () => {
+        // Save content to backend
+        console.log('Saving:', content);
+    };
+
+    return (
+        <>
+            <RichTextEditor
+                id="my-editor"
+                value={content}
+                onTextChange={setContent}
+                placeholder="Enter your content here..."
+            />
+            <button onClick={handleSave}>Save</button>
+        </>
+    );
+}
+```
+
+## Handling Blur Events
+
+Perform actions when the editor loses focus:
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { useState } from 'react';
+
+function EditorWithBlur() {
+    const [content, setContent] = useState('');
+
+    const handleBlur = (value: string) => {
+        console.log('Editor blurred with content:', value);
+        // Auto-save on blur
+        saveContent(value);
+    };
+
+    return (
+        <RichTextEditor
+            value={content}
+            onTextChange={setContent}
+            onBlur={handleBlur}
+        />
+    );
+}
+```
+
+## Customizing Padding
+
+```tsx
+import { RichTextEditor, PaddingSizes } from '@frontify/fondue/rte';
+
+function PaddedEditor() {
+    return (
+        <>
+            {/* No padding */}
+            <RichTextEditor padding={PaddingSizes.None} />
+
+            {/* Medium padding */}
+            <RichTextEditor padding={PaddingSizes.Medium} />
+
+            {/* Extra large padding */}
+            <RichTextEditor padding={PaddingSizes.XLarge} />
+        </>
+    );
+}
+```
+
+## Toolbar Positions
+
+<CodeGroup>
+```tsx Floating Toolbar
+import { RichTextEditor, Position } from '@frontify/fondue/rte';
+
+function FloatingToolbar() {
+    return (
+        <RichTextEditor
+            position={Position.FLOATING}
+            placeholder="Toolbar appears on text selection"
+        />
+    );
+}
+```
+
+```tsx Sticky Toolbar
+import { RichTextEditor, Position } from '@frontify/fondue/rte';
+
+function StickyToolbar() {
+    return (
+        <RichTextEditor
+            position={Position.STICKY}
+            placeholder="Toolbar stays visible"
+        />
+    );
+}
+```
+</CodeGroup>
+
+## Read-Only Mode
+
+Display content without editing:
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+
+function ReadOnlyEditor({ content }: { content: string }) {
+    return (
+        <RichTextEditor
+            value={content}
+            readonly={true}
+            border={false}
+        />
+    );
+}
+```
+
+## Custom Plugins
+
+Extend the editor with custom plugins:
+
+```tsx
+import { RichTextEditor, defaultPlugins, type PluginComposer } from '@frontify/fondue/rte';
+
+function EditorWithCustomPlugins() {
+    const customPlugins: PluginComposer = {
+        ...defaultPlugins,
+        // Add or override plugins here
+    };
+
+    return (
+        <RichTextEditor
+            plugins={customPlugins}
+            placeholder="Editor with custom plugins"
+        />
+    );
+}
+```
+
+<Note>
+  The RTE uses the Plate plugin system. Refer to [Plate documentation](https://platejs.org/) for advanced plugin customization.
+</Note>
+
+## Working with Content
+
+### Parsing Content
+
+Use the `onValueChanged` callback to receive parsed content:
+
+```tsx
+import { RichTextEditor, type TreeOfNodes } from '@frontify/fondue/rte';
+
+function EditorWithParsedContent() {
+    const handleValueChange = (value: TreeOfNodes | null) => {
+        console.log('Parsed content:', value);
+        // Process the structured content
+    };
+
+    return (
+        <RichTextEditor
+            onValueChanged={handleValueChange}
+        />
+    );
+}
+```
+
+### Serializing to HTML
+
+The RTE includes utilities for serializing content to HTML:
+
+```tsx
+import { 
+    RichTextEditor, 
+    serializeToHtml,
+    type TreeOfNodes 
+} from '@frontify/fondue/rte';
+
+function EditorWithHTMLExport() {
+    const [content, setContent] = useState('');
+
+    const exportToHTML = () => {
+        const parsed: TreeOfNodes = JSON.parse(content);
+        const html = serializeToHtml(parsed);
+        console.log('HTML:', html);
+    };
+
+    return (
+        <>
+            <RichTextEditor
+                value={content}
+                onTextChange={setContent}
+            />
+            <button onClick={exportToHTML}>Export to HTML</button>
+        </>
+    );
+}
+```
+
+## Styling the Editor
+
+The editor inherits Fondue design tokens:
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { ThemeProvider } from '@frontify/fondue/components';
+
+function ThemedEditor() {
+    return (
+        <ThemeProvider theme="dark">
+            <RichTextEditor
+                placeholder="Dark themed editor"
+            />
+        </ThemeProvider>
+    );
+}
+```
+
+## Accessibility
+
+The RTE includes built-in accessibility features:
+
+- Keyboard shortcuts for formatting
+- ARIA labels for toolbar buttons
+- Screen reader support
+- Focus management
+
+### Keyboard Shortcuts
+
+Common keyboard shortcuts:
+
+- `Ctrl/Cmd + B`: Bold
+- `Ctrl/Cmd + I`: Italic
+- `Ctrl/Cmd + U`: Underline
+- `Ctrl/Cmd + K`: Insert link
+- `Tab`: Indent (or move to next field when configured)
+- `Shift + Tab`: Outdent (or move to previous field)
+
+## Performance Considerations
+
+<Tip>
+  For better performance:
+  - Set `updateValueOnChange={false}` (default) to update only on blur
+  - Use memoization for large documents
+  - Debounce auto-save operations
+</Tip>
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { useState, useCallback } from 'react';
+import { debounce } from 'lodash-es';
+
+function PerformantEditor() {
+    const [content, setContent] = useState('');
+
+    // Debounce auto-save
+    const autoSave = useCallback(
+        debounce((value: string) => {
+            console.log('Auto-saving:', value);
+            // Save to backend
+        }, 1000),
+        []
+    );
+
+    const handleChange = (value: string) => {
+        setContent(value);
+        autoSave(value);
+    };
+
+    return (
+        <RichTextEditor
+            value={content}
+            onTextChange={handleChange}
+            updateValueOnChange={false}
+        />
+    );
+}
+```
+
+## Common Patterns
+
+### Form Integration
+
+```tsx
+import { RichTextEditor } from '@frontify/fondue/rte';
+import { Button } from '@frontify/fondue/components';
+import { useState } from 'react';
+
+function EditorForm() {
+    const [content, setContent] = useState('');
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        console.log('Submitting:', content);
+    };
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <RichTextEditor
+                value={content}
+                onTextChange={setContent}
+                placeholder="Enter description..."
+            />
+            <Button type="submit">Submit</Button>
+        </form>
+    );
+}
+```
+
+### Character Count
+
+```tsx
+import { RichTextEditor, isPlateValueEmpty } from '@frontify/fondue/rte';
+import { useState } from 'react';
+
+function EditorWithCount() {
+    const [content, setContent] = useState('');
+
+    const isEmpty = isPlateValueEmpty(content);
+
+    return (
+        <>
+            <RichTextEditor
+                value={content}
+                onTextChange={setContent}
+            />
+            <div>
+                Status: {isEmpty ? 'Empty' : 'Has content'}
+            </div>
+        </>
+    );
+}
+```
+
+## Migration from v12
+
+If you're upgrading from Fondue v12:
+
+```tsx
+// ❌ Old (v12)
+import { RichTextEditor } from '@frontify/fondue';
+
+// ✅ New (v13+)
+import { RichTextEditor } from '@frontify/fondue/rte';
+```
+
+See the [Migration Guide](/guides/migration#rich-text-editor-changes) for complete details.
+
+## TypeScript Support
+
+Full TypeScript definitions are provided:
+
+```tsx
+import { 
+    type RichTextEditorProps,
+    type TreeOfNodes,
+    type PluginComposer,
+    PaddingSizes,
+    Position
+} from '@frontify/fondue/rte';
+```
+
+## Resources
+
+- [Plate Documentation](https://platejs.org/) - Plugin framework documentation
+- [Slate.js Documentation](https://www.slatejs.org/) - Core editor framework
+- [Fondue Storybook](https://fondue-components.frontify.com) - RTE examples
+
+## Next Steps
+
+- [Learn about using components](/guides/using-components)
+- [View the migration guide](/guides/migration)
+- [Explore component reference](/api/components/overview)

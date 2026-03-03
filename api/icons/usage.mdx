@@ -1,0 +1,298 @@
+---
+title: Icon Usage
+description: How to import, size, and customize Fondue icons
+---
+
+Learn how to use Fondue icons effectively in your React application.
+
+## Importing Icons
+
+There are multiple ways to import icons depending on your needs:
+
+<CodeGroup>
+```tsx Named Import (Recommended)
+import { IconCheck, IconArrowRight, IconTrashBin } from '@frontify/fondue-icons';
+
+function MyComponent() {
+  return (
+    <>
+      <IconCheck />
+      <IconArrowRight />
+      <IconTrashBin />
+    </>
+  );
+}
+```
+
+```tsx Namespace Import
+import * as Icons from '@frontify/fondue-icons';
+
+function MyComponent() {
+  return (
+    <>
+      <Icons.IconCheck />
+      <Icons.IconArrowRight />
+    </>
+  );
+}
+```
+
+```tsx Dynamic Import
+import { icons } from '@frontify/fondue-icons';
+
+function DynamicIcon({ name }: { name: keyof typeof icons }) {
+  const IconComponent = icons[name];
+  return <IconComponent />;
+}
+
+// Usage
+<DynamicIcon name="IconCheck" />
+```
+</CodeGroup>
+
+<Note>
+Named imports are recommended for better tree-shaking and explicit dependencies.
+</Note>
+
+## Sizing Icons
+
+Fondue icons support six predefined sizes. You can specify size using numbers or strings:
+
+<CodeGroup>
+```tsx Number (Recommended)
+import { IconCheck } from '@frontify/fondue-icons';
+
+<IconCheck size={8} />
+<IconCheck size={12} />
+<IconCheck size={16} />
+<IconCheck size={20} />
+<IconCheck size={24} />  {/* Default */}
+<IconCheck size={32} />
+```
+
+```tsx String
+import { IconCheck } from '@frontify/fondue-icons';
+
+<IconCheck size="8" />
+<IconCheck size="12" />
+<IconCheck size="16" />
+<IconCheck size="20" />
+<IconCheck size="24" />
+<IconCheck size="32" />
+```
+
+```tsx IconSize Enum (Deprecated)
+import { IconCheck, IconSize } from '@frontify/fondue-icons';
+
+// This still works but is deprecated
+<IconCheck size={IconSize.Size24} />
+```
+</CodeGroup>
+
+### Available Sizes
+
+| Size | Pixel Value | Common Use Case |
+|------|-------------|----------------|
+| `8` | 8px | Inline with small text, badges |
+| `12` | 12px | Compact UI elements |
+| `16` | 16px | Standard inline icons |
+| `20` | 20px | Button icons, navigation |
+| `24` | 24px | Default size, primary actions |
+| `32` | 32px | Large touch targets, headers |
+
+<Note>
+The `IconSize` enum is deprecated. Use numeric or string values instead.
+</Note>
+
+## Customizing Icons
+
+### Color
+
+Icons default to `currentColor`, inheriting the text color from their parent:
+
+```tsx
+import { IconCheck } from '@frontify/fondue-icons';
+
+// Inherits parent color
+<div style={{ color: '#0066CC' }}>
+  <IconCheck size={24} />
+</div>
+
+// Explicit color
+<IconCheck size={24} color="#FF0000" />
+<IconCheck size={24} color="rgb(0, 102, 204)" />
+<IconCheck size={24} color="var(--brand-primary)" />
+```
+
+### CSS Classes
+
+Add custom classes for styling:
+
+```tsx
+import { IconCheck } from '@frontify/fondue-icons';
+
+<IconCheck 
+  size={24} 
+  className="my-custom-icon hover:rotate-90 transition-transform" 
+/>
+```
+
+### SVG Attributes
+
+Icons accept all standard SVG props:
+
+```tsx
+import { IconCheck } from '@frontify/fondue-icons';
+
+<IconCheck
+  size={24}
+  aria-label="Success"
+  role="img"
+  style={{ transform: 'rotate(45deg)' }}
+  onClick={() => console.log('clicked')}
+/>
+```
+
+## Ref Forwarding
+
+All icons support React ref forwarding:
+
+```tsx
+import { useRef } from 'react';
+import { IconCheck } from '@frontify/fondue-icons';
+
+function MyComponent() {
+  const iconRef = useRef<SVGSVGElement>(null);
+
+  const handleClick = () => {
+    if (iconRef.current) {
+      console.log(iconRef.current.getBoundingClientRect());
+    }
+  };
+
+  return (
+    <IconCheck 
+      ref={iconRef} 
+      size={24} 
+      onClick={handleClick}
+    />
+  );
+}
+```
+
+## TypeScript Support
+
+All icons include full TypeScript definitions:
+
+```tsx
+import { type FondueIcon, type FondueIconProps } from '@frontify/fondue-icons';
+import { IconCheck } from '@frontify/fondue-icons';
+
+// Type for icon component
+const MyIcon: FondueIcon = IconCheck;
+
+// Type for icon props
+const iconProps: FondueIconProps = {
+  size: 24,
+  color: '#0066CC',
+  className: 'my-icon'
+};
+
+function IconWrapper(props: FondueIconProps) {
+  return <IconCheck {...props} />;
+}
+```
+
+## Testing
+
+All icons include `data-test-id` attributes for testing:
+
+```tsx
+import { IconCheck } from '@frontify/fondue-icons';
+
+// Renders with data-test-id="fondue-icons-icon-check"
+<IconCheck size={24} />
+```
+
+```tsx Test Example
+import { render, screen } from '@testing-library/react';
+import { IconCheck } from '@frontify/fondue-icons';
+
+test('renders check icon', () => {
+  render(<IconCheck size={24} />);
+  const icon = screen.getByTestId('fondue-icons-icon-check');
+  expect(icon).toBeInTheDocument();
+});
+```
+
+## Common Patterns
+
+<Accordion title="Button with Icon">
+```tsx
+import { IconArrowRight } from '@frontify/fondue-icons';
+
+function Button({ children }: { children: React.ReactNode }) {
+  return (
+    <button className="flex items-center gap-2">
+      {children}
+      <IconArrowRight size={16} />
+    </button>
+  );
+}
+```
+</Accordion>
+
+<Accordion title="Icon with Label">
+```tsx
+import { IconDocument } from '@frontify/fondue-icons';
+
+function FileItem({ name }: { name: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <IconDocument size={20} color="#666" />
+      <span>{name}</span>
+    </div>
+  );
+}
+```
+</Accordion>
+
+<Accordion title="Conditional Icon">
+```tsx
+import { IconCheck, IconCross } from '@frontify/fondue-icons';
+
+function StatusIcon({ success }: { success: boolean }) {
+  return success ? (
+    <IconCheck size={24} color="green" />
+  ) : (
+    <IconCross size={24} color="red" />
+  );
+}
+```
+</Accordion>
+
+<Accordion title="Icon in CSS Grid/Flex">
+```tsx
+import { IconApps } from '@frontify/fondue-icons';
+
+function AppGrid() {
+  return (
+    <div className="grid grid-cols-4 gap-4">
+      <div className="flex flex-col items-center">
+        <IconApps size={32} />
+        <span>Apps</span>
+      </div>
+    </div>
+  );
+}
+```
+</Accordion>
+
+## Best Practices
+
+1. **Use appropriate sizes**: Match icon size to surrounding text and UI elements
+2. **Leverage currentColor**: Let icons inherit color from parent for easier theming
+3. **Provide accessibility**: Add `aria-label` or `role="img"` for decorative icons
+4. **Optimize imports**: Use named imports for better tree-shaking
+5. **Test with data-test-id**: Use the built-in test IDs for reliable testing
+6. **Avoid IconSize enum**: Use numeric values instead of the deprecated enum

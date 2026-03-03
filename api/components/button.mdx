@@ -1,0 +1,217 @@
+---
+title: Button
+description: Primary action trigger with multiple variants, sizes, and emphasis levels
+---
+
+The Button component is used to trigger actions and navigate through interfaces. It supports various visual styles and states.
+
+## Import
+
+```tsx
+import { Button } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+function MyButton() {
+  return (
+    <Button onPress={() => console.log('Clicked')}>
+      Click Me
+    </Button>
+  );
+}
+```
+
+## Props
+
+<ParamField path="type" type="'button' | 'submit' | 'reset'" default="'button'">
+  HTML button type attribute
+</ParamField>
+
+<ParamField path="variant" type="'default' | 'positive' | 'negative' | 'danger' | 'loud'" default="'default'">
+  Visual style variant of the button
+</ParamField>
+
+<ParamField path="emphasis" type="'default' | 'weak' | 'strong'" default="'strong'">
+  Visual emphasis level (affects background and border)
+</ParamField>
+
+<ParamField path="size" type="'small' | 'medium' | 'large'" default="'medium'">
+  Size of the button
+</ParamField>
+
+<ParamField path="rounding" type="'medium' | 'full'" default="'medium'">
+  Corner radius style
+</ParamField>
+
+<ParamField path="aspect" type="'default' | 'square'" default="'default'">
+  Aspect ratio - square creates equal width/height
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the button
+</ParamField>
+
+<ParamField path="hugWidth" type="boolean" default="true">
+  Whether button should expand to fit container width
+</ParamField>
+
+<ParamField path="onPress" type="(event?: MouseEvent<HTMLButtonElement>) => void">
+  Click handler for the button
+</ParamField>
+
+<ParamField path="form" type="string">
+  Associates button with a form element by ID
+</ParamField>
+
+<ParamField path="title" type="string">
+  Tooltip text on hover
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for screen readers
+</ParamField>
+
+## Examples
+
+### Variants
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+function ButtonVariants() {
+  return (
+    <>
+      <Button variant="default">Default</Button>
+      <Button variant="positive">Positive</Button>
+      <Button variant="negative">Negative</Button>
+      <Button variant="danger">Danger</Button>
+      <Button variant="loud">Loud</Button>
+    </>
+  );
+}
+```
+
+### Emphasis Levels
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+function ButtonEmphasis() {
+  return (
+    <>
+      <Button emphasis="strong">Strong</Button>
+      <Button emphasis="default">Default</Button>
+      <Button emphasis="weak">Weak</Button>
+    </>
+  );
+}
+```
+
+### Sizes
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+function ButtonSizes() {
+  return (
+    <>
+      <Button size="small">Small</Button>
+      <Button size="medium">Medium</Button>
+      <Button size="large">Large</Button>
+    </>
+  );
+}
+```
+
+### With Icons
+
+```tsx
+import { Button } from '@frontify/fondue';
+import { IconPlus } from '@frontify/fondue-icons';
+
+function IconButton() {
+  return (
+    <>
+      <Button>
+        <IconPlus size={16} />
+        Add Item
+      </Button>
+      <Button aspect="square" aria-label="Add">
+        <IconPlus size={16} />
+      </Button>
+    </>
+  );
+}
+```
+
+### Full Rounded
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+function RoundedButton() {
+  return (
+    <Button rounding="full">Fully Rounded</Button>
+  );
+}
+```
+
+### Submit Button in Form
+
+```tsx
+import { Button } from '@frontify/fondue';
+
+function FormButton() {
+  return (
+    <form onSubmit={(e) => e.preventDefault()}>
+      <Button type="submit" variant="positive">
+        Submit Form
+      </Button>
+    </form>
+  );
+}
+```
+
+### Loading State
+
+```tsx
+import { Button, LoadingCircle } from '@frontify/fondue';
+import { useState } from 'react';
+
+function LoadingButton() {
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <Button 
+      disabled={loading}
+      onPress={async () => {
+        setLoading(true);
+        await someAsyncAction();
+        setLoading(false);
+      }}
+    >
+      {loading ? <LoadingCircle size="x-small" /> : 'Save'}
+    </Button>
+  );
+}
+```
+
+## Accessibility
+
+- Keyboard accessible with Enter and Space
+- Clear focus indicators
+- Disabled state prevents interaction
+- Supports ARIA labels for icon-only buttons
+- Proper button semantics
+
+<Note>
+  Use `onPress` instead of `onClick` for the primary action handler. The Button component normalizes click and keyboard events.
+</Note>
+
+<Tip>
+  For icon-only buttons, always provide an `aria-label` and use `aspect="square"` for proper dimensions.
+</Tip>

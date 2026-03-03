@@ -1,0 +1,352 @@
+---
+title: Tooltip
+description: Contextual information overlay that appears on hover or focus
+---
+
+The Tooltip component displays helpful information when users hover over or focus on an element.
+
+## Import
+
+```tsx
+import { Tooltip } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+
+function MyTooltip() {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger>
+        <Button>Hover me</Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        This is a tooltip
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `Tooltip.Root` - Container managing tooltip state
+- `Tooltip.Trigger` - Element that triggers the tooltip
+- `Tooltip.Content` - Tooltip content panel
+
+## Tooltip.Root
+
+<ParamField path="open" type="boolean">
+  Controlled open state
+</ParamField>
+
+<ParamField path="onOpenChange" type="(open: boolean) => void">
+  Callback when open state changes
+</ParamField>
+
+<ParamField path="enterDelay" type="number" default="700">
+  Delay in milliseconds before showing tooltip
+</ParamField>
+
+## Tooltip.Trigger
+
+<ParamField path="asChild" type="boolean" default="false">
+  Merge props with child element
+</ParamField>
+
+## Tooltip.Content
+
+<ParamField path="padding" type="'spacious' | 'compact'" default="'spacious'">
+  Internal padding
+</ParamField>
+
+<ParamField path="side" type="'top' | 'right' | 'bottom' | 'left'">
+  Preferred side (auto-adjusts on collision)
+</ParamField>
+
+<ParamField path="maxWidth" type="string">
+  Maximum width of tooltip
+</ParamField>
+
+## Examples
+
+### Icon with Tooltip
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+import { IconInformationCircle } from '@frontify/fondue-icons';
+
+function IconTooltip() {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>
+        <Button aspect="square" emphasis="weak">
+          <IconInformationCircle size={16} />
+        </Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        Additional information about this feature
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+### Positioned Tooltips
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+
+function PositionedTooltips() {
+  return (
+    <div style={{ display: 'flex', gap: '16px', padding: '100px' }}>
+      <Tooltip.Root>
+        <Tooltip.Trigger>
+          <Button>Top</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content side="top">
+          Tooltip on top
+        </Tooltip.Content>
+      </Tooltip.Root>
+      
+      <Tooltip.Root>
+        <Tooltip.Trigger>
+          <Button>Right</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content side="right">
+          Tooltip on right
+        </Tooltip.Content>
+      </Tooltip.Root>
+      
+      <Tooltip.Root>
+        <Tooltip.Trigger>
+          <Button>Bottom</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content side="bottom">
+          Tooltip on bottom
+        </Tooltip.Content>
+      </Tooltip.Root>
+      
+      <Tooltip.Root>
+        <Tooltip.Trigger>
+          <Button>Left</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content side="left">
+          Tooltip on left
+        </Tooltip.Content>
+      </Tooltip.Root>
+    </div>
+  );
+}
+```
+
+### Compact Padding
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+
+function CompactTooltip() {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger>
+        <Button>Hover</Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content padding="compact">
+        Compact tooltip
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+### Custom Delay
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+
+function DelayedTooltip() {
+  return (
+    <Tooltip.Root enterDelay={0}>
+      <Tooltip.Trigger>
+        <Button>Instant</Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        Shows immediately
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+### Rich Content
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+
+function RichTooltip() {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger>
+        <Button>View Details</Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content maxWidth="300px">
+        <div>
+          <strong>Feature Overview</strong>
+          <p style={{ margin: '4px 0 0' }}>
+            This feature allows you to customize your workspace with themes,
+            layouts, and personalized settings.
+          </p>
+        </div>
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+### Controlled Tooltip
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledTooltip() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div>
+      <Button onClick={() => setOpen(!open)}>
+        {open ? 'Hide' : 'Show'} Tooltip
+      </Button>
+      
+      <Tooltip.Root open={open} onOpenChange={setOpen}>
+        <Tooltip.Trigger>
+          <Button>Target Element</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content>
+          Controlled tooltip content
+        </Tooltip.Content>
+      </Tooltip.Root>
+    </div>
+  );
+}
+```
+
+### Table Cell Tooltips
+
+```tsx
+import { Tooltip, Table } from '@frontify/fondue';
+
+function TableTooltips() {
+  return (
+    <Table.Root>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <span style={{ cursor: 'help', textDecoration: 'underline dotted' }}>
+                  Status
+                </span>
+              </Tooltip.Trigger>
+              <Tooltip.Content>
+                Current status of the item
+              </Tooltip.Content>
+            </Tooltip.Root>
+          </Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
+          <Table.RowCell>
+            <Tooltip.Root>
+              <Tooltip.Trigger asChild>
+                <span>Active</span>
+              </Tooltip.Trigger>
+              <Tooltip.Content>
+                This item is currently active
+              </Tooltip.Content>
+            </Tooltip.Root>
+          </Table.RowCell>
+        </Table.Row>
+      </Table.Body>
+    </Table.Root>
+  );
+}
+```
+
+### Disabled Button with Tooltip
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+
+function DisabledButtonTooltip() {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>
+        {/* Wrapper div needed because disabled buttons don't trigger events */}
+        <div style={{ display: 'inline-block' }}>
+          <Button disabled>
+            Disabled Action
+          </Button>
+        </div>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        This action is unavailable because you don't have permission
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+### Keyboard Shortcut Hint
+
+```tsx
+import { Tooltip, Button } from '@frontify/fondue';
+import { IconSave } from '@frontify/fondue-icons';
+
+function ShortcutTooltip() {
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger>
+        <Button>
+          <IconSave size={16} />
+          Save
+        </Button>
+      </Tooltip.Trigger>
+      <Tooltip.Content>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+          <span>Save changes</span>
+          <kbd style={{ 
+            padding: '2px 6px', 
+            background: '#f3f4f6', 
+            borderRadius: '4px',
+            fontSize: '12px'
+          }}>
+            ⌘S
+          </kbd>
+        </div>
+      </Tooltip.Content>
+    </Tooltip.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Shows on hover and focus
+- Dismisses on Escape
+- ARIA tooltip role
+- Keyboard accessible
+- Portal rendering for z-index
+- Automatic positioning to avoid overflow
+- RTL support
+
+<Note>
+  Tooltips are automatically positioned to stay within the viewport. The `side` prop is a preference, not a guarantee.
+</Note>
+
+<Tip>
+  Use `asChild` on Tooltip.Trigger to attach the tooltip to your own custom elements while maintaining proper event handling.
+</Tip>

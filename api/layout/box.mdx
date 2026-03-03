@@ -1,0 +1,305 @@
+---
+title: Box
+description: A foundational layout component that provides styling utilities for spacing, sizing, and positioning.
+---
+
+The `Box` component is the most fundamental layout primitive in Fondue. It renders as a `div` or `span` element and provides a comprehensive set of layout props for controlling spacing, dimensions, overflow, and positioning.
+
+## Import
+
+```typescript
+import { Box } from '@frontify/fondue';
+```
+
+## Usage
+
+<CodeGroup>
+
+```tsx Basic Example
+import { Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Box width={25} height={25} p={4}>
+      Content goes here
+    </Box>
+  );
+}
+```
+
+```tsx With Pixel Values
+import { Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Box width="100px" height="100px" p={4}>
+      Content goes here
+    </Box>
+  );
+}
+```
+
+```tsx Responsive Sizing
+import { Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Box 
+      width={{ base: '100%', md: '50%', lg: '25%' }}
+      height={{ base: 20, md: 30 }}
+    >
+      Responsive content
+    </Box>
+  );
+}
+```
+
+</CodeGroup>
+
+## Props
+
+### Component Props
+
+<ParamField path="as" type="'div' | 'span'" default="'div'">
+  The element to render the Box component as.
+</ParamField>
+
+<ParamField path="display" type="Responsive<'none' | 'block' | 'inline-block' | 'inline'>" default="'block'">
+  The display property.
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the Box.
+</ParamField>
+
+<ParamField path="data-test-id" type="string" default="'fondue-box'">
+  Test identifier for the component.
+</ParamField>
+
+### Layout Props
+
+The Box component extends `LayoutComponentProps`, which includes:
+
+#### Spacing
+
+<ParamField path="m" type="Responsive<SpacingValue>">
+  Margin on all sides. Accepts token values (0-64) or CSS strings.
+</ParamField>
+
+<ParamField path="mx" type="Responsive<SpacingValue>">
+  Horizontal margin (left and right).
+</ParamField>
+
+<ParamField path="my" type="Responsive<SpacingValue>">
+  Vertical margin (top and bottom).
+</ParamField>
+
+<ParamField path="mt" type="Responsive<SpacingValue>">
+  Margin top.
+</ParamField>
+
+<ParamField path="mr" type="Responsive<SpacingValue>">
+  Margin right.
+</ParamField>
+
+<ParamField path="mb" type="Responsive<SpacingValue>">
+  Margin bottom.
+</ParamField>
+
+<ParamField path="ml" type="Responsive<SpacingValue>">
+  Margin left.
+</ParamField>
+
+<ParamField path="p" type="Responsive<SpacingValue>">
+  Padding on all sides. Accepts token values (0-64) or CSS strings.
+</ParamField>
+
+<ParamField path="px" type="Responsive<SpacingValue>">
+  Horizontal padding (left and right).
+</ParamField>
+
+<ParamField path="py" type="Responsive<SpacingValue>">
+  Vertical padding (top and bottom).
+</ParamField>
+
+<ParamField path="pt" type="Responsive<SpacingValue>">
+  Padding top.
+</ParamField>
+
+<ParamField path="pr" type="Responsive<SpacingValue>">
+  Padding right.
+</ParamField>
+
+<ParamField path="pb" type="Responsive<SpacingValue>">
+  Padding bottom.
+</ParamField>
+
+<ParamField path="pl" type="Responsive<SpacingValue>">
+  Padding left.
+</ParamField>
+
+#### Dimensions
+
+<ParamField path="width" type="Responsive<SizeValue>">
+  Width of the component. Accepts token values, CSS strings, or keywords like 'auto', 'fit-content'.
+</ParamField>
+
+<ParamField path="minWidth" type="Responsive<SizeValue>">
+  Minimum width of the component.
+</ParamField>
+
+<ParamField path="maxWidth" type="Responsive<SizeValue>">
+  Maximum width of the component.
+</ParamField>
+
+<ParamField path="height" type="Responsive<SizeValue>">
+  Height of the component. Accepts token values, CSS strings, or keywords like 'auto', 'fit-content'.
+</ParamField>
+
+<ParamField path="minHeight" type="Responsive<SizeValue>">
+  Minimum height of the component.
+</ParamField>
+
+<ParamField path="maxHeight" type="Responsive<SizeValue>">
+  Maximum height of the component.
+</ParamField>
+
+#### Overflow
+
+<ParamField path="overflow" type="Responsive<'visible' | 'hidden' | 'clip' | 'scroll' | 'auto'>">
+  Overflow behavior for both axes.
+</ParamField>
+
+<ParamField path="overflowX" type="Responsive<'visible' | 'hidden' | 'clip' | 'scroll' | 'auto'>">
+  Horizontal overflow behavior.
+</ParamField>
+
+<ParamField path="overflowY" type="Responsive<'visible' | 'hidden' | 'clip' | 'scroll' | 'auto'>">
+  Vertical overflow behavior.
+</ParamField>
+
+#### Positioning
+
+<ParamField path="position" type="Responsive<'static' | 'fixed' | 'absolute' | 'relative' | 'sticky'>">
+  Position property of the component.
+</ParamField>
+
+<ParamField path="top" type="Responsive<SpacingValue>">
+  Top position offset.
+</ParamField>
+
+<ParamField path="right" type="Responsive<SpacingValue>">
+  Right position offset.
+</ParamField>
+
+<ParamField path="bottom" type="Responsive<SpacingValue>">
+  Bottom position offset.
+</ParamField>
+
+<ParamField path="left" type="Responsive<SpacingValue>">
+  Left position offset.
+</ParamField>
+
+### Accessibility Props
+
+<ParamField path="role" type="string">
+  ARIA role attribute.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the component.
+</ParamField>
+
+<ParamField path="aria-hidden" type="boolean">
+  Whether the component should be hidden from assistive technologies.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this component.
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this component.
+</ParamField>
+
+<ParamField path="aria-expanded" type="boolean">
+  Whether the component is expanded.
+</ParamField>
+
+<ParamField path="aria-haspopup" type="boolean | 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'>">
+  Indicates the component has a popup.
+</ParamField>
+
+## Types
+
+### SpacingValue
+
+Accepts numeric tokens or CSS string values:
+
+```typescript
+type SpacingValue = 
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 56 | 64
+  | string 
+  | number;
+```
+
+### SizeValue
+
+Extends SpacingValue with additional sizing keywords:
+
+```typescript
+type SizeValue = 
+  | SpacingValue 
+  | 'auto' 
+  | 'fit-content' 
+  | 'intrinsic' 
+  | 'max-content' 
+  | 'min-content';
+```
+
+### Responsive\<T\>
+
+Makes any value responsive across breakpoints:
+
+```typescript
+type Responsive<T> = T | {
+  base?: T;
+  xs?: T;
+  sm?: T;
+  md?: T;
+  lg?: T;
+  xl?: T;
+  '2xl'?: T;
+};
+```
+
+<Note>
+  The `Responsive` type allows you to specify different values for different screen sizes. Use the `base` key for the default value and breakpoint-specific keys for responsive behavior.
+</Note>
+
+## Examples
+
+### Container with Spacing
+
+```tsx
+<Box p={8} m={4}>
+  <h1>Page Title</h1>
+  <p>Content with consistent padding and margin</p>
+</Box>
+```
+
+### Fixed Positioning
+
+```tsx
+<Box position="fixed" top={0} right={0} p={4}>
+  Notification banner
+</Box>
+```
+
+### Scrollable Container
+
+```tsx
+<Box height="300px" overflow="auto">
+  <div>Long scrollable content...</div>
+</Box>
+```

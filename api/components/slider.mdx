@@ -1,0 +1,314 @@
+---
+title: Slider
+description: Numeric value selection via dragging with support for single and range values
+---
+
+The Slider component allows users to select numeric values by dragging a thumb along a track.
+
+## Import
+
+```tsx
+import { Slider } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MySlider() {
+  const [value, setValue] = useState([50]);
+
+  return (
+    <Slider
+      value={value}
+      onChange={setValue}
+      min={0}
+      max={100}
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="value" type="number[]" default="[0]">
+  Controlled value(s) - array for range slider support
+</ParamField>
+
+<ParamField path="defaultValue" type="number[]" default="[0]">
+  Default value(s) for uncontrolled usage
+</ParamField>
+
+<ParamField path="min" type="number" default="0">
+  Minimum value
+</ParamField>
+
+<ParamField path="max" type="number" default="100">
+  Maximum value
+</ParamField>
+
+<ParamField path="step" type="number" default="1">
+  Increment step size
+</ParamField>
+
+<ParamField path="minStepsBetweenThumbs" type="number" default="0">
+  Minimum steps between thumbs in range slider
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the slider
+</ParamField>
+
+<ParamField path="onChange" type="(value: number[]) => void">
+  Called continuously during drag
+</ParamField>
+
+<ParamField path="onCommit" type="(value: number[]) => void">
+  Called when drag ends (on release)
+</ParamField>
+
+<ParamField path="id" type="string">
+  HTML id attribute
+</ParamField>
+
+<ParamField path="name" type="string">
+  Form name attribute
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label
+</ParamField>
+
+## Examples
+
+### Single Value
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SingleSlider() {
+  const [value, setValue] = useState([25]);
+
+  return (
+    <div>
+      <Slider
+        value={value}
+        onChange={setValue}
+        aria-label="Volume"
+      />
+      <p>Value: {value[0]}</p>
+    </div>
+  );
+}
+```
+
+### Range Slider
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function RangeSlider() {
+  const [value, setValue] = useState([25, 75]);
+
+  return (
+    <div>
+      <Slider
+        value={value}
+        onChange={setValue}
+        minStepsBetweenThumbs={1}
+        aria-label="Price range"
+      />
+      <p>Range: {value[0]} - {value[1]}</p>
+    </div>
+  );
+}
+```
+
+### Custom Min/Max/Step
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function CustomSlider() {
+  const [value, setValue] = useState([50]);
+
+  return (
+    <div>
+      <label htmlFor="temp">Temperature (°C)</label>
+      <Slider
+        id="temp"
+        value={value}
+        onChange={setValue}
+        min={-10}
+        max={40}
+        step={0.5}
+        aria-label="Temperature"
+      />
+      <p>{value[0]}°C</p>
+    </div>
+  );
+}
+```
+
+### Volume Control
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+import { IconVolume } from '@frontify/fondue-icons';
+
+function VolumeControl() {
+  const [volume, setVolume] = useState([70]);
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <IconVolume size={20} />
+      <Slider
+        value={volume}
+        onChange={setVolume}
+        min={0}
+        max={100}
+        aria-label="Volume"
+        style={{ flex: 1 }}
+      />
+      <span style={{ minWidth: '40px' }}>{volume[0]}%</span>
+    </div>
+  );
+}
+```
+
+### Price Range Filter
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function PriceRangeFilter() {
+  const [priceRange, setPriceRange] = useState([0, 1000]);
+
+  return (
+    <div>
+      <h3>Price Range</h3>
+      <Slider
+        value={priceRange}
+        onChange={setPriceRange}
+        min={0}
+        max={1000}
+        step={10}
+        minStepsBetweenThumbs={5}
+        aria-label="Price range filter"
+      />
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span>${priceRange[0]}</span>
+        <span>${priceRange[1]}</span>
+      </div>
+    </div>
+  );
+}
+```
+
+### With Commit Handler
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SliderWithCommit() {
+  const [value, setValue] = useState([50]);
+  const [committed, setCommitted] = useState([50]);
+
+  return (
+    <div>
+      <Slider
+        value={value}
+        onChange={setValue}
+        onCommit={(val) => {
+          setCommitted(val);
+          console.log('Final value:', val[0]);
+        }}
+        aria-label="Setting"
+      />
+      <p>Current: {value[0]}</p>
+      <p>Committed: {committed[0]}</p>
+    </div>
+  );
+}
+```
+
+### Disabled State
+
+```tsx
+import { Slider } from '@frontify/fondue';
+
+function DisabledSlider() {
+  return (
+    <Slider
+      value={[30]}
+      disabled
+      aria-label="Disabled slider"
+    />
+  );
+}
+```
+
+### Brightness Control
+
+```tsx
+import { Slider } from '@frontify/fondue';
+import { useState } from 'react';
+
+function BrightnessControl() {
+  const [brightness, setBrightness] = useState([100]);
+
+  return (
+    <div>
+      <label>Brightness</label>
+      <Slider
+        value={brightness}
+        onChange={setBrightness}
+        min={0}
+        max={100}
+        step={1}
+        aria-label="Brightness"
+      />
+      <div 
+        style={{ 
+          padding: '20px',
+          background: '#000',
+          opacity: brightness[0] / 100,
+          color: '#fff',
+          textAlign: 'center'
+        }}
+      >
+        Brightness: {brightness[0]}%
+      </div>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Keyboard controls:
+  - Arrow Left/Down: decrease
+  - Arrow Right/Up: increase
+  - Home: minimum value
+  - End: maximum value
+  - Page Up/Down: larger increments
+- ARIA slider role
+- Value announcements
+- Focus indicators
+- Disabled state support
+
+<Note>
+  Use an array for the value prop even for single values: `[50]` not `50`. This allows the same API for both single and range sliders.
+</Note>
+
+<Tip>
+  Use `onCommit` instead of `onChange` for expensive operations like API calls - it only fires when the user releases the thumb.
+</Tip>

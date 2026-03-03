@@ -1,0 +1,195 @@
+---
+title: Accordion
+description: Collapsible content sections with multiple items that can be expanded or collapsed
+---
+
+The Accordion component allows users to toggle the visibility of content sections. Built on Radix UI primitives for accessibility.
+
+## Import
+
+```tsx
+import { Accordion } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+<CodeGroup>
+```tsx Example
+import { Accordion } from '@frontify/fondue';
+
+function MyAccordion() {
+  return (
+    <Accordion.Root>
+      <Accordion.Item value="item-1">
+        <Accordion.Header>Section 1</Accordion.Header>
+        <Accordion.Content>
+          Content for section 1
+        </Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="item-2">
+        <Accordion.Header>Section 2</Accordion.Header>
+        <Accordion.Content>
+          Content for section 2
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
+```
+</CodeGroup>
+
+## Compound Components
+
+The Accordion is built using compound components:
+
+- `Accordion.Root` - Container for all accordion items
+- `Accordion.Item` - Individual collapsible section
+- `Accordion.Header` - Clickable header/trigger area
+- `Accordion.Content` - Collapsible content area
+- `Accordion.Slot` - Optional slot for custom actions
+
+## Accordion.Root
+
+<ParamField path="border" type="boolean" default="true">
+  Show or hide the top and bottom border
+</ParamField>
+
+<ParamField path="defaultValue" type="string[]">
+  Array of item values that are expanded by default (uncontrolled)
+</ParamField>
+
+<ParamField path="value" type="string[]">
+  Controlled array of expanded item values
+</ParamField>
+
+<ParamField path="onValueChange" type="(value: string[]) => void">
+  Callback when the expanded items change
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable all accordion items
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'small' | 'medium' | 'large'" default="'large'">
+  Padding around accordion headers
+</ParamField>
+
+## Accordion.Item
+
+<ParamField path="value" type="string" required>
+  Unique identifier for the accordion item
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable this specific accordion item
+</ParamField>
+
+## Accordion.Header
+
+<ParamField path="asChild" type="boolean" default="false">
+  Merge props with child element instead of rendering a wrapper
+</ParamField>
+
+<ParamField path="onClick" type="MouseEventHandler<HTMLDivElement>">
+  Click handler for the header
+</ParamField>
+
+## Accordion.Content
+
+<ParamField path="divider" type="boolean" default="false">
+  Show a divider line between header and content
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'small' | 'medium' | 'large'" default="'large'">
+  Padding around the content area
+</ParamField>
+
+<ParamField path="onClick" type="MouseEventHandler<HTMLDivElement>">
+  Click handler for the content area
+</ParamField>
+
+## Accordion.Slot
+
+<ParamField path="name" type="'action'">
+  Named slot for positioning custom content
+</ParamField>
+
+## Examples
+
+### Controlled Accordion
+
+```tsx
+import { Accordion } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledAccordion() {
+  const [value, setValue] = useState(['item-1']);
+
+  return (
+    <Accordion.Root value={value} onValueChange={setValue}>
+      <Accordion.Item value="item-1">
+        <Accordion.Header>First Item</Accordion.Header>
+        <Accordion.Content>First content</Accordion.Content>
+      </Accordion.Item>
+      <Accordion.Item value="item-2">
+        <Accordion.Header>Second Item</Accordion.Header>
+        <Accordion.Content>Second content</Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
+```
+
+### With Custom Action Slot
+
+```tsx
+import { Accordion, Button } from '@frontify/fondue';
+
+function AccordionWithAction() {
+  return (
+    <Accordion.Root>
+      <Accordion.Item value="item-1">
+        <Accordion.Header>
+          Section Title
+          <Accordion.Slot name="action">
+            <Button size="small">Action</Button>
+          </Accordion.Slot>
+        </Accordion.Header>
+        <Accordion.Content divider>
+          Content with divider
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
+```
+
+### Compact Padding
+
+```tsx
+import { Accordion } from '@frontify/fondue';
+
+function CompactAccordion() {
+  return (
+    <Accordion.Root padding="small">
+      <Accordion.Item value="compact">
+        <Accordion.Header>Compact Header</Accordion.Header>
+        <Accordion.Content padding="small">
+          Compact content
+        </Accordion.Content>
+      </Accordion.Item>
+    </Accordion.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Keyboard navigation with Arrow keys, Home, and End
+- Focus management and visual indicators
+- ARIA attributes for screen readers
+- Supports disabled state
+
+<Note>
+  The Accordion component allows multiple items to be expanded simultaneously. Each item's state is independent.
+</Note>

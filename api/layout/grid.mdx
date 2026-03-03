@@ -1,0 +1,268 @@
+---
+title: Grid
+description: A CSS Grid-based layout component for creating two-dimensional layouts with rows and columns.
+---
+
+The `Grid` component provides a powerful grid-based layout system with props for controlling columns, rows, flow, alignment, and spacing between children.
+
+## Import
+
+```typescript
+import { Grid } from '@frontify/fondue';
+```
+
+## Usage
+
+<CodeGroup>
+
+```tsx Basic Example
+import { Grid, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Grid columns="repeat(3, 1fr)" gap={4}>
+      <Box>Item 1</Box>
+      <Box>Item 2</Box>
+      <Box>Item 3</Box>
+      <Box>Item 4</Box>
+      <Box>Item 5</Box>
+      <Box>Item 6</Box>
+    </Grid>
+  );
+}
+```
+
+```tsx Fixed Columns
+import { Grid, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Grid columns={3} gap={4}>
+      <Box>Item 1</Box>
+      <Box>Item 2</Box>
+      <Box>Item 3</Box>
+      <Box>Item 4</Box>
+    </Grid>
+  );
+}
+```
+
+```tsx Responsive Grid
+import { Grid, Box } from '@frontify/fondue';
+
+function Example() {
+  return (
+    <Grid 
+      columns={{
+        base: 'repeat(1, 1fr)',
+        xs: 'repeat(2, 1fr)',
+        sm: 'repeat(3, 1fr)',
+        md: 'repeat(4, 1fr)',
+        lg: 'repeat(6, 1fr)'
+      }}
+      gap={4}
+    >
+      <Box>Item 1</Box>
+      <Box>Item 2</Box>
+      <Box>Item 3</Box>
+      <Box>Item 4</Box>
+      <Box>Item 5</Box>
+      <Box>Item 6</Box>
+    </Grid>
+  );
+}
+```
+
+</CodeGroup>
+
+## Props
+
+### Component Props
+
+<ParamField path="as" type="'div' | 'span'" default="'div'">
+  The element to render the Grid component as.
+</ParamField>
+
+<ParamField path="display" type="'none' | 'grid' | 'inline-grid'" default="'grid'">
+  The display property.
+</ParamField>
+
+<ParamField path="columns" type="Responsive<string | number>">
+  The grid-template-columns property. Accepts a number for simple grids or a CSS grid template string for complex layouts.
+  
+  Examples:
+  - `3` - Creates 3 equal columns
+  - `"repeat(3, 1fr)"` - Creates 3 equal flexible columns
+  - `"200px 1fr 200px"` - Creates fixed-flexible-fixed layout
+</ParamField>
+
+<ParamField path="rows" type="Responsive<string | number>">
+  The grid-template-rows property. Accepts a number or a CSS grid template string.
+</ParamField>
+
+<ParamField path="flow" type="Responsive<'row' | 'column' | 'dense' | 'row-dense' | 'column-dense'>">
+  The grid-auto-flow property. Controls how auto-placed items flow in the grid.
+</ParamField>
+
+<ParamField path="align" type="Responsive<'start' | 'center' | 'end' | 'baseline' | 'stretch'>">
+  The alignment of children within their grid cells (align-items).
+</ParamField>
+
+<ParamField path="justify" type="Responsive<'start' | 'center' | 'end' | 'between'>">
+  The justification of children within their grid cells (justify-items).
+</ParamField>
+
+<ParamField path="gap" type="Responsive<SizeValue>">
+  The gap between grid cells on both axes. Accepts token values (0-64) or CSS strings.
+</ParamField>
+
+<ParamField path="gapX" type="Responsive<SizeValue>">
+  The horizontal gap between grid columns (column-gap).
+</ParamField>
+
+<ParamField path="gapY" type="Responsive<SizeValue>">
+  The vertical gap between grid rows (row-gap).
+</ParamField>
+
+<ParamField path="children" type="ReactNode">
+  The content to render inside the Grid container.
+</ParamField>
+
+<ParamField path="data-test-id" type="string" default="'fondue-grid'">
+  Test identifier for the component.
+</ParamField>
+
+### Layout Props
+
+The Grid component extends all `LayoutComponentProps` for spacing, sizing, overflow, and positioning. See the [Box component](/api/layout/box#props) for the full list of layout props.
+
+### Accessibility Props
+
+<ParamField path="role" type="string">
+  ARIA role attribute.
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label for the component.
+</ParamField>
+
+<ParamField path="aria-hidden" type="boolean">
+  Whether the component should be hidden from assistive technologies.
+</ParamField>
+
+<ParamField path="aria-describedby" type="string">
+  ID of element that describes this component.
+</ParamField>
+
+<ParamField path="aria-labelledby" type="string">
+  ID of element that labels this component.
+</ParamField>
+
+<ParamField path="aria-expanded" type="boolean">
+  Whether the component is expanded.
+</ParamField>
+
+<ParamField path="aria-haspopup" type="boolean | 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog'>">
+  Indicates the component has a popup.
+</ParamField>
+
+## Types
+
+### SizeValue
+
+Accepts spacing tokens, CSS values, or sizing keywords:
+
+```typescript
+type SizeValue = 
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 56 | 64
+  | string 
+  | number
+  | 'auto' 
+  | 'fit-content' 
+  | 'intrinsic' 
+  | 'max-content' 
+  | 'min-content';
+```
+
+### Responsive\<T\>
+
+Makes any value responsive across breakpoints:
+
+```typescript
+type Responsive<T> = T | {
+  base?: T;
+  xs?: T;
+  sm?: T;
+  md?: T;
+  lg?: T;
+  xl?: T;
+  '2xl'?: T;
+};
+```
+
+## Examples
+
+### Photo Gallery
+
+```tsx
+<Grid columns="repeat(auto-fill, minmax(200px, 1fr))" gap={4}>
+  <img src="photo1.jpg" alt="Photo 1" />
+  <img src="photo2.jpg" alt="Photo 2" />
+  <img src="photo3.jpg" alt="Photo 3" />
+  <img src="photo4.jpg" alt="Photo 4" />
+</Grid>
+```
+
+### Dashboard Layout
+
+```tsx
+<Grid 
+  columns="repeat(12, 1fr)" 
+  rows="repeat(3, 200px)"
+  gap={4}
+>
+  <Box style={{ gridColumn: 'span 8', gridRow: 'span 2' }}>
+    Main content
+  </Box>
+  <Box style={{ gridColumn: 'span 4', gridRow: 'span 2' }}>
+    Sidebar
+  </Box>
+  <Box style={{ gridColumn: 'span 12' }}>
+    Footer
+  </Box>
+</Grid>
+```
+
+### Card Grid with Different Sizes
+
+```tsx
+<Grid columns="repeat(4, 1fr)" gap={4}>
+  <Box style={{ gridColumn: 'span 2' }}>Wide Card</Box>
+  <Box>Regular Card</Box>
+  <Box>Regular Card</Box>
+  <Box>Regular Card</Box>
+  <Box style={{ gridColumn: 'span 2' }}>Wide Card</Box>
+  <Box>Regular Card</Box>
+</Grid>
+```
+
+### Responsive Breakpoints
+
+```tsx
+<Grid 
+  columns={{
+    base: 'repeat(1, 1fr)',  // Mobile: 1 column
+    xs: 'repeat(2, 1fr)',     // Extra small: 2 columns
+    sm: 'repeat(3, 1fr)',     // Small: 3 columns
+    md: 'repeat(4, 1fr)',     // Medium: 4 columns
+    '2xl': 'repeat(6, 1fr)'   // 2XL: 6 columns
+  }}
+  gap={4}
+>
+  {items.map(item => <Box key={item.id}>{item.name}</Box>)}
+</Grid>
+```
+
+<Note>
+  The Grid component is ideal for two-dimensional layouts. For one-dimensional layouts (single row or column), consider using the [Flex component](/api/layout/flex).
+</Note>

@@ -1,0 +1,311 @@
+---
+title: Notice
+description: Alert and notification messages with variants for different contexts
+---
+
+The Notice component displays important messages, alerts, and notifications with various severity levels.
+
+## Import
+
+```tsx
+import { Notice } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Notice } from '@frontify/fondue';
+
+function MyNotice() {
+  return (
+    <Notice>
+      This is an informational message
+    </Notice>
+  );
+}
+```
+
+## Props
+
+<ParamField path="variant" type="'default' | 'highlight' | 'positive' | 'danger' | 'warning'" default="'default'">
+  Visual style variant indicating message type
+</ParamField>
+
+<ParamField path="emphasis" type="'default' | 'strong' | 'weak'" default="'default'">
+  Visual emphasis level
+</ParamField>
+
+<ParamField path="size" type="'medium' | 'large'" default="'medium'">
+  Size of the notice
+</ParamField>
+
+<ParamField path="icon" type="ReactNode">
+  Leading icon element
+</ParamField>
+
+<ParamField path="action" type="ReactNode">
+  Action element (typically a button)
+</ParamField>
+
+<ParamField path="onDismiss" type="(event?: MouseEvent<HTMLButtonElement>) => void">
+  Callback when dismiss button is clicked (shows dismiss button when provided)
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Custom aria-label for the dismiss button
+</ParamField>
+
+## Examples
+
+### Variants
+
+```tsx
+import { Notice } from '@frontify/fondue';
+
+function NoticeVariants() {
+  return (
+    <div>
+      <Notice variant="default">
+        Default information message
+      </Notice>
+      <Notice variant="highlight">
+        Highlighted information
+      </Notice>
+      <Notice variant="positive">
+        Success! Operation completed
+      </Notice>
+      <Notice variant="warning">
+        Warning: Please review your changes
+      </Notice>
+      <Notice variant="danger">
+        Error: Something went wrong
+      </Notice>
+    </div>
+  );
+}
+```
+
+### With Icons
+
+```tsx
+import { Notice } from '@frontify/fondue';
+import { 
+  IconCheckCircle, 
+  IconExclamationMarkTriangle,
+  IconInformationCircle 
+} from '@frontify/fondue-icons';
+
+function NoticeWithIcons() {
+  return (
+    <div>
+      <Notice 
+        variant="positive" 
+        icon={<IconCheckCircle size={20} />}
+      >
+        File uploaded successfully
+      </Notice>
+      
+      <Notice 
+        variant="warning" 
+        icon={<IconExclamationMarkTriangle size={20} />}
+      >
+        Your session will expire soon
+      </Notice>
+      
+      <Notice 
+        variant="default" 
+        icon={<IconInformationCircle size={20} />}
+      >
+        This feature is in beta
+      </Notice>
+    </div>
+  );
+}
+```
+
+### With Actions
+
+```tsx
+import { Notice, Button } from '@frontify/fondue';
+
+function NoticeWithAction() {
+  return (
+    <Notice
+      variant="highlight"
+      action={
+        <Button size="small" emphasis="weak">
+          Learn More
+        </Button>
+      }
+    >
+      New features available!
+    </Notice>
+  );
+}
+```
+
+### Dismissible Notice
+
+```tsx
+import { Notice } from '@frontify/fondue';
+import { useState } from 'react';
+
+function DismissibleNotice() {
+  const [visible, setVisible] = useState(true);
+
+  if (!visible) return null;
+
+  return (
+    <Notice
+      variant="positive"
+      onDismiss={() => setVisible(false)}
+    >
+      Settings saved successfully
+    </Notice>
+  );
+}
+```
+
+### Complete Notice
+
+```tsx
+import { Notice, Button } from '@frontify/fondue';
+import { IconExclamationMarkTriangle } from '@frontify/fondue-icons';
+import { useState } from 'react';
+
+function CompleteNotice() {
+  const [visible, setVisible] = useState(true);
+
+  if (!visible) return null;
+
+  return (
+    <Notice
+      variant="warning"
+      size="large"
+      icon={<IconExclamationMarkTriangle size={20} />}
+      action={
+        <Button size="small" variant="warning">
+          Upgrade Now
+        </Button>
+      }
+      onDismiss={() => setVisible(false)}
+    >
+      Your trial expires in 3 days. Upgrade to continue using premium features.
+    </Notice>
+  );
+}
+```
+
+### Size Variants
+
+```tsx
+import { Notice } from '@frontify/fondue';
+
+function NoticeSizes() {
+  return (
+    <div>
+      <Notice size="medium">
+        Medium notice message
+      </Notice>
+      <Notice size="large">
+        Large notice message
+      </Notice>
+    </div>
+  );
+}
+```
+
+### Emphasis Levels
+
+```tsx
+import { Notice } from '@frontify/fondue';
+
+function NoticeEmphasis() {
+  return (
+    <div>
+      <Notice emphasis="weak">
+        Weak emphasis
+      </Notice>
+      <Notice emphasis="default">
+        Default emphasis
+      </Notice>
+      <Notice emphasis="strong">
+        Strong emphasis
+      </Notice>
+    </div>
+  );
+}
+```
+
+### Notification System
+
+```tsx
+import { Notice, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+type Notification = {
+  id: number;
+  message: string;
+  variant: 'default' | 'positive' | 'warning' | 'danger';
+};
+
+function NotificationSystem() {
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  const addNotification = (message: string, variant: Notification['variant']) => {
+    const id = Date.now();
+    setNotifications(prev => [...prev, { id, message, variant }]);
+    
+    // Auto-dismiss after 5 seconds
+    setTimeout(() => {
+      setNotifications(prev => prev.filter(n => n.id !== id));
+    }, 5000);
+  };
+
+  return (
+    <div>
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <Button onPress={() => addNotification('Success!', 'positive')}>
+          Success
+        </Button>
+        <Button onPress={() => addNotification('Warning!', 'warning')}>
+          Warning
+        </Button>
+        <Button onPress={() => addNotification('Error!', 'danger')}>
+          Error
+        </Button>
+      </div>
+      
+      <div style={{ position: 'fixed', top: '20px', right: '20px', zIndex: 1000 }}>
+        {notifications.map(notif => (
+          <Notice
+            key={notif.id}
+            variant={notif.variant}
+            onDismiss={() => {
+              setNotifications(prev => prev.filter(n => n.id !== notif.id));
+            }}
+          >
+            {notif.message}
+          </Notice>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- ARIA role="status" for announcements
+- aria-live="polite" for screen readers
+- Dismiss button has descriptive label
+- Icons are decorative (message text is primary)
+- Keyboard accessible dismiss button
+
+<Note>
+  Notice uses `role="status"` and `aria-live="polite"` to announce messages to screen readers without interrupting the user.
+</Note>
+
+<Tip>
+  Combine variant, icon, and action props to create rich, contextual notifications that guide user actions.
+</Tip>

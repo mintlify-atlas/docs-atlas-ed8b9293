@@ -1,0 +1,274 @@
+---
+title: LinearGauge
+description: Display progress or distribution with a horizontal gauge component
+---
+
+# LinearGauge
+
+The LinearGauge component represents progress or distribution with a horizontal gauge. It's perfect for showing percentages, parts of a whole, or comparative metrics in a compact, easy-to-read format.
+
+## Import
+
+```tsx
+import { LinearGauge } from '@frontify/fondue-charts';
+import '@frontify/fondue-charts/styles';
+```
+
+## Basic Usage
+
+<CodeGroup>
+```tsx Basic Gauge
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const sections = [
+  { name: 'Completed', label: '45%', percentage: 45 },
+  { name: 'In Progress', label: '30%', percentage: 30 },
+  { name: 'Pending', label: '25%', percentage: 25 },
+];
+
+function Example() {
+  return <LinearGauge sections={sections} />;
+}
+```
+
+```tsx With Total
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const sections = [
+  { name: 'Used', label: '756 GB', percentage: 75.6 },
+  { name: 'Available', label: '244 GB', percentage: 24.4 },
+];
+
+function Example() {
+  return (
+    <LinearGauge
+      sections={sections}
+      totalLabel="Total Storage"
+      totalValue="1 TB"
+    />
+  );
+}
+```
+
+```tsx Resource Usage
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const sections = [
+  { name: 'CPU', label: '45%', percentage: 45 },
+  { name: 'Memory', label: '32%', percentage: 32 },
+  { name: 'Storage', label: '23%', percentage: 23 },
+];
+
+function Example() {
+  return (
+    <LinearGauge
+      sections={sections}
+      totalLabel="System Load"
+      totalValue="100%"
+    />
+  );
+}
+```
+</CodeGroup>
+
+## Props
+
+<ParamField path="sections" type="LinearGaugeSection[]" required>
+  An array of sections to be displayed in the gauge. Each section represents a portion of the total.
+  
+  ```tsx
+  type LinearGaugeSection = {
+    name: string;
+    label: string;
+    percentage: number;
+  };
+  ```
+  
+  The `percentage` values should add up to 100 for the gauge to fill completely.
+</ParamField>
+
+<ParamField path="totalLabel" type="string">
+  Optional label for the total value, displayed in the tooltip.
+  
+  When provided, `totalValue` must also be provided.
+</ParamField>
+
+<ParamField path="totalValue" type="string">
+  Optional display value for the total, shown in the tooltip.
+  
+  When provided, `totalLabel` must also be provided.
+</ParamField>
+
+## Visual Design
+
+The LinearGauge component features:
+
+- **Automatic coloring**: Each section receives a distinct color from the chart color palette
+- **Legend**: Displays all section names with their corresponding colors
+- **Interactive tooltip**: Shows detailed information on hover
+- **Rounded corners**: Modern, polished appearance
+- **Responsive width**: Adapts to container size
+
+## Advanced Usage
+
+### Disk Usage Example
+
+```tsx
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const diskSections = [
+  { name: 'Applications', label: '256 GB', percentage: 25.6 },
+  { name: 'Documents', label: '180 GB', percentage: 18.0 },
+  { name: 'Photos', label: '420 GB', percentage: 42.0 },
+  { name: 'Videos', label: '100 GB', percentage: 10.0 },
+  { name: 'Other', label: '44 GB', percentage: 4.4 },
+];
+
+function DiskUsage() {
+  return (
+    <div className="w-full max-w-2xl">
+      <LinearGauge
+        sections={diskSections}
+        totalLabel="Total Disk Space"
+        totalValue="1 TB"
+      />
+    </div>
+  );
+}
+```
+
+### Budget Distribution
+
+```tsx
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const budgetSections = [
+  { name: 'Marketing', label: '$45,000', percentage: 45 },
+  { name: 'Development', label: '$30,000', percentage: 30 },
+  { name: 'Operations', label: '$15,000', percentage: 15 },
+  { name: 'Other', label: '$10,000', percentage: 10 },
+];
+
+function BudgetDistribution() {
+  return (
+    <LinearGauge
+      sections={budgetSections}
+      totalLabel="Total Budget"
+      totalValue="$100,000"
+    />
+  );
+}
+```
+
+### Task Completion Status
+
+```tsx
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const taskSections = [
+  { name: 'Completed', label: '24 tasks', percentage: 60 },
+  { name: 'In Progress', label: '10 tasks', percentage: 25 },
+  { name: 'To Do', label: '6 tasks', percentage: 15 },
+];
+
+function TaskStatus() {
+  return (
+    <LinearGauge
+      sections={taskSections}
+      totalLabel="Total Tasks"
+      totalValue="40 tasks"
+    />
+  );
+}
+```
+
+<Note>
+  The LinearGauge component automatically displays a legend above the gauge showing all section names with their corresponding colors.
+</Note>
+
+### Partial Fill
+
+```tsx
+import { LinearGauge } from '@frontify/fondue-charts';
+
+// Percentages don't add up to 100 - gauge will be partially filled
+const sections = [
+  { name: 'Progress', label: '65%', percentage: 65 },
+];
+
+function ProgressBar() {
+  return (
+    <LinearGauge
+      sections={sections}
+      totalLabel="Completion"
+      totalValue="100%"
+    />
+  );
+}
+```
+
+<Tip>
+  You can use the LinearGauge as a progress bar by providing a single section with a percentage less than 100. The remaining space will show as empty.
+</Tip>
+
+### Multiple Categories
+
+```tsx
+import { LinearGauge } from '@frontify/fondue-charts';
+
+const trafficSources = [
+  { name: 'Organic Search', label: '12,450 visits', percentage: 42 },
+  { name: 'Direct', label: '7,320 visits', percentage: 25 },
+  { name: 'Social Media', label: '5,490 visits', percentage: 19 },
+  { name: 'Referral', label: '2,928 visits', percentage: 10 },
+  { name: 'Email', label: '1,176 visits', percentage: 4 },
+];
+
+function TrafficSources() {
+  return (
+    <LinearGauge
+      sections={trafficSources}
+      totalLabel="Total Visits"
+      totalValue="29,364"
+    />
+  );
+}
+```
+
+## Interactive Tooltip
+
+The LinearGauge includes an interactive tooltip that displays:
+
+- **Total information** (if provided): Shows `totalLabel` and `totalValue`
+- **Section details**: Lists each section with its color, name, and label
+- **Hover tracking**: Follows the mouse cursor for easy reading
+
+## Examples
+
+### Responsive Container
+
+```tsx
+<div style={{ width: '100%', maxWidth: '600px' }}>
+  <LinearGauge
+    sections={sections}
+    totalLabel="Total"
+    totalValue="100%"
+  />
+</div>
+```
+
+### Without Total
+
+```tsx
+<LinearGauge sections={sections} />
+```
+
+### Single Section
+
+```tsx
+<LinearGauge
+  sections={[
+    { name: 'Completion', label: '75%', percentage: 75 }
+  ]}
+/>
+```

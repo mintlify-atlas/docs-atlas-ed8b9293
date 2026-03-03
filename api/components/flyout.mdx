@@ -1,0 +1,273 @@
+---
+title: Flyout
+description: Popover panel for displaying additional content and actions
+---
+
+The Flyout component displays contextual content in a floating panel, ideal for forms, filters, and supplementary information.
+
+## Import
+
+```tsx
+import { Flyout } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Flyout, Button } from '@frontify/fondue';
+
+function MyFlyout() {
+  return (
+    <Flyout.Root>
+      <Flyout.Trigger>
+        <Button>Open Flyout</Button>
+      </Flyout.Trigger>
+      <Flyout.Content>
+        <Flyout.Header showCloseButton>
+          Flyout Title
+        </Flyout.Header>
+        <Flyout.Body>
+          Flyout content goes here
+        </Flyout.Body>
+      </Flyout.Content>
+    </Flyout.Root>
+  );
+}
+```
+
+## Compound Components
+
+- `Flyout.Root` - Container managing flyout state
+- `Flyout.Trigger` - Element that opens the flyout
+- `Flyout.Content` - Main flyout panel
+- `Flyout.Header` - Header section
+- `Flyout.Body` - Main content area
+- `Flyout.Footer` - Footer section for actions
+
+## Flyout.Root
+
+<ParamField path="modal" type="boolean" default="false">
+  Whether to disable interaction outside flyout
+</ParamField>
+
+<ParamField path="open" type="boolean">
+  Controlled open state
+</ParamField>
+
+<ParamField path="onOpenChange" type="(open: boolean) => void">
+  Callback when open state changes
+</ParamField>
+
+## Flyout.Trigger
+
+<ParamField path="asChild" type="boolean" default="true">
+  Merge props with child element
+</ParamField>
+
+## Flyout.Content
+
+<ParamField path="shadow" type="'none' | 'medium' | 'large'" default="'medium'">
+  Drop shadow intensity
+</ParamField>
+
+<ParamField path="rounded" type="'none' | 'medium' | 'large'" default="'medium'">
+  Corner radius size
+</ParamField>
+
+<ParamField path="side" type="'top' | 'right' | 'bottom' | 'left'" default="'bottom'">
+  Preferred side of trigger
+</ParamField>
+
+<ParamField path="align" type="'start' | 'center' | 'end'" default="'start'">
+  Alignment relative to trigger
+</ParamField>
+
+<ParamField path="padding" type="'none' | 'tight' | 'compact' | 'comfortable' | 'spacious'" default="'compact'">
+  Internal padding
+</ParamField>
+
+<ParamField path="width" type="string" default="'fit-content'">
+  Fixed width of flyout
+</ParamField>
+
+<ParamField path="maxWidth" type="string" default="'360px'">
+  Maximum width
+</ParamField>
+
+<ParamField path="triggerOffset" type="'compact' | 'comfortable' | 'spacious'" default="'compact'">
+  Distance from trigger
+</ParamField>
+
+<ParamField path="viewportCollisionPadding" type="'compact' | 'spacious'" default="'compact'">
+  Minimum distance from viewport edge
+</ParamField>
+
+<ParamField path="onEscapeKeyDown" type="(event: KeyboardEvent) => void">
+  Handler for Escape key
+</ParamField>
+
+## Flyout.Header
+
+<ParamField path="showCloseButton" type="boolean" default="false">
+  Show close button in header
+</ParamField>
+
+## Flyout.Body
+
+<ParamField path="scrollable" type="boolean" default="false">
+  Enable scrolling for overflow content
+</ParamField>
+
+## Examples
+
+### Complete Flyout
+
+```tsx
+import { Flyout, Button, TextInput } from '@frontify/fondue';
+
+function CompleteFlyout() {
+  return (
+    <Flyout.Root>
+      <Flyout.Trigger>
+        <Button>Settings</Button>
+      </Flyout.Trigger>
+      <Flyout.Content>
+        <Flyout.Header showCloseButton>
+          Settings
+        </Flyout.Header>
+        <Flyout.Body>
+          <TextInput placeholder="Enter value" />
+        </Flyout.Body>
+        <Flyout.Footer>
+          <Button variant="positive">Save</Button>
+        </Flyout.Footer>
+      </Flyout.Content>
+    </Flyout.Root>
+  );
+}
+```
+
+### Scrollable Content
+
+```tsx
+import { Flyout, Button } from '@frontify/fondue';
+
+function ScrollableFlyout() {
+  return (
+    <Flyout.Root>
+      <Flyout.Trigger>
+        <Button>View List</Button>
+      </Flyout.Trigger>
+      <Flyout.Content maxWidth="300px">
+        <Flyout.Header>Long List</Flyout.Header>
+        <Flyout.Body scrollable>
+          {Array.from({ length: 50 }, (_, i) => (
+            <div key={i}>Item {i + 1}</div>
+          ))}
+        </Flyout.Body>
+      </Flyout.Content>
+    </Flyout.Root>
+  );
+}
+```
+
+### Custom Width
+
+```tsx
+import { Flyout, Button } from '@frontify/fondue';
+
+function WideFlyout() {
+  return (
+    <Flyout.Root>
+      <Flyout.Trigger>
+        <Button>Open Wide</Button>
+      </Flyout.Trigger>
+      <Flyout.Content width="600px" maxWidth="800px">
+        <Flyout.Header showCloseButton>
+          Wide Flyout
+        </Flyout.Header>
+        <Flyout.Body>
+          Wide content area
+        </Flyout.Body>
+      </Flyout.Content>
+    </Flyout.Root>
+  );
+}
+```
+
+### Positioning
+
+```tsx
+import { Flyout, Button } from '@frontify/fondue';
+
+function PositionedFlyout() {
+  return (
+    <Flyout.Root>
+      <Flyout.Trigger>
+        <Button>Open Right</Button>
+      </Flyout.Trigger>
+      <Flyout.Content side="right" align="center">
+        <Flyout.Body>
+          Opens to the right
+        </Flyout.Body>
+      </Flyout.Content>
+    </Flyout.Root>
+  );
+}
+```
+
+### Controlled Flyout
+
+```tsx
+import { Flyout, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ControlledFlyout() {
+  const [open, setOpen] = useState(false);
+
+  const handleSave = () => {
+    // Save logic
+    setOpen(false);
+  };
+
+  return (
+    <Flyout.Root open={open} onOpenChange={setOpen}>
+      <Flyout.Trigger>
+        <Button>Edit</Button>
+      </Flyout.Trigger>
+      <Flyout.Content>
+        <Flyout.Header showCloseButton>
+          Edit Item
+        </Flyout.Header>
+        <Flyout.Body>
+          Form fields here
+        </Flyout.Body>
+        <Flyout.Footer>
+          <Button emphasis="weak" onPress={() => setOpen(false)}>
+            Cancel
+          </Button>
+          <Button variant="positive" onPress={handleSave}>
+            Save
+          </Button>
+        </Flyout.Footer>
+      </Flyout.Content>
+    </Flyout.Root>
+  );
+}
+```
+
+## Accessibility
+
+- Focus trap within flyout
+- Escape key to close
+- Return focus to trigger on close
+- ARIA attributes for popover
+- Keyboard accessible close button
+
+<Note>
+  Unlike Dialog, Flyout is positioned relative to its trigger and can be non-modal for contextual content.
+</Note>
+
+<Tip>
+  Use `scrollable` on Flyout.Body for long content lists to maintain a consistent height.
+</Tip>

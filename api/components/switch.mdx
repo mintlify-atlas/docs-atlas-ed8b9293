@@ -1,0 +1,357 @@
+---
+title: Switch
+description: Toggle control for binary on/off states with smooth animations
+---
+
+The Switch component provides a toggle control for binary states, commonly used for settings and preferences.
+
+## Import
+
+```tsx
+import { Switch } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Switch } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MySwitch() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <Switch
+      value={enabled}
+      onChange={setEnabled}
+      aria-label="Enable notifications"
+    />
+  );
+}
+```
+
+## Props
+
+<ParamField path="value" type="boolean" default="false">
+  Controlled checked state
+</ParamField>
+
+<ParamField path="defaultValue" type="boolean" default="false">
+  Default checked state for uncontrolled usage
+</ParamField>
+
+<ParamField path="onChange" type="(checked: boolean) => void">
+  Callback when switch is toggled
+</ParamField>
+
+<ParamField path="size" type="'small' | 'medium' | 'large'" default="'medium'">
+  Size of the switch
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the switch
+</ParamField>
+
+<ParamField path="required" type="boolean" default="false">
+  Mark as required in forms
+</ParamField>
+
+<ParamField path="id" type="string">
+  HTML id attribute
+</ParamField>
+
+<ParamField path="name" type="string">
+  Form name attribute
+</ParamField>
+
+<ParamField path="onBlur" type="(event: FormEvent<HTMLButtonElement>) => void">
+  Blur event handler
+</ParamField>
+
+<ParamField path="onFocus" type="(event: FormEvent<HTMLButtonElement>) => void">
+  Focus event handler
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Accessible label (required if no visible label)
+</ParamField>
+
+## Examples
+
+### With Label
+
+```tsx
+import { Switch, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SwitchWithLabel() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <Switch
+        id="notifications"
+        value={enabled}
+        onChange={setEnabled}
+      />
+      <Label htmlFor="notifications">
+        Enable notifications
+      </Label>
+    </div>
+  );
+}
+```
+
+### Sizes
+
+```tsx
+import { Switch } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SwitchSizes() {
+  const [small, setSmall] = useState(false);
+  const [medium, setMedium] = useState(false);
+  const [large, setLarge] = useState(false);
+
+  return (
+    <div>
+      <Switch
+        size="small"
+        value={small}
+        onChange={setSmall}
+        aria-label="Small switch"
+      />
+      <Switch
+        size="medium"
+        value={medium}
+        onChange={setMedium}
+        aria-label="Medium switch"
+      />
+      <Switch
+        size="large"
+        value={large}
+        onChange={setLarge}
+        aria-label="Large switch"
+      />
+    </div>
+  );
+}
+```
+
+### Settings Panel
+
+```tsx
+import { Switch, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SettingsPanel() {
+  const [settings, setSettings] = useState({
+    notifications: true,
+    darkMode: false,
+    autoSave: true,
+  });
+
+  const updateSetting = (key: string, value: boolean) => {
+    setSettings(prev => ({ ...prev, [key]: value }));
+  };
+
+  return (
+    <div>
+      <h3>Settings</h3>
+      
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0' }}>
+        <Label htmlFor="notif">Notifications</Label>
+        <Switch
+          id="notif"
+          value={settings.notifications}
+          onChange={(val) => updateSetting('notifications', val)}
+        />
+      </div>
+      
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0' }}>
+        <Label htmlFor="dark">Dark Mode</Label>
+        <Switch
+          id="dark"
+          value={settings.darkMode}
+          onChange={(val) => updateSetting('darkMode', val)}
+        />
+      </div>
+      
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0' }}>
+        <Label htmlFor="save">Auto Save</Label>
+        <Switch
+          id="save"
+          value={settings.autoSave}
+          onChange={(val) => updateSetting('autoSave', val)}
+        />
+      </div>
+    </div>
+  );
+}
+```
+
+### Disabled State
+
+```tsx
+import { Switch, Label } from '@frontify/fondue';
+
+function DisabledSwitch() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <Switch
+        id="disabled-off"
+        value={false}
+        disabled
+      />
+      <Label htmlFor="disabled-off">Disabled (Off)</Label>
+      
+      <Switch
+        id="disabled-on"
+        value={true}
+        disabled
+      />
+      <Label htmlFor="disabled-on">Disabled (On)</Label>
+    </div>
+  );
+}
+```
+
+### With Description
+
+```tsx
+import { Switch, Label } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SwitchWithDescription() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <Switch
+          id="marketing"
+          value={enabled}
+          onChange={setEnabled}
+        />
+        <Label htmlFor="marketing">
+          Marketing emails
+        </Label>
+      </div>
+      <p style={{ marginLeft: '52px', color: '#666', fontSize: '14px' }}>
+        Receive emails about new products and features
+      </p>
+    </div>
+  );
+}
+```
+
+### Form Integration
+
+```tsx
+import { Switch, Label, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function FormWithSwitch() {
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [subscribe, setSubscribe] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!acceptTerms) {
+      alert('Please accept the terms');
+      return;
+    }
+    console.log({ acceptTerms, subscribe });
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div style={{ marginBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <Switch
+            id="terms"
+            value={acceptTerms}
+            onChange={setAcceptTerms}
+            required
+          />
+          <Label htmlFor="terms" required>
+            I accept the terms and conditions
+          </Label>
+        </div>
+      </div>
+      
+      <div style={{ marginBottom: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <Switch
+            id="newsletter"
+            value={subscribe}
+            onChange={setSubscribe}
+          />
+          <Label htmlFor="newsletter">
+            Subscribe to newsletter
+          </Label>
+        </div>
+      </div>
+      
+      <Button type="submit">Submit</Button>
+    </form>
+  );
+}
+```
+
+### Uncontrolled Switch
+
+```tsx
+import { Switch } from '@frontify/fondue';
+
+function UncontrolledSwitch() {
+  return (
+    <Switch
+      defaultValue={true}
+      aria-label="Uncontrolled switch"
+    />
+  );
+}
+```
+
+### With State Indicator
+
+```tsx
+import { Switch } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SwitchWithIndicator() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <Switch
+        value={enabled}
+        onChange={setEnabled}
+        aria-label="Feature toggle"
+      />
+      <span style={{ color: enabled ? '#10b981' : '#6b7280' }}>
+        {enabled ? 'Enabled' : 'Disabled'}
+      </span>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- ARIA switch role
+- Keyboard accessible (Space to toggle)
+- Clear focus indicators
+- State announced to screen readers
+- Required attribute support
+- Disabled state
+- Label associations
+
+<Note>
+  Unlike Checkbox, Switch represents an immediate action (like turning on a light) rather than a form value that needs submission.
+</Note>
+
+<Tip>
+  Always provide either a visible Label or an aria-label for accessibility. The label should describe what the switch controls.
+</Tip>

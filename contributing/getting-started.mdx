@@ -1,0 +1,176 @@
+---
+title: Getting Started
+description: Set up your local development environment for contributing to Fondue
+---
+
+## Overview
+
+Fondue is a monorepo built with pnpm that includes multiple packages for components, icons, charts, and more. This guide will walk you through setting up your local development environment.
+
+<Note>
+Fondue uses `pnpm` as its package manager. If you don't have it installed, refer to the [pnpm installation guide](https://pnpm.io/installation).
+</Note>
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js**: Version 24 or higher (as specified in package.json)
+- **pnpm**: Version 10.28.1 or higher
+- **Git**: For cloning the repository
+
+## Quick Start
+
+<Steps>
+  <Step title="Clone the repository">
+    Clone the Fondue Git repository to your local machine:
+
+    ```bash
+    git clone git@github.com:Frontify/fondue.git
+    cd fondue
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all dependencies using pnpm:
+
+    ```bash
+    pnpm i
+    ```
+
+    This will install dependencies for all packages in the monorepo.
+  </Step>
+
+  <Step title="Build packages">
+    Build all packages before starting Storybook:
+
+    ```bash
+    pnpm build
+    ```
+
+    This command builds packages in the correct order: charts, icons, components, rte, and fondue.
+  </Step>
+
+  <Step title="Start Storybook">
+    Launch the development server:
+
+    ```bash
+    pnpm storybook
+    ```
+
+    The main Storybook instance will be available at [http://localhost:6010](http://localhost:6010).
+  </Step>
+</Steps>
+
+## Development Environment
+
+### Storybook Instances
+
+When you run `pnpm storybook`, multiple Storybook instances start up, one for each package:
+
+| Package | Port |
+|---------|------|
+| Main (storybook-docs) | 6010 |
+| @frontify/fondue-tokens | 6005 |
+| @frontify/fondue-components | 6006 |
+| @frontify/fondue-icons | 6007 |
+| @frontify/fondue-charts | 6008 |
+| @frontify/fondue | 6009 |
+| @frontify/fondue-rte | 6011 |
+
+The main Storybook at port 6010 proxies and composes all other Storybook instances from the monorepo.
+
+### Running Individual Packages
+
+You can also start Storybook for individual packages:
+
+```bash
+cd packages/components
+pnpm storybook
+```
+
+## Available Scripts
+
+### Build Commands
+
+<CodeGroup>
+
+```bash Build All
+pnpm build
+```
+
+```bash Build Components
+pnpm build:components
+```
+
+```bash Build Icons
+pnpm build:icons
+```
+
+```bash Build Charts
+pnpm build:charts
+```
+
+```bash Build RTE
+pnpm build:rte
+```
+
+```bash Build Fondue
+pnpm build:fondue
+```
+
+</CodeGroup>
+
+### Testing Commands
+
+<CodeGroup>
+
+```bash Unit Tests
+pnpm --filter @frontify/fondue-components test
+```
+
+```bash Unit Tests (Watch)
+pnpm --filter @frontify/fondue-components test:watch
+```
+
+```bash Component Tests
+pnpm --filter @frontify/fondue-components test:components
+```
+
+```bash Type Check
+pnpm typecheck
+```
+
+```bash Lint
+pnpm lint
+```
+
+</CodeGroup>
+
+### Storybook Commands
+
+<CodeGroup>
+
+```bash All Storybooks
+pnpm storybook
+```
+
+```bash Build Storybook
+pnpm build:storybook
+```
+
+```bash Individual Package
+cd packages/components && pnpm storybook
+```
+
+</CodeGroup>
+
+<Warning>
+Always run `pnpm build` before starting Storybook for the first time. The Storybook instances depend on built packages.
+</Warning>
+
+## Next Steps
+
+- Learn how to [create components](/contributing/creating-components)
+- Review the [testing guidelines](/contributing/testing)
+- Understand the [release process](/contributing/releases)

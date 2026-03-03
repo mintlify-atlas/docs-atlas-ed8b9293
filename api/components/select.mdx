@@ -1,0 +1,380 @@
+---
+title: Select
+description: Dropdown selection component with single and multiple selection modes
+---
+
+The Select component provides a searchable dropdown for selecting one or multiple options from a list.
+
+## Import
+
+```tsx
+import { Select } from '@frontify/fondue';
+```
+
+## Basic Usage
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MySelect() {
+  const [value, setValue] = useState<string | null>(null);
+  
+  const options = [
+    { value: '1', label: 'Option 1' },
+    { value: '2', label: 'Option 2' },
+    { value: '3', label: 'Option 3' },
+  ];
+
+  return (
+    <Select
+      options={options}
+      value={value}
+      onSelect={setValue}
+      placeholder="Select an option"
+    />
+  );
+}
+```
+
+## Props (Single Select)
+
+<ParamField path="options" type="SelectOption[]" required>
+  Array of selectable options: `{ value: string; label: string; disabled?: boolean }`
+</ParamField>
+
+<ParamField path="value" type="string | null">
+  Currently selected value
+</ParamField>
+
+<ParamField path="onSelect" type="(value: string | null) => void">
+  Callback when selection changes
+</ParamField>
+
+<ParamField path="defaultValue" type="string">
+  Default selected value for uncontrolled usage
+</ParamField>
+
+<ParamField path="placeholder" type="string">
+  Placeholder text when no selection
+</ParamField>
+
+<ParamField path="disabled" type="boolean" default="false">
+  Disable the select
+</ParamField>
+
+<ParamField path="searchable" type="boolean" default="true">
+  Enable search/filter functionality
+</ParamField>
+
+<ParamField path="clearable" type="boolean" default="false">
+  Show clear button
+</ParamField>
+
+<ParamField path="loading" type="boolean" default="false">
+  Show loading state
+</ParamField>
+
+<ParamField path="error" type="boolean" default="false">
+  Show error state
+</ParamField>
+
+<ParamField path="size" type="'small' | 'medium' | 'large'" default="'medium'">
+  Size of the select
+</ParamField>
+
+## Multiple Selection
+
+For multiple selection, use different props:
+
+<ParamField path="value" type="string[]">
+  Array of selected values
+</ParamField>
+
+<ParamField path="onSelect" type="(values: string[]) => void">
+  Callback with array of selected values
+</ParamField>
+
+<ParamField path="maxSelections" type="number">
+  Maximum number of selections allowed
+</ParamField>
+
+## Examples
+
+### Single Selection
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SingleSelect() {
+  const [value, setValue] = useState<string | null>(null);
+  
+  const countries = [
+    { value: 'us', label: 'United States' },
+    { value: 'uk', label: 'United Kingdom' },
+    { value: 'ca', label: 'Canada' },
+    { value: 'au', label: 'Australia' },
+  ];
+
+  return (
+    <Select
+      options={countries}
+      value={value}
+      onSelect={setValue}
+      placeholder="Select a country"
+    />
+  );
+}
+```
+
+### Multiple Selection
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function MultiSelect() {
+  const [values, setValues] = useState<string[]>([]);
+  
+  const tags = [
+    { value: 'react', label: 'React' },
+    { value: 'typescript', label: 'TypeScript' },
+    { value: 'nodejs', label: 'Node.js' },
+    { value: 'graphql', label: 'GraphQL' },
+  ];
+
+  return (
+    <Select
+      options={tags}
+      value={values}
+      onSelect={setValues}
+      placeholder="Select technologies"
+      multiple
+    />
+  );
+}
+```
+
+### With Search
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SearchableSelect() {
+  const [value, setValue] = useState<string | null>(null);
+  
+  // Large list of options
+  const options = Array.from({ length: 100 }, (_, i) => ({
+    value: `option-${i}`,
+    label: `Option ${i + 1}`,
+  }));
+
+  return (
+    <Select
+      options={options}
+      value={value}
+      onSelect={setValue}
+      searchable
+      placeholder="Search options..."
+    />
+  );
+}
+```
+
+### Clearable Select
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ClearableSelect() {
+  const [value, setValue] = useState<string | null>('option1');
+  
+  const options = [
+    { value: 'option1', label: 'Option 1' },
+    { value: 'option2', label: 'Option 2' },
+  ];
+
+  return (
+    <Select
+      options={options}
+      value={value}
+      onSelect={setValue}
+      clearable
+    />
+  );
+}
+```
+
+### With Disabled Options
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SelectWithDisabled() {
+  const [value, setValue] = useState<string | null>(null);
+  
+  const options = [
+    { value: 'available', label: 'Available Option' },
+    { value: 'disabled', label: 'Disabled Option', disabled: true },
+    { value: 'another', label: 'Another Available' },
+  ];
+
+  return (
+    <Select
+      options={options}
+      value={value}
+      onSelect={setValue}
+    />
+  );
+}
+```
+
+### Loading State
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState, useEffect } from 'react';
+
+function LoadingSelect() {
+  const [options, setOptions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [value, setValue] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Simulate API call
+    setTimeout(() => {
+      setOptions([
+        { value: '1', label: 'Loaded Option 1' },
+        { value: '2', label: 'Loaded Option 2' },
+      ]);
+      setLoading(false);
+    }, 2000);
+  }, []);
+
+  return (
+    <Select
+      options={options}
+      value={value}
+      onSelect={setValue}
+      loading={loading}
+      placeholder="Loading..."
+    />
+  );
+}
+```
+
+### Error State
+
+```tsx
+import { Select } from '@frontify/fondue';
+import { useState } from 'react';
+
+function ErrorSelect() {
+  const [value, setValue] = useState<string | null>(null);
+  const [error, setError] = useState(false);
+  
+  const options = [
+    { value: '1', label: 'Option 1' },
+    { value: '2', label: 'Option 2' },
+  ];
+
+  return (
+    <div>
+      <Select
+        options={options}
+        value={value}
+        onSelect={(val) => {
+          setValue(val);
+          setError(!val);
+        }}
+        error={error}
+        placeholder="Required field"
+      />
+      {error && <p style={{ color: 'red' }}>This field is required</p>}
+    </div>
+  );
+}
+```
+
+### With Form
+
+```tsx
+import { Select, Label, Button } from '@frontify/fondue';
+import { useState } from 'react';
+
+function SelectForm() {
+  const [country, setCountry] = useState<string | null>(null);
+  const [skills, setSkills] = useState<string[]>([]);
+
+  const countries = [
+    { value: 'us', label: 'United States' },
+    { value: 'uk', label: 'United Kingdom' },
+  ];
+
+  const skillOptions = [
+    { value: 'js', label: 'JavaScript' },
+    { value: 'ts', label: 'TypeScript' },
+    { value: 'react', label: 'React' },
+  ];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log({ country, skills });
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div>
+        <Label htmlFor="country" required>
+          Country
+        </Label>
+        <Select
+          id="country"
+          options={countries}
+          value={country}
+          onSelect={setCountry}
+          placeholder="Select country"
+        />
+      </div>
+      
+      <div>
+        <Label htmlFor="skills">
+          Skills
+        </Label>
+        <Select
+          id="skills"
+          options={skillOptions}
+          value={skills}
+          onSelect={setSkills}
+          multiple
+          placeholder="Select skills"
+        />
+      </div>
+      
+      <Button type="submit">Submit</Button>
+    </form>
+  );
+}
+```
+
+## Accessibility
+
+- Keyboard navigation with Arrow keys
+- Type-ahead search
+- ARIA combobox role
+- Screen reader announcements
+- Focus management
+- Label associations
+- Disabled state support
+
+<Note>
+  Select uses a custom implementation (not native `<select>`) for consistent styling and advanced features like search.
+</Note>
+
+<Tip>
+  For large lists, always enable `searchable` to help users find options quickly.
+</Tip>

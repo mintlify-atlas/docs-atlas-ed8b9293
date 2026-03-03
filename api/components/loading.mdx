@@ -1,0 +1,255 @@
+---
+title: Loading
+description: Progress and loading state indicators for async operations
+---
+
+Fondue provides two loading indicators: LoadingBar for determinate/indeterminate progress and LoadingCircle for loading states.
+
+## Import
+
+```tsx
+import { LoadingBar, LoadingCircle } from '@frontify/fondue';
+```
+
+## LoadingBar
+
+Progress bar for showing determinate or indeterminate loading states.
+
+### Basic Usage
+
+```tsx
+import { LoadingBar } from '@frontify/fondue';
+
+function MyProgress() {
+  return (
+    <LoadingBar
+      value={50}
+      aria-label="Upload progress"
+    />
+  );
+}
+```
+
+### Props
+
+<ParamField path="value" type="number | null" required>
+  Current value (null for indeterminate state)
+</ParamField>
+
+<ParamField path="max" type="number" default="100">
+  Maximum value
+</ParamField>
+
+<ParamField path="variant" type="'default' | 'positive' | 'negative'" default="'default'">
+  Color variant
+</ParamField>
+
+<ParamField path="size" type="'small' | 'medium' | 'large' | 'x-large'" default="'medium'">
+  Height of the bar
+</ParamField>
+
+<ParamField path="rounded" type="boolean" default="true">
+  Rounded corners
+</ParamField>
+
+<ParamField path="getValueLabel" type="(value: number, max: number) => string">
+  Custom label formatter
+</ParamField>
+
+<ParamField path="aria-label" type="string">
+  Required: accessible label
+</ParamField>
+
+### Examples
+
+#### Determinate Progress
+
+```tsx
+import { LoadingBar } from '@frontify/fondue';
+import { useState, useEffect } from 'react';
+
+function FileUpload() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setProgress(prev => (prev >= 100 ? 0 : prev + 10));
+    }, 500);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <LoadingBar
+      value={progress}
+      aria-label="Upload progress"
+    />
+  );
+}
+```
+
+#### Indeterminate Loading
+
+```tsx
+import { LoadingBar } from '@frontify/fondue';
+
+function IndeterminateLoading() {
+  return (
+    <LoadingBar
+      value={null}
+      aria-label="Loading content"
+    />
+  );
+}
+```
+
+#### Variants
+
+```tsx
+import { LoadingBar } from '@frontify/fondue';
+
+function LoadingBarVariants() {
+  return (
+    <div>
+      <LoadingBar value={70} variant="default" aria-label="Default" />
+      <LoadingBar value={70} variant="positive" aria-label="Success" />
+      <LoadingBar value={70} variant="negative" aria-label="Error" />
+    </div>
+  );
+}
+```
+
+#### Sizes
+
+```tsx
+import { LoadingBar } from '@frontify/fondue';
+
+function LoadingBarSizes() {
+  return (
+    <div>
+      <LoadingBar value={50} size="small" aria-label="Small" />
+      <LoadingBar value={50} size="medium" aria-label="Medium" />
+      <LoadingBar value={50} size="large" aria-label="Large" />
+      <LoadingBar value={50} size="x-large" aria-label="Extra Large" />
+    </div>
+  );
+}
+```
+
+## LoadingCircle
+
+Spinner indicator for loading states.
+
+### Basic Usage
+
+```tsx
+import { LoadingCircle } from '@frontify/fondue';
+
+function MySpinner() {
+  return <LoadingCircle />;
+}
+```
+
+### Props
+
+<ParamField path="variant" type="'progress' | 'success' | 'danger'" default="'progress'">
+  Visual variant
+</ParamField>
+
+<ParamField path="size" type="'xx-small' | 'x-small' | 'small' | 'medium' | 'large'" default="'medium'">
+  Size of the circle
+</ParamField>
+
+### Examples
+
+#### In Button
+
+```tsx
+import { Button, LoadingCircle } from '@frontify/fondue';
+import { useState } from 'react';
+
+function LoadingButton() {
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <Button
+      disabled={loading}
+      onPress={async () => {
+        setLoading(true);
+        await someAsyncOperation();
+        setLoading(false);
+      }}
+    >
+      {loading ? <LoadingCircle size="x-small" /> : 'Submit'}
+    </Button>
+  );
+}
+```
+
+#### Sizes
+
+```tsx
+import { LoadingCircle } from '@frontify/fondue';
+
+function LoadingCircleSizes() {
+  return (
+    <div>
+      <LoadingCircle size="xx-small" />
+      <LoadingCircle size="x-small" />
+      <LoadingCircle size="small" />
+      <LoadingCircle size="medium" />
+      <LoadingCircle size="large" />
+    </div>
+  );
+}
+```
+
+#### Variants
+
+```tsx
+import { LoadingCircle } from '@frontify/fondue';
+
+function LoadingCircleVariants() {
+  return (
+    <div>
+      <LoadingCircle variant="progress" />
+      <LoadingCircle variant="success" />
+      <LoadingCircle variant="danger" />
+    </div>
+  );
+}
+```
+
+#### Centered Loader
+
+```tsx
+import { LoadingCircle } from '@frontify/fondue';
+
+function CenteredLoader() {
+  return (
+    <div style={{ 
+      display: 'flex', 
+      justifyContent: 'center', 
+      alignItems: 'center',
+      minHeight: '200px'
+    }}>
+      <LoadingCircle size="large" />
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- LoadingBar uses ARIA progress role
+- Requires aria-label or aria-labelledby
+- Loading state announced to screen readers
+- aria-busy attribute when loading
+- Value updates announced
+
+<Note>
+  Use LoadingBar when you can show progress (0-100%). Use LoadingCircle for indeterminate loading states.
+</Note>
+
+<Tip>
+  Always provide an aria-label for LoadingBar to describe what is loading for screen reader users.
+</Tip>
