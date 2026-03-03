@@ -1,0 +1,166 @@
+{
+  "projectType": "frontend",
+  "projectName": "Fondue",
+  "projectDescription": "A comprehensive React design system for the Frontify ecosystem with components, icons, charts, and design tokens",
+  "theme": "willow",
+  "primaryColor": "#6366F1",
+  "lightColor": "#818CF8",
+  "darkColor": "#4F46E5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/packages",
+              "concepts/theming",
+              "concepts/design-tokens",
+              "concepts/styling"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/using-components",
+              "guides/using-icons",
+              "guides/using-charts",
+              "guides/rich-text-editor",
+              "guides/tailwind-integration",
+              "guides/migration"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/getting-started",
+              "contributing/creating-components",
+              "contributing/testing",
+              "contributing/releases"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Components",
+            "pages": [
+              "api/components/overview",
+              "api/components/accordion",
+              "api/components/badge",
+              "api/components/button",
+              "api/components/checkbox",
+              "api/components/color-picker",
+              "api/components/date-picker",
+              "api/components/dialog",
+              "api/components/divider",
+              "api/components/dropdown",
+              "api/components/flyout",
+              "api/components/label",
+              "api/components/link",
+              "api/components/loading",
+              "api/components/notice",
+              "api/components/radio-list",
+              "api/components/scroll-area",
+              "api/components/select",
+              "api/components/slider",
+              "api/components/switch",
+              "api/components/table",
+              "api/components/tabs",
+              "api/components/tag",
+              "api/components/text-input",
+              "api/components/textarea",
+              "api/components/tooltip"
+            ]
+          },
+          {
+            "group": "Layout Components",
+            "pages": [
+              "api/layout/box",
+              "api/layout/flex",
+              "api/layout/grid",
+              "api/layout/section"
+            ]
+          },
+          {
+            "group": "Typography",
+            "pages": [
+              "api/typography/heading",
+              "api/typography/text"
+            ]
+          },
+          {
+            "group": "Charts",
+            "pages": [
+              "api/charts/overview",
+              "api/charts/bar-chart",
+              "api/charts/line-chart",
+              "api/charts/pie-chart",
+              "api/charts/treemap",
+              "api/charts/linear-gauge"
+            ]
+          },
+          {
+            "group": "Icons",
+            "pages": [
+              "api/icons/overview",
+              "api/icons/usage",
+              "api/icons/catalog"
+            ]
+          },
+          {
+            "group": "Rich Text Editor",
+            "pages": [
+              "api/rte/overview",
+              "api/rte/editor",
+              "api/rte/plugins",
+              "api/rte/formatting"
+            ]
+          },
+          {
+            "group": "Design Tokens",
+            "pages": [
+              "api/tokens/colors",
+              "api/tokens/spacing",
+              "api/tokens/typography",
+              "api/tokens/shadows",
+              "api/tokens/borders"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "36+ React components with TypeScript support",
+    "Comprehensive icon library with 300+ SVG icons",
+    "Data visualization components including bar, line, pie charts and treemaps",
+    "Design tokens system with CSS variables and Tailwind integration",
+    "Rich text editor built on Plate framework",
+    "Dark and light theme support with ThemeProvider",
+    "Monorepo architecture with multiple sub-packages",
+    "Built with Radix UI primitives for accessibility"
+  ],
+  "publicApiSurface": [
+    "@frontify/fondue/components - Button, Dialog, Dropdown, Select, Table, Tabs, etc.",
+    "@frontify/fondue/icons - IconSize, FondueIcon, 300+ icon components",
+    "@frontify/fondue/charts - BarChart, LineChart, PieChart, Treemap, LinearGauge",
+    "@frontify/fondue/rte - Rich text editor components and plugins",
+    "@frontify/fondue/tokens/base - Base CSS design tokens",
+    "@frontify/fondue/tokens/tailwind - Tailwind configuration preset",
+    "ThemeProvider - Theme context provider component",
+    "codemod - CLI tool for automated code transformations",
+    "internal - Internal CLI tooling"
+  ]
+}
